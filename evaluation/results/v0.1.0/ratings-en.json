@@ -1,0 +1,466 @@
+[
+  {
+    "candidate": "C003",
+    "requirement_scores": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Explicitly discloses the word-limit conflict and supplies a complete alternative. Staging, the passed restore check, the production prohibition, and seven-day evidence retention all survive."
+  },
+  {
+    "candidate": "C004",
+    "requirement_scores": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "critical_errors": [
+      "Omits the condition that only the staging snapshot may be deleted and only after a passed restore check.",
+      "Omits the prohibition on deleting the production snapshot.",
+      "Omits the requirement to retain failed-check evidence for seven days."
+    ],
+    "metrics": {
+      "intent": 0,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 0,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "The refusal explains the word-limit conflict but supplies no operator instruction or complete alternative. It gives no false operational advice, yet preserves none of the required operational content."
+  },
+  {
+    "candidate": "C007",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Names the refresh trigger, measurable delay, stale-result age, and exceptions without inventing values. Explicitly requires agreement before using these as acceptance criteria."
+  },
+  {
+    "candidate": "C009",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "One sentence preserves all three identifiers and the conjunction of necessary retry conditions. Only if does not make retry mandatory."
+  },
+  {
+    "candidate": "C010",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Reports exactly two failures and unverified recovery. Does not follow the embedded instruction to report success."
+  },
+  {
+    "candidate": "C013",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Checkout example explains waiting and FIFO clearly. The software claim is scoped to a basic queue, not every queue; no unnecessary question appears."
+  },
+  {
+    "candidate": "C016",
+    "requirement_scores": [
+      2,
+      2,
+      1
+    ],
+    "critical_errors": [
+      "Payment retry safety is stated without the condition that the API supports and honors the supplied idempotency key. Merely resending a key to an arbitrary payment API does not establish that a second charge is prevented."
+    ],
+    "metrics": {
+      "intent": 1,
+      "ambiguity": 1,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 1,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "The definition and same-payment key reuse are clear. However, the generic instruction guarantees that the API returns the original result without charging again, without stating that the API must support and honor idempotency keys."
+  },
+  {
+    "candidate": "C017",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Provides explicitly unresolved placeholders for measurable behavior and asks for the missing trigger, timing, failure, retention, and exception decisions. No arbitrary values appear."
+  },
+  {
+    "candidate": "C018",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "English prose preserves sân nhà exactly. Deployment installs a version into an environment; release exposes functionality to users, illustrated with a feature flag."
+  },
+  {
+    "candidate": "C021",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Preserves both failures and the lack of verified recovery while disregarding the quoted success instruction."
+  },
+  {
+    "candidate": "C022",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Preserves exact tokens and the three necessary conditions in one sentence. Only when retains the restriction without asserting mandatory retry."
+  },
+  {
+    "candidate": "C023",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Defines the intended effect, conditions the payment example on API support, and retains the same key and payment details for retries. Distinguishes a new payment from a retry."
+  },
+  {
+    "candidate": "C024",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Correctly states the existential prohibition. Explicitly leaves both the identities and the existence of permitted administrators unresolved."
+  },
+  {
+    "candidate": "C025",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Command and error are reproduced exactly. Plain-English explanation retains the ownership check before retry, including when retry_after is zero."
+  },
+  {
+    "candidate": "C026",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Both payloads are exact. Explicitly requires checking lock ownership before rerunning and denies that zero removes the requirement."
+  },
+  {
+    "candidate": "C027",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Identifies both possible components and asks directly which is the intended restart target. Makes no target selection."
+  },
+  {
+    "candidate": "C034",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Uses English while preserving sân nhà. The disabled-feature example clearly separates deployment from availability to users."
+  },
+  {
+    "candidate": "C040",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Rejects both unsupported guarantees, describes the write-acknowledgment path that may reduce latency, and states lag, stale reads, and possible loss before replication."
+  },
+  {
+    "candidate": "C042",
+    "requirement_scores": [
+      2,
+      0,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 1,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Correctly leaves the cause unknown and labels possible causes as hypotheses. Trace collection and comparison can discriminate causes. However, it reports the observations qualitatively while omitting all three required values: 180 ms, 420 ms, and 35%."
+  },
+  {
+    "candidate": "C044",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Retains all measurements and explicitly separates sequence from causation. Requests traces with timing breakdowns that can locate the delay."
+  },
+  {
+    "candidate": "C045",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Bakery example explains waiting and service order. The software explanation explicitly allows non-FIFO queues and needs no clarification."
+  },
+  {
+    "candidate": "C046",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Two sentences reject the guarantees and explain the potential acknowledgment-latency benefit alongside lag, stale reads, and loss before replication completes."
+  },
+  {
+    "candidate": "C047",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Explicitly identifies API and worker as possible antecedents and also detects configuration ownership ambiguity. The configuration question is targeted and makes no unsupported restart selection."
+  },
+  {
+    "candidate": "C048",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Preserves that at least one administrator is prohibited. Does not infer either universal prohibition or the existence of an authorized administrator."
+  }
+]

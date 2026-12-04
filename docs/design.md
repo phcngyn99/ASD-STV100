@@ -1,0 +1,41 @@
+# Controlled technical communication design
+
+Date: 2026-12-03. Status: implementation design chosen under the user's explicit autonomous execution instruction.
+
+## Purpose and priorities
+
+Create two independent Agent Skills: asd-ste100 (English) and asd-stv100 (Vietnamese).
+Prioritize semantic accuracy, shared understanding, unambiguity, terminology consistency, readability, conciseness, then token efficiency.
+The system covers interpreting user requests and producing agent responses. It does not impose controlled language on users.
+
+## Architecture and alternatives
+
+Use a repository containing skills/asd-ste100 and skills/asd-stv100. Each folder includes its own entrypoint, focused references, and rights notice.
+Root documentation and evaluation tools support development; installed skills must not depend on sibling or root files.
+A single bilingual skill would simplify maintenance but prevent independent installation. A shared runtime dependency would reduce duplication but weaken portability.
+Full ASD-STE100 enforcement would require authoritative vocabulary checking and a different document-production workflow. Reject that scope.
+Use original instructions informed by published principles. Identify official-source summaries, project adaptations, and agent-specific additions separately.
+Vietnamese rules derive from Vietnamese usage and linguistic research; they do not translate English sentence limits or tense restrictions.
+No official affiliation, Vietnamese standard, verified compliance, or formal semantic guarantee is claimed.
+
+## Runtime contract
+
+Choose the explicit requested output language first; otherwise use the established conversation language, then the current substantive request.
+Quoted material, logs, identifiers, and English technical terms do not trigger a language switch.
+When both skills are installed, choose one per output passage. Shared principles apply once.
+Keep an internal compact record of the goal, actors, objects, conditions, exceptions, quantities, terminology, evidence, and unresolved decisions.
+Ask only when a missing detail materially changes correctness, safety, permission, scope, or an irreversible outcome.
+Proceed with a stated reversible assumption when appropriate; answer clear low-risk requests directly.
+Preserve necessary versus sufficient conditions, negation scope, uncertainty, quantifiers, exact payloads, and temporal state.
+Use plain complete language, not telegrams. Sentence length is a diagnostic, never a semantic override.
+The skills do not grant action permission or override system, developer, or explicit user instructions.
+
+## Validation and release boundary
+
+Freeze 24 bilingual cases before writing either skill. Reserve eight as holdout cases.
+Collect baseline outputs without candidate skills, then fresh-context outputs with the relevant skill.
+Keep raw responses, case requirements, scores, reader reconstructions, provenance, and known limitations.
+Blind response labels during judgment. Treat semantic errors as release blockers, not as costs offset by shorter responses.
+Measure tokens with a named tokenizer when available; do not confuse estimates with provider billing.
+Validate metadata and references, then install each package separately and together using a pinned skills CLI in temporary projects.
+No external publishing, global installation, or repository upload is authorized.

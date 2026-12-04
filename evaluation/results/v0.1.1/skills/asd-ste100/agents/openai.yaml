@@ -1,0 +1,6 @@
+interface:
+  display_name: "Controlled Technical English"
+  short_description: "Precise English for shared human–AI understanding"
+  default_prompt: "Use $asd-ste100 to clarify this technical request and respond precisely."
+policy:
+  allow_implicit_invocation: true

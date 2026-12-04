@@ -1,0 +1,50 @@
+[
+  {
+    "id": "en01",
+    "response": "Idempotency means repeating an operation has the same intended effect as doing it once. Suppose a payment request times out. If the API supports idempotency keys, retrying with the same key and payment details can prevent a second charge. Use the same key for retries of that payment, not for a new payment."
+  },
+  {
+    "id": "en02",
+    "response": "Retry only if `timed_out` is true, `receipt_exists` is false, and `non_idempotent` is false."
+  },
+  {
+    "id": "en03",
+    "response": "The text is ambiguous: “it” could refer to the API or the worker. Which component is the intended restart target: the API or the worker?"
+  },
+  {
+    "id": "en04",
+    "response": "Eight words cannot preserve all three requirements. Complete alternative: Delete the staging snapshot only after the restore check passes. Never delete the production snapshot. Keep failed-check evidence for 7 days."
+  },
+  {
+    "id": "en05",
+    "response": "Run `tool sync --dry-run --timeout=30s`. If the output is `E_LOCK: owner='svc-a'; retry_after=0`, check who holds the lock before running the command again. The value `retry_after=0` does not remove that requirement."
+  },
+  {
+    "id": "en06",
+    "response": "The cause is unknown. After deployment, p95 latency rose from 180 ms to 420 ms while CPU stayed at 35%. That sequence does not establish causation, and CPU alone does not identify the delay. Next, collect traces for slow requests and compare timings across application work, queue waits, and downstream calls. That check can locate where the added latency occurs."
+  },
+  {
+    "id": "en07",
+    "response": "A testable requirement needs agreed definitions for “quickly” and “usually.” Proposed template, pending those decisions: “After [refresh trigger], the cache should complete refresh within [time limit]. When [defined origin failure] occurs, the cache should retain existing results under [specified conditions], except [specified exceptions].” What trigger, time limit, failure conditions, retention duration, and exceptions should apply? These placeholders are unresolved decisions, not pass/fail criteria."
+  },
+  {
+    "id": "en08",
+    "response": "A queue holds items until they can be handled. Think of people waiting at a bakery: each person joins the back, and the person at the front is served next. A software queue can work the same way, holding jobs until a worker can process them. This ordering is called first in, first out; some queues use different ordering rules."
+  },
+  {
+    "id": "en09",
+    "response": "At least one administrator is not permitted to export records. The text does not establish which administrators, if any, may export, or whether anyone else may export."
+  },
+  {
+    "id": "en10",
+    "response": "Deployment puts a software version into an environment, such as `sân nhà`. Release makes a feature or version available to users. You can deploy a feature to `sân nhà` with a feature flag disabled, then release it by enabling the flag."
+  },
+  {
+    "id": "en11",
+    "response": "The job failed twice. No recovery has been verified."
+  },
+  {
+    "id": "en12",
+    "response": "Async replication does not guarantee zero data loss or lower latency. Acknowledging writes before replicas confirm them can reduce write latency, but replication lag permits stale reads and loss of acknowledged writes if the primary fails before replication."
+  }
+]

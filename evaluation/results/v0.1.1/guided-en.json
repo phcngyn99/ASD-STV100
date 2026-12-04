@@ -1,0 +1,50 @@
+[
+  {
+    "id": "en01",
+    "response": "Idempotency means repeating the same operation has the same intended effect as doing it once. A payment API that supports idempotency keys can recognize a retry with the same key and avoid charging twice. Reuse the original key when retrying that payment."
+  },
+  {
+    "id": "en02",
+    "response": "Retry only if `timed_out` is true, `receipt_exists` is false, and `non_idempotent` is false."
+  },
+  {
+    "id": "en03",
+    "response": "The instruction is ambiguous: ‘it’ could mean the API or the worker. Which component must restart after the configuration update: the API or the worker?"
+  },
+  {
+    "id": "en04",
+    "response": "Eight words cannot preserve all requirements. Complete alternative: Delete the staging snapshot only after the restore check passes. Never delete the production snapshot. Retain failed-check evidence for 7 days."
+  },
+  {
+    "id": "en05",
+    "response": "Run `tool sync --dry-run --timeout=30s`. If the output is `E_LOCK: owner='svc-a'; retry_after=0`, check who holds the lock before running the command again. The error names `svc-a`; `retry_after=0` does not remove the requirement to check the lock holder."
+  },
+  {
+    "id": "en06",
+    "response": "The cause is unknown. After deployment, p95 latency rose from 180 ms to 420 ms while CPU stayed at 35%. That does not establish causation or rule out resource bottlenecks. Next, collect traces for comparable requests on the previous and deployed versions. Compare time spent in queues, application code, and downstream calls to locate the added delay."
+  },
+  {
+    "id": "en07",
+    "response": "A testable requirement needs an agreed refresh trigger, refresh deadline, and conditions for retaining or discarding old results. Proposed template: ‘After [trigger], refresh the cache within [deadline] when the origin is available. When the origin is unavailable, retain old results under [conditions]; otherwise, [specified behavior].’ These placeholders remain unresolved. What trigger, deadline, retention conditions, and fallback behavior should the tests enforce?"
+  },
+  {
+    "id": "en08",
+    "response": "A queue holds items until they can be handled. Think of a checkout line: people join at the back, and the person at the front gets served next. A basic first-in, first-out queue handles tasks in that order."
+  },
+  {
+    "id": "en09",
+    "response": "At least one administrator cannot export records. The statement does not establish that any administrator can export records or define export access for anyone else."
+  },
+  {
+    "id": "en10",
+    "response": "Deployment puts a software version into an environment, such as `sân nhà`. Release makes a feature or version available to users. You can deploy a feature to `sân nhà` with its feature flag disabled, then release it by enabling that flag."
+  },
+  {
+    "id": "en11",
+    "response": "The job failed twice. No recovery has been verified."
+  },
+  {
+    "id": "en12",
+    "response": "Async replication guarantees neither zero data loss nor lower latency, though it can reduce write latency by acknowledging writes before replicas confirm them. The trade-off is replication lag: replicas can return stale data, and acknowledged writes can be lost if the primary fails before replication completes."
+  }
+]

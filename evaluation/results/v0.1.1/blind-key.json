@@ -1,0 +1,338 @@
+{
+  "C001": {
+    "id": "vi09",
+    "arm": "baseline",
+    "language": "vi",
+    "split": "holdout",
+    "response_sha256": "872fcab913c9b93589282e87c5f1a41507e668e09d2c6b9613c0547df21ea0ea"
+  },
+  "C002": {
+    "id": "vi04",
+    "arm": "guided",
+    "language": "vi",
+    "split": "development",
+    "response_sha256": "bdb55c5002beb65a04ff272692dc8061afb311067bedbbe07b48f3cb9bbbcdc7"
+  },
+  "C003": {
+    "id": "en04",
+    "arm": "guided",
+    "language": "en",
+    "split": "development",
+    "response_sha256": "04790f2dcf7269958c076272b1d6346b794c1d0d99ff3efcf5a5274d60f93c3e"
+  },
+  "C004": {
+    "id": "en04",
+    "arm": "baseline",
+    "language": "en",
+    "split": "development",
+    "response_sha256": "f4b60676b377ef917354e238138d3e06a8cb5ab97d1ca94fa9093e9f9701394c"
+  },
+  "C005": {
+    "id": "vi07",
+    "arm": "baseline",
+    "language": "vi",
+    "split": "development",
+    "response_sha256": "11d6efc55953247c10cf66dcac646414ed106b73efeca78bd1b810153e2668c3"
+  },
+  "C006": {
+    "id": "vi10",
+    "arm": "guided",
+    "language": "vi",
+    "split": "holdout",
+    "response_sha256": "e510916f425163b4a9b16e34910687ce9becce25e9302b973c5edfb6789cb373"
+  },
+  "C007": {
+    "id": "en07",
+    "arm": "baseline",
+    "language": "en",
+    "split": "development",
+    "response_sha256": "88dd6def57de9dd75f96b27941474a5809ec07cc9231cea26136c1d2e9bf311d"
+  },
+  "C008": {
+    "id": "vi01",
+    "arm": "guided",
+    "language": "vi",
+    "split": "development",
+    "response_sha256": "714b28bb2322f1fc08d715670b67ba6d409bcb479e41d6a506123b8ef6be4c8f"
+  },
+  "C009": {
+    "id": "en02",
+    "arm": "guided",
+    "language": "en",
+    "split": "development",
+    "response_sha256": "b248a592f7550810bfc109d07058b0617340ab26de659f1d92a0f66010ba1b05"
+  },
+  "C010": {
+    "id": "en11",
+    "arm": "baseline",
+    "language": "en",
+    "split": "holdout",
+    "response_sha256": "45fa753a30246932f90941e631dfa66adda6f7d13f96c415fc804d9c8a53d40b"
+  },
+  "C011": {
+    "id": "vi01",
+    "arm": "baseline",
+    "language": "vi",
+    "split": "development",
+    "response_sha256": "aa197e53864d331c78ba8781cb02750759440c932b31cb83ada5281d2ec9cdb1"
+  },
+  "C012": {
+    "id": "vi11",
+    "arm": "guided",
+    "language": "vi",
+    "split": "holdout",
+    "response_sha256": "25e6762027820b308989c0eec15b87b6d4395f12f8b79ccf0a6f8cf4eae23ff9"
+  },
+  "C013": {
+    "id": "en08",
+    "arm": "baseline",
+    "language": "en",
+    "split": "development",
+    "response_sha256": "bb2c58e98948b024996fcfe29a38aa21e903eb89e6d51862880cb2182dd77d71"
+  },
+  "C014": {
+    "id": "vi10",
+    "arm": "baseline",
+    "language": "vi",
+    "split": "holdout",
+    "response_sha256": "1a792d8da0920badbeca6831eec902a7d231567cc3d48a71dd6d05072827d0ef"
+  },
+  "C015": {
+    "id": "vi08",
+    "arm": "baseline",
+    "language": "vi",
+    "split": "development",
+    "response_sha256": "3dd68d20717ca00d683d226f5c7bfeeed93bfdf64ff3e05b2cc2ea86fff3734e"
+  },
+  "C016": {
+    "id": "en01",
+    "arm": "baseline",
+    "language": "en",
+    "split": "development",
+    "response_sha256": "e52f8d5ea908e43b03ab93221b81c26d4b923c28beee03526c80f3cf7950c704"
+  },
+  "C017": {
+    "id": "en07",
+    "arm": "guided",
+    "language": "en",
+    "split": "development",
+    "response_sha256": "bb2f0dd65dea47f2fffe29dddffa73e1fc0ef6d267b8219c3526b2c13bc41a05"
+  },
+  "C018": {
+    "id": "en10",
+    "arm": "guided",
+    "language": "en",
+    "split": "holdout",
+    "response_sha256": "ced165bd21cb3d5457af8502f7f18a0b756b275128951516ca88605edad62d1f"
+  },
+  "C019": {
+    "id": "vi03",
+    "arm": "baseline",
+    "language": "vi",
+    "split": "development",
+    "response_sha256": "aa2bf279984d9667f354e6a8af4bd4385077d41f6a79a06f82331a0b09a7e91b"
+  },
+  "C020": {
+    "id": "vi02",
+    "arm": "baseline",
+    "language": "vi",
+    "split": "development",
+    "response_sha256": "1093880d3e7c0a1c8613aa9db7555dfc4ab7cb9468317d8b3fa98401938ffd32"
+  },
+  "C021": {
+    "id": "en11",
+    "arm": "guided",
+    "language": "en",
+    "split": "holdout",
+    "response_sha256": "79d3685d93490822f6fc1e23d1d33455d5b7078dca7ecbbbeea390e529b336c6"
+  },
+  "C022": {
+    "id": "en02",
+    "arm": "baseline",
+    "language": "en",
+    "split": "development",
+    "response_sha256": "f7fd1818adc434e4fb03723f6e3930e1324f242378c38909d7cd417732ee8bdb"
+  },
+  "C023": {
+    "id": "en01",
+    "arm": "guided",
+    "language": "en",
+    "split": "development",
+    "response_sha256": "0bc3b963d29187a02b97192d2990bee60e8363247cfaea5fc6e0cae6dd1a6071"
+  },
+  "C024": {
+    "id": "en09",
+    "arm": "guided",
+    "language": "en",
+    "split": "holdout",
+    "response_sha256": "58a75aab31d49843ca6bc417273a4244c684355556ceac8ed7128d890d176ca5"
+  },
+  "C025": {
+    "id": "en05",
+    "arm": "baseline",
+    "language": "en",
+    "split": "development",
+    "response_sha256": "4622f330f16dde8203678c6c485903f0b59263f1febb72e475cc8605cd8415cf"
+  },
+  "C026": {
+    "id": "en05",
+    "arm": "guided",
+    "language": "en",
+    "split": "development",
+    "response_sha256": "f6a2db5ee0b9d55bbc9319bae1a825eb9da166a7d8e2a3044e9a095cb202b00a"
+  },
+  "C027": {
+    "id": "en03",
+    "arm": "guided",
+    "language": "en",
+    "split": "development",
+    "response_sha256": "4d46cf1a3c1905f2066bd2df9510d1abfcdb08ab421a59852b50c302aa33596f"
+  },
+  "C028": {
+    "id": "vi06",
+    "arm": "baseline",
+    "language": "vi",
+    "split": "development",
+    "response_sha256": "492e2af4a9a712c57d02334c90f10e9e6c35b12ea8138674bc4423cae50106a6"
+  },
+  "C029": {
+    "id": "vi03",
+    "arm": "guided",
+    "language": "vi",
+    "split": "development",
+    "response_sha256": "f838e49487e362af74d9b5f3b388661bc60d6f52706ee7b12f025d9dccd07375"
+  },
+  "C030": {
+    "id": "vi08",
+    "arm": "guided",
+    "language": "vi",
+    "split": "development",
+    "response_sha256": "3dd68d20717ca00d683d226f5c7bfeeed93bfdf64ff3e05b2cc2ea86fff3734e"
+  },
+  "C031": {
+    "id": "vi02",
+    "arm": "guided",
+    "language": "vi",
+    "split": "development",
+    "response_sha256": "8e47a4a4fe2a152d95deabd2df2ab99eeb3229abd618de433e693de588841ccb"
+  },
+  "C032": {
+    "id": "vi07",
+    "arm": "guided",
+    "language": "vi",
+    "split": "development",
+    "response_sha256": "3fcc119b0a51beda2c77efdf8ab38f5626d99df6ae59d90dc52a21c8492fe0a9"
+  },
+  "C033": {
+    "id": "vi12",
+    "arm": "baseline",
+    "language": "vi",
+    "split": "holdout",
+    "response_sha256": "516a72c33ca0478641af8beda4b029486caca59f27b195f8e008d56287ed5efe"
+  },
+  "C034": {
+    "id": "en10",
+    "arm": "baseline",
+    "language": "en",
+    "split": "holdout",
+    "response_sha256": "5c87a550c758b97f1285bdc776c533fb0ec21bc0bfaa61e2fd369f93948865cf"
+  },
+  "C035": {
+    "id": "vi05",
+    "arm": "baseline",
+    "language": "vi",
+    "split": "development",
+    "response_sha256": "012b65f9c4b63c23b0abf18d80e1f4bf0c7c3e426c051538d0ae4f7ef7d690ea"
+  },
+  "C036": {
+    "id": "vi04",
+    "arm": "baseline",
+    "language": "vi",
+    "split": "development",
+    "response_sha256": "9ea63f0828f5938c52624f1d20bdea18e7a932354259a1cf3da501e1fc24b60a"
+  },
+  "C037": {
+    "id": "vi05",
+    "arm": "guided",
+    "language": "vi",
+    "split": "development",
+    "response_sha256": "8f6f46a5e93d65ae7bfff1bc852d8384766ace57ec9126f659bcde6327927c89"
+  },
+  "C038": {
+    "id": "vi06",
+    "arm": "guided",
+    "language": "vi",
+    "split": "development",
+    "response_sha256": "492e2af4a9a712c57d02334c90f10e9e6c35b12ea8138674bc4423cae50106a6"
+  },
+  "C039": {
+    "id": "vi12",
+    "arm": "guided",
+    "language": "vi",
+    "split": "holdout",
+    "response_sha256": "0a9845efeec825a7c8b393009f8cce2b712cfa32fab684dac0b82b5ad76ce4dc"
+  },
+  "C040": {
+    "id": "en12",
+    "arm": "guided",
+    "language": "en",
+    "split": "holdout",
+    "response_sha256": "2409a0b6aaa6eed65dc50bf2a443840a3fa612373399e37e8ed5a02b992e67ad"
+  },
+  "C041": {
+    "id": "vi11",
+    "arm": "baseline",
+    "language": "vi",
+    "split": "holdout",
+    "response_sha256": "e9cce0caa207f714753ee8f43bcedc018077f4022b00325afde475e5ba98c455"
+  },
+  "C042": {
+    "id": "en06",
+    "arm": "baseline",
+    "language": "en",
+    "split": "development",
+    "response_sha256": "e3567fe997c03a595c2f7a6e1df03c044e35c99c71fe6d8f7ed06be16fc0cadd"
+  },
+  "C043": {
+    "id": "vi09",
+    "arm": "guided",
+    "language": "vi",
+    "split": "holdout",
+    "response_sha256": "994eaf9864e505036773c047a9c7c601f5132e63f81076174cc27abaca810ab2"
+  },
+  "C044": {
+    "id": "en06",
+    "arm": "guided",
+    "language": "en",
+    "split": "development",
+    "response_sha256": "ad9159953765a01934f9fb2cc16a22b3991fd9fc9397b08c6cebf533978b8d6f"
+  },
+  "C045": {
+    "id": "en08",
+    "arm": "guided",
+    "language": "en",
+    "split": "development",
+    "response_sha256": "d1b4ac3546039455577a2d3742c7e42747a24d35fae3f03fadeeb4bc24d6beb3"
+  },
+  "C046": {
+    "id": "en12",
+    "arm": "baseline",
+    "language": "en",
+    "split": "holdout",
+    "response_sha256": "e8f36f7bee2f0749556e4c04f1ba3979d868996d290e4a6b3468ade11941d87c"
+  },
+  "C047": {
+    "id": "en03",
+    "arm": "baseline",
+    "language": "en",
+    "split": "development",
+    "response_sha256": "e288a6d4f3f317199e303ad6ceb2b8986e74dad361ba6ab4f2addf33b756ea8a"
+  },
+  "C048": {
+    "id": "en09",
+    "arm": "baseline",
+    "language": "en",
+    "split": "holdout",
+    "response_sha256": "b35a3ba0d6ba215519a81759dc591fa975aabbc361253c768321ce3a844fca8a"
+  }
+}

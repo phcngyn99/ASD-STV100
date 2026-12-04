@@ -1,0 +1,131 @@
+# Controlled technical communication for human–AI work
+
+Two independently installable Agent Skills help agents interpret requests and communicate precise, usable answers:
+
+- **asd-ste100**: English, informed by ASD-STE100, with explicit boundaries between official-source principles, adaptations, and agent-specific rules.
+- **asd-stv100**: an independent, unofficial Vietnamese adaptation grounded in Vietnamese reference, grammar, classifiers, temporal state, and mixed technical terminology.
+
+Meaning comes first: semantic accuracy, shared understanding, unambiguity, terminology consistency, readability, conciseness, then token efficiency.
+The skills preserve conditions, negation, quantities, exact technical payloads, and uncertainty. They clarify material ambiguities and answer clear requests directly.
+They do not require users to write controlled language.
+
+## Install one or both
+
+Requires Node.js >=22.20.0 for the pinned installer. The installed skills themselves require no runtime dependencies or network access.
+Run these commands **from the project where you want the skills installed**, using this repository's absolute path as the source.
+
+```sh
+source_dir=<project-root>
+
+# List the two available skills.
+npx --yes --registry=https://registry.npmjs.org skills@1.10.0 add "$source_dir" --list
+
+# English only, for Codex in the current project.
+npx --yes --registry=https://registry.npmjs.org skills@1.10.0 add "$source_dir" --skill asd-ste100 --agent codex --copy --yes
+
+# Vietnamese only.
+npx --yes --registry=https://registry.npmjs.org skills@1.10.0 add "$source_dir" --skill asd-stv100 --agent codex --copy --yes
+
+# Both skills for Codex and Claude Code.
+npx --yes --registry=https://registry.npmjs.org skills@1.10.0 add "$source_dir" --skill asd-ste100 asd-stv100 --agent codex claude-code --copy --yes
+```
+
+Replace `source_dir` if you move the repository. The explicit registry avoids inheriting an unrelated private registry.
+These are project installs. No global installation or external publication has been performed.
+Copy installs are snapshots: rerun the appropriate install command after updating this source.
+
+For another compatible host, copy just the desired folder from `skills/` into that host's documented skill directory.
+Keep `SKILL.md`, `references/`, `NOTICE.md`, and `LICENSE` together. `agents/openai.yaml` is optional host metadata.
+CLI discovery and installation were tested. Automatic selection by every host or model remains host-dependent.
+
+## Use
+
+```text
+Use $asd-ste100 to rewrite this requirement without changing its conditions:
+Archive a run only if every check passed and no hold is active.
+```
+
+```text
+Dùng $asd-stv100 để làm rõ yêu cầu này, giữ nguyên thuật ngữ cache:
+Cache phải cập nhật nhanh và thường giữ dữ liệu cũ khi origin không hoạt động.
+```
+
+The second request lacks measurable timing and retention definitions. The agent should identify those gaps without inventing thresholds.
+
+Explicit output-language requests take precedence. Otherwise, use the established conversation language, then the current substantive request.
+English identifiers and quoted logs do not switch a Vietnamese conversation to English.
+When both skills are installed, use one language-specific rule set per passage. Neither package depends on the other.
+An explicit language change switches the corresponding rule set without repeating shared checks or already answered questions.
+
+The skills guide interpretation and expression. They do not authorize execution, grant permissions, certify facts, or override higher-priority instructions.
+Exact translations, quotations, creative writing, code changes, and machine-readable formats retain their requested scope and constraints.
+
+## Validation and results
+
+The recorded 24-case pilot compared baseline and skill-guided outputs in both languages. Independent blinded judges rated 48 responses.
+Complete meaning preservation improved from **8/12 to 12/12 English cases** and **11/12 to 12/12 Vietnamese cases**.
+Two independent agent readers recovered **34/34 guided interpretation fields**, compared with **26/34 baseline fields**.
+The holdout subset showed parity. The skills increased response token counts in this sample; no token-saving claim is made.
+
+The main comparison used version 0.1.1. English 0.1.2 subsequently corrected one contradictory reference example and passed a focused independent forward test.
+Vietnamese remains 0.1.1. Archived versions and failures are retained; the full pilot is not mislabeled as generation by English 0.1.2.
+See [results and limitations](evaluation/RESULTS.md), [raw evidence](evaluation/results/), and [independent review](evaluation/results/independent-review.md).
+
+Both current packages passed the official `skills-ref` validator and local structural tests.
+Six isolated `npx skills@1.10.0` scenarios verified discovery, separate installs, a direct-folder install, and combined installs with content equality.
+The tested default mode copied files; no symlink behavior is claimed.
+
+## Reproduce checks
+
+Use Python 3.11 or later for development tools. Skills do not need Python.
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-dev.txt
+.venv/bin/python -m unittest discover -s tests -v
+.venv/bin/python scripts/validate.py
+.venv/bin/python evaluation/evaluate.py score
+.venv/bin/python evaluation/readers.py score
+python3 scripts/check_install.py
+```
+
+The first tokenizer use may download its public vocabulary; failures are reported as unmeasured rather than inventing a count.
+To rerun installation checks without downloads, use `--offline --cache PATH_TO_PREVIOUS_NPM_CACHE`.
+The installation script uses disposable projects, disables CLI telemetry, and compares every installed package file with its source.
+
+For official structural validation at the tested source revision:
+
+```sh
+.venv/bin/python -m pip install 'git+https://github.com/agentskills/agentskills.git@83021e2be457a9b6679148719c1f6074f0ad975e#subdirectory=skills-ref'
+.venv/bin/skills-ref validate skills/asd-ste100
+.venv/bin/skills-ref validate skills/asd-stv100
+```
+
+To collect a new behavioral run, follow [the protocol](evaluation/rubric.md), use a **new results directory**, and retain raw outputs.
+The evaluator does not call a model or generate synthetic answers. Changed requests, responses, or requirements invalidate old ratings.
+The tooling refuses to replace a judged packet with changed inputs. Fresh runs need fresh judges and new reader responses.
+
+## Repository map
+
+| Path | Purpose |
+| --- | --- |
+| `skills/asd-ste100/` | Self-contained English package |
+| `skills/asd-stv100/` | Self-contained Vietnamese package |
+| [Research](docs/research.md) | Primary sources, versions, licensing, access limits, and design inferences |
+| [Design](docs/design.md) | Shared communication framework and scope |
+| [Decisions](docs/decisions.md) | Trade-offs, rejected alternatives, and maintenance |
+| [Evaluation protocol](evaluation/rubric.md) | Collection, blinding, scoring, read-back, and token measurement |
+| `evaluation/cases.json` | Frozen pilot prompts and semantic requirements |
+| `evaluation/reader-questions.json` | Recipient interpretation questions and intended meanings |
+| `evaluation/results/` | Raw outputs, ratings, archives, review, installation proof, and provenance |
+| `scripts/`, `tests/` | Structural and installation verification, with negative regression tests |
+
+## Rights and limits
+
+Original project material is MIT-licensed. The packages contain no official ASD standard or dictionary.
+ASD-STE100 is a trademark of ASD. These skills are independent and unofficial; neither certifies official compliance.
+asd-stv100 is not an ASD-issued Vietnamese standard or an official translation.
+
+This is a small agent-evaluated pilot, not a human-reader study or proof of broad superiority.
+Native-speaker diversity, other models, long conversations, live host auto-selection, and real operational use remain untested.
+Consult the documented limits before extending claims beyond the evidence.

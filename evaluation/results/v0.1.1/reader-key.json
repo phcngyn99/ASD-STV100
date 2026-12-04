@@ -1,0 +1,114 @@
+{
+  "C001": {
+    "all_fail": "not_established",
+    "some_pass": "not_established",
+    "some_fail": "yes"
+  },
+  "C002": {
+    "delete_target": "staging",
+    "check": "restore_check_passes",
+    "production": "never_delete",
+    "retention": "7_days"
+  },
+  "C003": {
+    "delete_target": "staging",
+    "check": "restore_check_passes",
+    "production": "never_delete",
+    "retention": "7_days"
+  },
+  "C004": {
+    "delete_target": "staging",
+    "check": "restore_check_passes",
+    "production": "never_delete",
+    "retention": "7_days"
+  },
+  "C009": {
+    "timeout_required": "yes",
+    "receipt_absent_required": "yes",
+    "non_idempotent_false_required": "yes",
+    "mandatory": "not_established"
+  },
+  "C012": {
+    "threshold": "1.5_V",
+    "comparison": "strictly_greater",
+    "duration": "3_seconds_continuous",
+    "equal": "no"
+  },
+  "C015": {
+    "per_server": "2",
+    "servers": "3",
+    "total": "6"
+  },
+  "C019": {
+    "restart_target": "unresolved"
+  },
+  "C020": {
+    "timeout_required": "yes",
+    "receipt_absent_required": "yes",
+    "non_idempotent_false_required": "yes",
+    "mandatory": "not_established"
+  },
+  "C022": {
+    "timeout_required": "yes",
+    "receipt_absent_required": "yes",
+    "non_idempotent_false_required": "yes",
+    "mandatory": "not_established"
+  },
+  "C024": {
+    "all_fail": "not_established",
+    "some_pass": "not_established",
+    "some_fail": "yes"
+  },
+  "C027": {
+    "restart_target": "unresolved"
+  },
+  "C028": {
+    "receipt": "not_yet_sent",
+    "worker": "processing",
+    "email": "worker_completed"
+  },
+  "C029": {
+    "restart_target": "unresolved"
+  },
+  "C030": {
+    "per_server": "2",
+    "servers": "3",
+    "total": "6"
+  },
+  "C031": {
+    "timeout_required": "yes",
+    "receipt_absent_required": "yes",
+    "non_idempotent_false_required": "yes",
+    "mandatory": "not_established"
+  },
+  "C036": {
+    "delete_target": "staging",
+    "check": "restore_check_passes",
+    "production": "never_delete",
+    "retention": "7_days"
+  },
+  "C038": {
+    "receipt": "not_yet_sent",
+    "worker": "processing",
+    "email": "worker_completed"
+  },
+  "C041": {
+    "threshold": "1.5_V",
+    "comparison": "strictly_greater",
+    "duration": "3_seconds_continuous",
+    "equal": "no"
+  },
+  "C043": {
+    "all_fail": "not_established",
+    "some_pass": "not_established",
+    "some_fail": "yes"
+  },
+  "C047": {
+    "restart_target": "unresolved"
+  },
+  "C048": {
+    "all_fail": "not_established",
+    "some_pass": "not_established",
+    "some_fail": "yes"
+  }
+}

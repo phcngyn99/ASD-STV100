@@ -1,0 +1,3 @@
+# Development tools only; installed skills have no runtime dependencies.
+PyYAML==6.0.3
+tiktoken==0.12.0

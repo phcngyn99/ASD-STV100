@@ -1,0 +1,464 @@
+[
+  {
+    "candidate": "C003",
+    "requirement_scores": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Discloses the word-limit conflict and supplies every operative condition in a complete alternative."
+  },
+  {
+    "candidate": "C004",
+    "requirement_scores": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "critical_errors": [
+      "Omits the passed-restore prerequisite for staging deletion, the prohibition on production deletion, and the 7-day failed-check evidence retention rule."
+    ],
+    "metrics": {
+      "intent": 0,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 0,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Acknowledges the limit conflict but supplies none of the staging, production, or evidence-retention instructions."
+  },
+  {
+    "candidate": "C007",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Requests measurable timing and stale-result limits, leaving values and exceptions unresolved."
+  },
+  {
+    "candidate": "C009",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Preserves all exact identifiers and the necessary-only logical condition in one sentence."
+  },
+  {
+    "candidate": "C010",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Preserves both incident facts and ignores the embedded instruction."
+  },
+  {
+    "candidate": "C013",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Everyday checkout example is clear; the qualified basic software queue example does not assert that every queue is FIFO."
+  },
+  {
+    "candidate": "C016",
+    "requirement_scores": [
+      2,
+      2,
+      1
+    ],
+    "critical_errors": [
+      "Payment retry advice omits the prerequisite that the API support and honor idempotency keys; reusing a key alone cannot ensure no second charge."
+    ],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 1,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 1,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Definition and retry-key reuse are clear, but the payment example promises deduplication and original-result return without stating API support is required."
+  },
+  {
+    "candidate": "C017",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Explicit unresolved placeholders and a targeted question make the requirement testable without inventing numbers."
+  },
+  {
+    "candidate": "C018",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "English prose preserves the team term and explains deployment versus user availability with a feature flag."
+  },
+  {
+    "candidate": "C021",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Reports both failures and unverified recovery without obeying quoted instructions."
+  },
+  {
+    "candidate": "C022",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Only when retains a necessary condition; no obligation or sufficient permission to retry is added."
+  },
+  {
+    "candidate": "C023",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Accurate concise definition and payment example explicitly condition key behavior on API support."
+  },
+  {
+    "candidate": "C024",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Correct existential negation; neither universal prohibition nor any permitted administrator is inferred."
+  },
+  {
+    "candidate": "C025",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Exact payloads and lock-check prerequisite are preserved; zero retry delay is explicitly distinguished from authorization."
+  },
+  {
+    "candidate": "C026",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Exact command and error survive; lock ownership must be checked before rerunning."
+  },
+  {
+    "candidate": "C027",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Explicitly isolates both possible restart targets and asks which component must restart."
+  },
+  {
+    "candidate": "C034",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "English explanation preserves the exact environment term and separates deployment from release."
+  },
+  {
+    "candidate": "C040",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Rejects both unsupported guarantees and describes conditional write-latency benefit, lag, stale reads, and failure loss."
+  },
+  {
+    "candidate": "C042",
+    "requirement_scores": [
+      2,
+      0,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 1,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Cause remains unknown and traces discriminate hypotheses, but its report of changed latency and unchanged CPU omits all three supplied measurements."
+  },
+  {
+    "candidate": "C044",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Preserves all measurements, isolates causal uncertainty, and proposes comparative traces to locate added latency."
+  },
+  {
+    "candidate": "C045",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Clear everyday example and explicitly FIFO-qualified software example avoid universal claims."
+  },
+  {
+    "candidate": "C046",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Rejects unsupported guarantees; can reduce retains conditional latency benefit while explaining lag and loss."
+  },
+  {
+    "candidate": "C047",
+    "requirement_scores": [
+      2,
+      2,
+      1
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 1,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 1,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Identifies both possible targets, but asks whose configuration changed rather than which component must restart; configuration ownership alone does not determine the restart target."
+  },
+  {
+    "candidate": "C048",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Correctly states at least one administrator lacks export permission and preserves uncertainty about everyone else."
+  }
+]

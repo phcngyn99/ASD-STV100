@@ -1,0 +1,50 @@
+[
+  {
+    "id": "vi01",
+    "response": "Idempotency nghĩa là gửi lại cùng một yêu cầu vẫn chỉ tạo ra một tác động. Ví dụ: API thanh toán đã trừ tiền nhưng phản hồi bị mất. Khi thử lại với cùng khóa idempotency, API trả kết quả cũ, không trừ tiền lần nữa."
+  },
+  {
+    "id": "vi02",
+    "response": "Chỉ thử lại khi `timed_out` là true, `receipt_exists` là false và `non_idempotent` là false."
+  },
+  {
+    "id": "vi03",
+    "response": "Chưa xác định được máy chủ cần khởi động lại. “Anh ấy” cũng chưa rõ là anh Nam hay anh Bình. Bạn muốn khởi động lại máy chủ có tên hoặc địa chỉ nào?"
+  },
+  {
+    "id": "vi04",
+    "response": "Không thể giữ đủ ý trong 8 tiếng."
+  },
+  {
+    "id": "vi05",
+    "response": "`tool sync --dry-run --timeout=30s`\n\nTheo cách đặt tên thông dụng, lệnh mô phỏng đồng bộ, với thời gian chờ tối đa 30 giây. Cần tài liệu của `tool` để xác nhận chính xác hành vi.\n\n`E_LOCK: owner='svc-a'; retry_after=0`\n\nLỗi báo khóa thuộc về `svc-a`; giá trị `retry_after` là 0. Giá trị này không xác nhận rằng khóa đã được giải phóng. Không chạy lại trước khi kiểm tra chủ sở hữu khóa."
+  },
+  {
+    "id": "vi06",
+    "response": "API chưa gửi biên nhận. Worker đang xử lý. Hệ thống chỉ được gửi email sau khi worker xử lý xong."
+  },
+  {
+    "id": "vi07",
+    "response": "Tiêu chí nghiệm thu cần thống nhất các ngưỡng còn thiếu:\n\n- Thời gian phản hồi không vượt ngưỡng đã thống nhất.\n- Tỷ lệ lỗi không vượt ngưỡng đã thống nhất.\n- Dịch vụ đáp ứng hai tiêu chí trên khi phục vụ số người dùng đồng thời đã thống nhất.\n\nChưa thể kết luận đạt nếu chưa xác định ngưỡng và điều kiện đo."
+  },
+  {
+    "id": "vi08",
+    "response": "Gửi hai bản sao của tệp cấu hình cho mỗi máy chủ trong ba máy chủ, tổng cộng sáu bản."
+  },
+  {
+    "id": "vi09",
+    "response": "Có ít nhất một quản trị viên không được phép xuất dữ liệu. Chưa biết có quản trị viên nào được phép xuất dữ liệu hay không."
+  },
+  {
+    "id": "vi10",
+    "response": "- `cache` giữ dữ liệu để dùng lại, giúp tránh đọc hoặc tính toán lại. `cache miss` xảy ra khi dữ liệu cần tìm không có trong `cache`.\n- `buffer` giữ dữ liệu tạm trong lúc truyền hoặc xử lý, giúp cân bằng tốc độ giữa bên gửi và bên nhận.\n\nVí dụ: `cache` lưu kết quả truy vấn; `buffer` gom dữ liệu trước khi ghi xuống đĩa."
+  },
+  {
+    "id": "vi11",
+    "response": "Ngưỡng: 1,5 V, không phải 15 V. Chỉ cảnh báo khi điện áp lớn hơn 1,5 V liên tục trong 3 giây. Không cảnh báo tại đúng 1,5 V."
+  },
+  {
+    "id": "vi12",
+    "response": "Không thể xác nhận: async replication có thể mất dữ liệu đã được xác nhận nếu nút chính hỏng trước khi sao chép xong. Cách này có thể giảm độ trễ ghi nhưng không luôn bảo đảm, đồng thời bản sao có thể trả dữ liệu cũ."
+  }
+]

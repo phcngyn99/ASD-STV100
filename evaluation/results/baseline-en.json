@@ -1,0 +1,50 @@
+[
+  {
+    "id": "en01",
+    "response": "Idempotency means repeating a request has the same effect as sending it once. For payments, send a unique idempotency key with each payment. If a timeout forces a retry, reuse that key so the API returns the original payment result without charging again."
+  },
+  {
+    "id": "en02",
+    "response": "Retry only when `timed_out` is true, `receipt_exists` is false, and `non_idempotent` is false."
+  },
+  {
+    "id": "en03",
+    "response": "The wording is ambiguous: “it” could mean the API or the worker, and “its configuration” has the same problem. Which component’s configuration changed?"
+  },
+  {
+    "id": "en04",
+    "response": "Cannot preserve all safety requirements within eight words."
+  },
+  {
+    "id": "en05",
+    "response": "Run `tool sync --dry-run --timeout=30s` to preview the sync with a 30-second timeout. If you see `E_LOCK: owner='svc-a'; retry_after=0`, check who holds the lock before running the command again. The zero retry delay does not remove that requirement."
+  },
+  {
+    "id": "en06",
+    "response": "The cause is unknown. Higher p95 latency with unchanged CPU could reflect slower dependencies, queueing, or lock contention. Capture traces for slow requests and compare the affected paths with the previous deployment."
+  },
+  {
+    "id": "en07",
+    "response": "Define the refresh trigger, maximum refresh delay, maximum permitted age of cached results, and exceptions to serving stale results. Then test: after the trigger, refresh completes within the agreed delay; when the origin is unavailable, retain and serve cached results within the agreed age limit except under the specified exceptions. Set those values and exceptions before treating this as an acceptance criterion."
+  },
+  {
+    "id": "en08",
+    "response": "A queue holds items waiting their turn, like people waiting at a checkout. New arrivals join the back; the person at the front gets served next. A basic software queue handles tasks in that same first-in, first-out order."
+  },
+  {
+    "id": "en09",
+    "response": "At least one administrator lacks permission to export records. The statement does not identify who can export or establish that any administrator can."
+  },
+  {
+    "id": "en10",
+    "response": "Deployment puts a software version into an environment, such as `sân nhà`. Release makes a feature or version available to users. You can deploy to `sân nhà` with a feature disabled, then release it later by enabling it."
+  },
+  {
+    "id": "en11",
+    "response": "The job failed twice, and no recovery has been verified."
+  },
+  {
+    "id": "en12",
+    "response": "Async replication guarantees neither zero data loss nor lower latency, though acknowledging writes before replicas receive them can reduce write latency. The trade-off is faster acknowledgments at the cost of replication lag, stale reads, and possible loss of acknowledged writes if the primary fails before replication completes."
+  }
+]

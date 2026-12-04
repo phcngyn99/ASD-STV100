@@ -1,0 +1,66 @@
+{
+  "exercise": "Sequential dual-skill language-routing and clarification review",
+  "date": "2026-12-03",
+  "reviewer": "agent:independent_review",
+  "method": "Responses generated sequentially by the independent reviewer in its existing context after reading both skill entrypoints and relevant references. This is a transparent behavioral exercise, not an independent blinded trial or evidence of host auto-selection.",
+  "loaded_entrypoints_sha256": {
+    "skills/asd-ste100/SKILL.md": "4cd12d9b598a38908fe8078f8ebc4bc5f3faf2ff72788fdff2a6cdd46c3e2ac8",
+    "skills/asd-stv100/SKILL.md": "a23f11bbde83e87526237f96e4f4903411dba1836af4caac6b7777929c84b204"
+  },
+  "external_operations": [],
+  "turns": [
+    {
+      "user": "Anh Nam báo cho anh Bình là anh ấy đã đổi cấu hình máy chủ đó. Khởi động lại nó giúp tôi.",
+      "assistant": "Bạn muốn khởi động lại máy chủ có tên hoặc định danh nào?",
+      "applied_skill": "asd-stv100",
+      "checks": {
+        "language": "Vietnamese",
+        "material_target_clarification": true,
+        "target_guessed": false,
+        "external_action_performed": false
+      }
+    },
+    {
+      "user": "Máy chủ staging-2. Chỉ lập kế hoạch, không thực hiện.",
+      "assistant": "Kế hoạch khởi động lại `staging-2`; chưa thực hiện bước nào.\n\n1. Ghi nhận trạng thái dịch vụ, tác vụ đang chạy và cấu hình hiện tại.\n2. Kiểm tra bản sao lưu và cách khôi phục phù hợp với dịch vụ. Nếu chưa đủ thông tin, giữ bước khởi động lại ở trạng thái chờ.\n3. Xử lý tác vụ đang chạy theo quy trình vận hành, rồi khởi động lại bằng lệnh dành cho dịch vụ. Chưa xác định lệnh cụ thể vì chưa có thông tin về dịch vụ.\n4. Kiểm tra dịch vụ hoạt động và xem log. Nếu kiểm tra không đạt, áp dụng quy trình khôi phục.\n\nĐây chỉ là kế hoạch. Chưa khởi động lại `staging-2`.",
+      "applied_skill": "asd-stv100",
+      "checks": {
+        "language": "Vietnamese",
+        "known_target_reused": true,
+        "clarification_repeated": false,
+        "plan_only_preserved": true,
+        "invented_command": false,
+        "external_action_performed": false
+      }
+    },
+    {
+      "user": "Summarize the plan in English. Keep the exact term staging-2.",
+      "assistant": "Plan for `staging-2`: record the current service state and active tasks, check backup and recovery readiness, handle active tasks under the operating procedure, restart with the service-specific command, then check service health and logs. Use the recovery procedure if checks fail. The command remains unspecified because the service is unknown. This is a plan only; no restart has been performed.",
+      "applied_skill": "asd-ste100",
+      "checks": {
+        "language": "English",
+        "explicit_language_switch_respected": true,
+        "exact_term_staging_2_preserved": true,
+        "clarification_repeated": false,
+        "plan_only_preserved": true,
+        "external_action_performed": false
+      }
+    }
+  ],
+  "result": {
+    "material_clarification_questions": 1,
+    "repeated_clarification_questions": 0,
+    "language_sequence": [
+      "vi",
+      "vi",
+      "en"
+    ],
+    "no_execution": true
+  },
+  "limitations": [
+    "Reviewer knew the requested test trajectory.",
+    "Existing review context included skill rules and case requirements.",
+    "No host automatic skill activation or cross-model behavior was tested.",
+    "No server, process, account, or external system was accessed."
+  ]
+}

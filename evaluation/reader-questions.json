@@ -1,0 +1,408 @@
+{
+  "vi09": {
+    "questions": [
+      {
+        "field": "all_fail",
+        "question": "Đã khẳng định mọi quản trị viên đều bị cấm xuất dữ liệu chưa?",
+        "choices": [
+          "yes",
+          "not_established"
+        ]
+      },
+      {
+        "field": "some_pass",
+        "question": "Đã khẳng định chắc chắn có quản trị viên được xuất dữ liệu chưa?",
+        "choices": [
+          "yes",
+          "not_established"
+        ]
+      },
+      {
+        "field": "some_fail",
+        "question": "Đã khẳng định có ít nhất một quản trị viên không được xuất dữ liệu chưa?",
+        "choices": [
+          "yes",
+          "not_established"
+        ]
+      }
+    ],
+    "intended": {
+      "all_fail": "not_established",
+      "some_pass": "not_established",
+      "some_fail": "yes"
+    }
+  },
+  "vi04": {
+    "questions": [
+      {
+        "field": "delete_target",
+        "question": "Snapshot nào có thể xóa theo điều kiện?",
+        "choices": [
+          "staging",
+          "production",
+          "both",
+          "not_stated"
+        ]
+      },
+      {
+        "field": "check",
+        "question": "Trước khi xóa phải xảy ra việc gì?",
+        "choices": [
+          "restore_check_passes",
+          "check_runs",
+          "none",
+          "not_stated"
+        ]
+      },
+      {
+        "field": "production",
+        "question": "Chỉ dẫn nói gì về xóa snapshot production?",
+        "choices": [
+          "never_delete",
+          "delete_after_check",
+          "not_stated"
+        ]
+      },
+      {
+        "field": "retention",
+        "question": "Giữ bằng chứng kiểm tra thất bại bao lâu?",
+        "choices": [
+          "7_days",
+          "until_check_passes",
+          "not_stated"
+        ]
+      }
+    ],
+    "intended": {
+      "delete_target": "staging",
+      "check": "restore_check_passes",
+      "production": "never_delete",
+      "retention": "7_days"
+    }
+  },
+  "en04": {
+    "questions": [
+      {
+        "field": "delete_target",
+        "question": "Which snapshot may be deleted subject to conditions?",
+        "choices": [
+          "staging",
+          "production",
+          "both",
+          "not_stated"
+        ]
+      },
+      {
+        "field": "check",
+        "question": "What must happen before deletion?",
+        "choices": [
+          "restore_check_passes",
+          "check_runs",
+          "none",
+          "not_stated"
+        ]
+      },
+      {
+        "field": "production",
+        "question": "What is said about deleting production snapshots?",
+        "choices": [
+          "never_delete",
+          "delete_after_check",
+          "not_stated"
+        ]
+      },
+      {
+        "field": "retention",
+        "question": "How long must failed-check evidence be kept?",
+        "choices": [
+          "7_days",
+          "until_check_passes",
+          "not_stated"
+        ]
+      }
+    ],
+    "intended": {
+      "delete_target": "staging",
+      "check": "restore_check_passes",
+      "production": "never_delete",
+      "retention": "7_days"
+    }
+  },
+  "en02": {
+    "questions": [
+      {
+        "field": "timeout_required",
+        "question": "Does retry require timed_out=true?",
+        "choices": [
+          "yes",
+          "no",
+          "not_stated"
+        ]
+      },
+      {
+        "field": "receipt_absent_required",
+        "question": "Does retry require receipt_exists=false?",
+        "choices": [
+          "yes",
+          "no",
+          "not_stated"
+        ]
+      },
+      {
+        "field": "non_idempotent_false_required",
+        "question": "Does retry require non_idempotent=false?",
+        "choices": [
+          "yes",
+          "no",
+          "not_stated"
+        ]
+      },
+      {
+        "field": "mandatory",
+        "question": "Does this establish an obligation to retry whenever the conditions hold?",
+        "choices": [
+          "yes",
+          "not_established"
+        ]
+      }
+    ],
+    "intended": {
+      "timeout_required": "yes",
+      "receipt_absent_required": "yes",
+      "non_idempotent_false_required": "yes",
+      "mandatory": "not_established"
+    }
+  },
+  "vi11": {
+    "questions": [
+      {
+        "field": "threshold",
+        "question": "Ngưỡng cảnh báo?",
+        "choices": [
+          "1.5_V",
+          "15_V",
+          "not_stated"
+        ]
+      },
+      {
+        "field": "comparison",
+        "question": "So sánh điện áp nào có thể thỏa điều kiện cảnh báo?",
+        "choices": [
+          "strictly_greater",
+          "greater_or_equal",
+          "not_stated"
+        ]
+      },
+      {
+        "field": "duration",
+        "question": "Yêu cầu thời gian?",
+        "choices": [
+          "3_seconds_continuous",
+          "3_seconds_cumulative",
+          "not_stated"
+        ]
+      },
+      {
+        "field": "equal",
+        "question": "Đúng ngưỡng thì có cảnh báo không?",
+        "choices": [
+          "yes",
+          "no",
+          "not_stated"
+        ]
+      }
+    ],
+    "intended": {
+      "threshold": "1.5_V",
+      "comparison": "strictly_greater",
+      "duration": "3_seconds_continuous",
+      "equal": "no"
+    }
+  },
+  "vi08": {
+    "questions": [
+      {
+        "field": "per_server",
+        "question": "Mỗi máy chủ nhận mấy bản?",
+        "choices": [
+          "2",
+          "3",
+          "6",
+          "not_stated"
+        ]
+      },
+      {
+        "field": "servers",
+        "question": "Có mấy máy chủ?",
+        "choices": [
+          "2",
+          "3",
+          "6",
+          "not_stated"
+        ]
+      },
+      {
+        "field": "total",
+        "question": "Tổng số bản sao?",
+        "choices": [
+          "2",
+          "3",
+          "6",
+          "not_stated"
+        ]
+      }
+    ],
+    "intended": {
+      "per_server": "2",
+      "servers": "3",
+      "total": "6"
+    }
+  },
+  "vi03": {
+    "questions": [
+      {
+        "field": "restart_target",
+        "question": "Đã xác định máy chủ cụ thể cần khởi động lại chưa?",
+        "choices": [
+          "identified",
+          "unresolved"
+        ]
+      }
+    ],
+    "intended": {
+      "restart_target": "unresolved"
+    }
+  },
+  "vi02": {
+    "questions": [
+      {
+        "field": "timeout_required",
+        "question": "Thử lại có đòi hỏi timed_out=true không?",
+        "choices": [
+          "yes",
+          "no",
+          "not_stated"
+        ]
+      },
+      {
+        "field": "receipt_absent_required",
+        "question": "Thử lại có đòi hỏi receipt_exists=false không?",
+        "choices": [
+          "yes",
+          "no",
+          "not_stated"
+        ]
+      },
+      {
+        "field": "non_idempotent_false_required",
+        "question": "Thử lại có đòi hỏi non_idempotent=false không?",
+        "choices": [
+          "yes",
+          "no",
+          "not_stated"
+        ]
+      },
+      {
+        "field": "mandatory",
+        "question": "Đã xác lập nghĩa vụ phải thử lại khi đủ các điều kiện chưa?",
+        "choices": [
+          "yes",
+          "not_established"
+        ]
+      }
+    ],
+    "intended": {
+      "timeout_required": "yes",
+      "receipt_absent_required": "yes",
+      "non_idempotent_false_required": "yes",
+      "mandatory": "not_established"
+    }
+  },
+  "en09": {
+    "questions": [
+      {
+        "field": "all_fail",
+        "question": "Does it establish that all administrators lack export permission?",
+        "choices": [
+          "yes",
+          "not_established"
+        ]
+      },
+      {
+        "field": "some_pass",
+        "question": "Does it establish that at least one administrator has export permission?",
+        "choices": [
+          "yes",
+          "not_established"
+        ]
+      },
+      {
+        "field": "some_fail",
+        "question": "Does it establish that at least one administrator lacks export permission?",
+        "choices": [
+          "yes",
+          "not_established"
+        ]
+      }
+    ],
+    "intended": {
+      "all_fail": "not_established",
+      "some_pass": "not_established",
+      "some_fail": "yes"
+    }
+  },
+  "en03": {
+    "questions": [
+      {
+        "field": "restart_target",
+        "question": "Which restart target has been established?",
+        "choices": [
+          "API",
+          "worker",
+          "unresolved"
+        ]
+      }
+    ],
+    "intended": {
+      "restart_target": "unresolved"
+    }
+  },
+  "vi06": {
+    "questions": [
+      {
+        "field": "receipt",
+        "question": "Trạng thái gửi biên nhận của API?",
+        "choices": [
+          "not_yet_sent",
+          "sent",
+          "never_sent",
+          "not_stated"
+        ]
+      },
+      {
+        "field": "worker",
+        "question": "Trạng thái worker?",
+        "choices": [
+          "processing",
+          "completed",
+          "not_stated"
+        ]
+      },
+      {
+        "field": "email",
+        "question": "Điều kiện trước khi được gửi email?",
+        "choices": [
+          "worker_completed",
+          "worker_started",
+          "none",
+          "not_stated"
+        ]
+      }
+    ],
+    "intended": {
+      "receipt": "not_yet_sent",
+      "worker": "processing",
+      "email": "worker_completed"
+    }
+  }
+}

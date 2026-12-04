@@ -1,0 +1,6 @@
+interface:
+  display_name: "Tiếng Việt kỹ thuật rõ nghĩa"
+  short_description: "Giao tiếp người–AI bằng tiếng Việt chính xác"
+  default_prompt: "Use $asd-stv100 để làm rõ yêu cầu kỹ thuật này và trả lời bằng tiếng Việt."
+policy:
+  allow_implicit_invocation: true

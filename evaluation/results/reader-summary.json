@@ -1,0 +1,30 @@
+{
+  "en-baseline": {
+    "fields": 12,
+    "agreement": 12,
+    "reader_a_correct": 8,
+    "reader_b_correct": 8,
+    "disagreements": []
+  },
+  "en-guided": {
+    "fields": 12,
+    "agreement": 12,
+    "reader_a_correct": 12,
+    "reader_b_correct": 12,
+    "disagreements": []
+  },
+  "vi-baseline": {
+    "fields": 22,
+    "agreement": 22,
+    "reader_a_correct": 18,
+    "reader_b_correct": 18,
+    "disagreements": []
+  },
+  "vi-guided": {
+    "fields": 22,
+    "agreement": 22,
+    "reader_a_correct": 22,
+    "reader_b_correct": 22,
+    "disagreements": []
+  }
+}

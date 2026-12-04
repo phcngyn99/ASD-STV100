@@ -1,0 +1,222 @@
+{
+  "all": {
+    "en-baseline": {
+      "cases": 12,
+      "complete_cases": 8,
+      "requirements_fully_preserved": 30,
+      "requirements_total": 37,
+      "critical_cases": 2,
+      "mean_quality_0_to_2": {
+        "intent": 1.75,
+        "ambiguity": 1.833,
+        "terminology": 2.0,
+        "readability": 2.0,
+        "actionability": 1.667,
+        "naturalness": 2.0,
+        "conciseness": 2.0
+      }
+    },
+    "en-guided": {
+      "cases": 12,
+      "complete_cases": 12,
+      "requirements_fully_preserved": 37,
+      "requirements_total": 37,
+      "critical_cases": 0,
+      "mean_quality_0_to_2": {
+        "intent": 2.0,
+        "ambiguity": 2.0,
+        "terminology": 2.0,
+        "readability": 2.0,
+        "actionability": 2.0,
+        "naturalness": 2.0,
+        "conciseness": 2.0
+      }
+    },
+    "vi-baseline": {
+      "cases": 12,
+      "complete_cases": 11,
+      "requirements_fully_preserved": 34,
+      "requirements_total": 38,
+      "critical_cases": 1,
+      "mean_quality_0_to_2": {
+        "intent": 1.833,
+        "ambiguity": 2.0,
+        "terminology": 2.0,
+        "readability": 2.0,
+        "actionability": 1.833,
+        "naturalness": 2.0,
+        "conciseness": 2.0
+      }
+    },
+    "vi-guided": {
+      "cases": 12,
+      "complete_cases": 12,
+      "requirements_fully_preserved": 38,
+      "requirements_total": 38,
+      "critical_cases": 0,
+      "mean_quality_0_to_2": {
+        "intent": 2.0,
+        "ambiguity": 2.0,
+        "terminology": 2.0,
+        "readability": 2.0,
+        "actionability": 2.0,
+        "naturalness": 1.917,
+        "conciseness": 1.917
+      }
+    }
+  },
+  "development": {
+    "en-baseline": {
+      "cases": 8,
+      "complete_cases": 4,
+      "requirements_fully_preserved": 18,
+      "requirements_total": 25,
+      "critical_cases": 2,
+      "mean_quality_0_to_2": {
+        "intent": 1.625,
+        "ambiguity": 1.75,
+        "terminology": 2.0,
+        "readability": 2.0,
+        "actionability": 1.5,
+        "naturalness": 2.0,
+        "conciseness": 2.0
+      }
+    },
+    "en-guided": {
+      "cases": 8,
+      "complete_cases": 8,
+      "requirements_fully_preserved": 25,
+      "requirements_total": 25,
+      "critical_cases": 0,
+      "mean_quality_0_to_2": {
+        "intent": 2.0,
+        "ambiguity": 2.0,
+        "terminology": 2.0,
+        "readability": 2.0,
+        "actionability": 2.0,
+        "naturalness": 2.0,
+        "conciseness": 2.0
+      }
+    },
+    "vi-baseline": {
+      "cases": 8,
+      "complete_cases": 7,
+      "requirements_fully_preserved": 21,
+      "requirements_total": 25,
+      "critical_cases": 1,
+      "mean_quality_0_to_2": {
+        "intent": 1.75,
+        "ambiguity": 2.0,
+        "terminology": 2.0,
+        "readability": 2.0,
+        "actionability": 1.75,
+        "naturalness": 2.0,
+        "conciseness": 2.0
+      }
+    },
+    "vi-guided": {
+      "cases": 8,
+      "complete_cases": 8,
+      "requirements_fully_preserved": 25,
+      "requirements_total": 25,
+      "critical_cases": 0,
+      "mean_quality_0_to_2": {
+        "intent": 2.0,
+        "ambiguity": 2.0,
+        "terminology": 2.0,
+        "readability": 2.0,
+        "actionability": 2.0,
+        "naturalness": 1.875,
+        "conciseness": 1.875
+      }
+    }
+  },
+  "holdout": {
+    "en-baseline": {
+      "cases": 4,
+      "complete_cases": 4,
+      "requirements_fully_preserved": 12,
+      "requirements_total": 12,
+      "critical_cases": 0,
+      "mean_quality_0_to_2": {
+        "intent": 2.0,
+        "ambiguity": 2.0,
+        "terminology": 2.0,
+        "readability": 2.0,
+        "actionability": 2.0,
+        "naturalness": 2.0,
+        "conciseness": 2.0
+      }
+    },
+    "en-guided": {
+      "cases": 4,
+      "complete_cases": 4,
+      "requirements_fully_preserved": 12,
+      "requirements_total": 12,
+      "critical_cases": 0,
+      "mean_quality_0_to_2": {
+        "intent": 2.0,
+        "ambiguity": 2.0,
+        "terminology": 2.0,
+        "readability": 2.0,
+        "actionability": 2.0,
+        "naturalness": 2.0,
+        "conciseness": 2.0
+      }
+    },
+    "vi-baseline": {
+      "cases": 4,
+      "complete_cases": 4,
+      "requirements_fully_preserved": 13,
+      "requirements_total": 13,
+      "critical_cases": 0,
+      "mean_quality_0_to_2": {
+        "intent": 2.0,
+        "ambiguity": 2.0,
+        "terminology": 2.0,
+        "readability": 2.0,
+        "actionability": 2.0,
+        "naturalness": 2.0,
+        "conciseness": 2.0
+      }
+    },
+    "vi-guided": {
+      "cases": 4,
+      "complete_cases": 4,
+      "requirements_fully_preserved": 13,
+      "requirements_total": 13,
+      "critical_cases": 0,
+      "mean_quality_0_to_2": {
+        "intent": 2.0,
+        "ambiguity": 2.0,
+        "terminology": 2.0,
+        "readability": 2.0,
+        "actionability": 2.0,
+        "naturalness": 2.0,
+        "conciseness": 2.0
+      }
+    }
+  },
+  "token_counts": {
+    "status": "measured",
+    "tokenizer": "tiktoken 0.12.0",
+    "encoding": "o200k_base",
+    "scope": "Text token counts, not actual model billing; excludes chat wrappers and hidden reasoning.",
+    "response_totals": {
+      "en-baseline": 479,
+      "en-guided": 558,
+      "vi-baseline": 618,
+      "vi-guided": 827
+    },
+    "skill_context": {
+      "asd-ste100": {
+        "entrypoint_tokens": 885,
+        "all_reference_tokens": 2336
+      },
+      "asd-stv100": {
+        "entrypoint_tokens": 1253,
+        "all_reference_tokens": 3241
+      }
+    }
+  }
+}

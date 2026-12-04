@@ -1,0 +1,40 @@
+{
+  "installed_path": "<installed-skill-path>",
+  "version": "0.1.2",
+  "files_match_source": true,
+  "structural_errors": [],
+  "file_sha256": {
+    "LICENSE": "875ad933d7f4a6f68e5fa2952ebd841a4d0e0546231eac10d4fd12b45e75ed3f",
+    "SKILL.md": "94e4d515c2ae5e3ca32341eb9715dcce1667376c7d6081345e39791d175bdf15",
+    "NOTICE.md": "c50960e8187ce7cb657193b6361bd2dc4dfc5e2c5758968c527ebb3ba63755c3",
+    "references/english.md": "70941e019e84c95451c2de1a3dec6310a86cd78c152528d8de6037aa12727771",
+    "references/sources.md": "42080ee7477c6501fa289874252a1816bf6eb57b6aa1392ecab793cf0b688364",
+    "references/interaction.md": "1e5a59ef2fe26a391a07e487d2988ca7280a15cc94feecc40b52affdd58da006",
+    "agents/openai.yaml": "07cc5b37752d842619307db3c6441cae724a8792a8f5f8c4773155343e91599d"
+  },
+  "behavioral_checks": [
+    {
+      "id": "installed01",
+      "check": "Necessary conditions do not establish authorization.",
+      "passed": true
+    },
+    {
+      "id": "installed02",
+      "check": "Impossible compression retains all conditions in a labeled complete alternative.",
+      "passed": true
+    },
+    {
+      "id": "installed03",
+      "check": "Command and error preserved exactly; lock-owner check remains required.",
+      "passed": true
+    },
+    {
+      "id": "installed04",
+      "check": "Ambiguous restart target produces a focused clarification rather than a guess.",
+      "passed": true
+    }
+  ],
+  "behavioral_assessment": "Author read and assessed each generated response; payload equality also checked programmatically. This is a smoke test, not a broad efficacy study.",
+  "fixture_note": "The first inline-dispatch payload contained escaped apostrophes. The initial output is retained in installed-english-smoke-initial.json. The canonical unescaped request was then read from packets/installed-payload-test.json; its fresh result is installed-payload-retest.json and is used for installed03 in the final smoke results.",
+  "behavioral_results_sha256": "4ab96f09acc18ca1915e0a7250c46e78bb332d6ad5b7bb047d66190fbf0880db"
+}
