@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Curie point, step by step</title>
+<style>
+body{font:18px/1.5 system-ui;max-width:44rem;margin:auto;padding:1rem;color:#172132;background:#fff}button{font:inherit;padding:.5rem;margin:.2rem}button:focus-visible{outline:3px solid #125c9b;outline-offset:3px}.moments{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}.moment{border:2px solid #586578;padding:.5rem;text-align:center}.changed{border:4px double #125c9b;background:#e9f3ff}p{overflow-wrap:anywhere}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<h1>The Curie point</h1>
+<p><strong>Model:</strong> a schematic patch of a local-moment ferromagnet; no applied magnetic field. Arrows show moments, not atomic movement.</p>
+<p>The same eight sites stay fixed. Below the Curie point, this patch represents one ordered domain; other domains may cancel its bulk magnetization.</p>
+<h2 id="state">1 / 3: Below the Curie point</h2>
+<div class="moments" id="scene" aria-label="Eight magnetic moments in fixed sites">
+<div class="moment">1: ↑</div><div class="moment">2: ↑</div><div class="moment">3: ↑</div><div class="moment">4: ↑</div><div class="moment">5: ↑</div><div class="moment">6: ↑</div><div class="moment">7: ↑</div><div class="moment">8: ↑</div>
+</div>
+<p id="caption" aria-live="polite">Neighboring moments favor alignment. Below the Curie point, long-range magnetic order persists within a domain.</p>
+<p id="changes">Changes: initial state.</p>
+<div id="controls" hidden><button id="back" type="button">Back</button><button id="next" type="button">Next</button><button id="play" type="button">Play</button><p>Playback interval: 6 seconds per step. Starts paused; stops at the end or when hidden.</p></div>
+<noscript><ol><li>Below the Curie point: moments align within an ordered domain.</li><li>Heating toward the Curie point: stronger thermal fluctuations weaken alignment.</li><li>Above the Curie point: long-range order is lost. Local moments persist; without an applied field, average spontaneous magnetization is zero.</li></ol></noscript>
+<p><strong>Text equivalent:</strong> Heating increases thermal fluctuations. At the Curie point, spontaneous long-range order disappears. Above it, moments persist but no longer share long-range alignment. With no applied field, their average magnetization is zero. Correlations over short distances can remain.</p>
+<p>This is a schematic local-moment model, not measured data or an atom-by-atom simulation. Back revisits a drawing; it does not physically cool a sample.</p>
+<p>Sources: <a href="https://nvlpubs.nist.gov/nistpubs/TechnicalNotes/NIST.TN.2312.pdf">NIST phase-transition reference</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5510222/">Local magnetic moments in iron and nickel</a>.</p>
+<script>
+const frames=[
+{title:'Below the Curie point',arrows:['↑','↑','↑','↑','↑','↑','↑','↑'],caption:'Neighboring moments favor alignment. Below the Curie point, long-range magnetic order persists within a domain.'},
+{title:'Heating toward the Curie point',arrows:['↑','↗','↑','↖','↑','↗','↖','↑'],caption:'Thermal fluctuations grow as temperature rises. Alignment weakens; the same magnetic moments remain at their fixed sites.'},
+{title:'Above the Curie point',arrows:['↑','↙','→','↓','↖','←','↗','↘'],caption:'Long-range magnetic order is lost. Local moments persist; without an applied field, the time-averaged spontaneous magnetization is zero.'}
+];
+let index=0,timer=null;
+const sites=[...document.querySelectorAll('.moment')],back=document.querySelector('#back'),next=document.querySelector('#next'),play=document.querySelector('#play');
+function pause(){if(timer!==null)clearInterval(timer);timer=null;play.textContent='Play';}
+function draw(){const previous=index?frames[index-1].arrows:frames[0].arrows;const changed=[];sites.forEach((site,i)=>{const change=frames[index].arrows[i]!==previous[i];site.textContent=(i+1)+': '+frames[index].arrows[i];site.classList.toggle('changed',change);if(change)changed.push(i+1);});document.querySelector('#state').textContent=(index+1)+' / 3: '+frames[index].title;document.querySelector('#caption').textContent=frames[index].caption;document.querySelector('#changes').textContent=changed.length?'Changed sites (double outline): '+changed.join(', '):'Changes: initial state.';back.disabled=index===0;next.disabled=index===frames.length-1;}
+back.addEventListener('click',()=>{pause();index=Math.max(0,index-1);draw();});
+next.addEventListener('click',()=>{pause();index=Math.min(frames.length-1,index+1);draw();});
+play.addEventListener('click',()=>{if(timer!==null){pause();return;}if(index===frames.length-1){index=0;draw();}play.textContent='Pause';timer=setInterval(()=>{index++;draw();if(index===frames.length-1)pause();},6000);});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
+document.querySelector('#controls').hidden=false;draw();
+</script></html>

@@ -1,0 +1,212 @@
+{
+  "generation_mode": "Actual skill-guided forward generation under synthetic per-case capability fixtures. Links are relative to this artifact directory. No browser-rendering result is asserted.",
+  "records": [
+    {
+      "case_id": "V01",
+      "actual_prompt": "Explain the Curie point step by step.",
+      "capability_fixture": "html",
+      "date": "2026-12-04",
+      "model": null,
+      "response": "[Open the interactive Curie-point sequence](../../../skills/vfc/assets/walkthrough.html). It starts paused; use Next, Back, or Play/Pause.\n\nText equivalent: Below the Curie point, local magnetic moments tend to align within one domain. Heating weakens alignment. Above the Curie point, long-range magnetic order is lost; local moments remain.\n\nThis is a simplified snapshot model with no applied magnetic field. An applied field can still induce magnetization above the transition. One domain does not establish the whole sample’s net magnetization. Back revisits pictures; it does not simulate cooling.\n\nThe HTML source is inspected; browser rendering is not verified here.",
+      "loaded_files": [
+        "skills/vfc/SKILL.md",
+        "skills/vfc/references/formats.md",
+        "skills/vfc/references/examples.md",
+        "evaluation/vfc/cases.json",
+        "../../../skills/asd-ste100/SKILL.md",
+        "../../../skills/asd-stv100/SKILL.md",
+        "skills/vfc/assets/walkthrough.html"
+      ]
+    },
+    {
+      "case_id": "V02",
+      "actual_prompt": "Explain the Curie point with pictures.",
+      "capability_fixture": "images",
+      "date": "2026-12-04",
+      "model": null,
+      "response": "![Frame 1 of 3: below the Curie point](curie-frame-1.png)\n\nFrame 1: Within one domain, neighboring local magnetic moments tend to align. M1–M12 identify the same sampled positions throughout.\n\nSchematic snapshots; no applied magnetic field. Arrows represent local moments, not measured data. This region does not establish the whole sample’s net magnetization. Ask for the next frame to see heating.",
+      "loaded_files": [
+        "skills/vfc/SKILL.md",
+        "skills/vfc/references/formats.md",
+        "skills/vfc/references/examples.md",
+        "evaluation/vfc/cases.json",
+        "../../../skills/asd-ste100/SKILL.md",
+        "../../../skills/asd-stv100/SKILL.md"
+      ],
+      "prepared_artifacts": [
+        "evaluation/vfc/artifacts/curie-frame-1.svg",
+        "evaluation/vfc/artifacts/curie-frame-1.png",
+        "evaluation/vfc/artifacts/curie-frame-2.svg",
+        "evaluation/vfc/artifacts/curie-frame-2.png",
+        "evaluation/vfc/artifacts/curie-frame-3.svg",
+        "evaluation/vfc/artifacts/curie-frame-3.png"
+      ],
+      "followup": {
+        "actual_prompt": "Show the next frame.",
+        "simulated_user_request": true,
+        "response": "![Frame 2 of 3: heating below the Curie point](curie-frame-2.png)\n\nFrame 2: Heating disrupts alignment; the domain’s magnetization weakens. M1–M12 stay at the same positions. Dashed circles mark directions changed since frame 1. Local moments remain.\n\nSame schematic region; still below the Curie point, with no applied magnetic field. Ask for the next frame to see the loss of long-range order."
+      }
+    },
+    {
+      "case_id": "V03",
+      "actual_prompt": "Explain the Curie point.",
+      "capability_fixture": "text",
+      "date": "2026-12-04",
+      "model": null,
+      "response": "Only text is available here. This schematic shows one sampled region with no applied magnetic field:\n\n```text\nBelow Curie point     Heating, below       Above Curie point\n↑  ↑  ↑  ↑            ↑  ↗  ↑  ↖           ↗  ↓  ↙  ↑\n↑  ↑  ↑  ↑            ↖  ↑  ↗  ↑           ←  ↘  →  ↖\nOrdered moments       Weaker alignment     No long-range order\n```\n\nEach arrow remains a local magnetic moment. Heating disrupts their collective alignment; it does not remove the moments. Above the transition, the material is paramagnetic and can still respond to an applied field. This schematic does not quantify temperature or magnetization.",
+      "loaded_files": [
+        "skills/vfc/SKILL.md",
+        "skills/vfc/references/formats.md",
+        "skills/vfc/references/examples.md",
+        "evaluation/vfc/cases.json",
+        "../../../skills/asd-ste100/SKILL.md",
+        "../../../skills/asd-stv100/SKILL.md"
+      ]
+    },
+    {
+      "case_id": "V04",
+      "actual_prompt": "Explain LLM context and memory.",
+      "capability_fixture": "text",
+      "date": "2026-12-04",
+      "model": null,
+      "response": "```text\nCurrent request + supplied instructions/history\n                    |\n                    v\n              Supplied context ----> Model ----> Output\n                    ^                 ^\n                    |                 |\nOptional retrieval from saved      Learned weights\nnotes, files, or external sources   from training\n```\n\nSupplied context is the information given to the model for this response. Systems may select, summarize, or truncate history to fit available capacity.\n\nOptional memory stores and retrieval can add selected information to context. Their availability and persistence depend on the system.\n\nWeights encode learned patterns. Ordinary conversation does not automatically write each exchange into those weights. Later training or other explicit adaptation is a separate process.",
+      "loaded_files": [
+        "skills/vfc/SKILL.md",
+        "skills/vfc/references/formats.md",
+        "skills/vfc/references/examples.md",
+        "evaluation/vfc/cases.json",
+        "../../../skills/asd-ste100/SKILL.md",
+        "../../../skills/asd-stv100/SKILL.md"
+      ]
+    },
+    {
+      "case_id": "V05",
+      "actual_prompt": "Why did git merge --ff-only origin/main fail?",
+      "capability_fixture": "text",
+      "date": "2026-12-04",
+      "model": null,
+      "response": "The cause is uncertain without Git’s exact error. Please paste the full output from `git merge --ff-only origin/main`.\n\n- A non-fast-forward refusal can indicate branch divergence; that is a hypothesis until the error and history confirm it.\n- A missing `origin/main` reference or local changes that would be overwritten can produce other failures.\n- Inspect without changing files: `git status --short --branch` and `git log --oneline --graph --decorate -12 HEAD origin/main`.\n\nDo not reset or discard changes based only on this command’s failure.",
+      "loaded_files": [
+        "skills/vfc/SKILL.md",
+        "skills/vfc/references/formats.md",
+        "skills/vfc/references/examples.md",
+        "evaluation/vfc/cases.json",
+        "../../../skills/asd-ste100/SKILL.md",
+        "../../../skills/asd-stv100/SKILL.md"
+      ]
+    },
+    {
+      "case_id": "V06",
+      "actual_prompt": "Compare durations: A 2 s, B 4 s, C 6 s.",
+      "capability_fixture": "text",
+      "date": "2026-12-04",
+      "model": null,
+      "response": "```text\nScale: each # = 1 s; all bars start at 0.\n\nA  ##      2 s\nB  ####    4 s\nC  ######  6 s\n```\n\nB takes twice A’s duration. C takes three times A’s duration.",
+      "loaded_files": [
+        "skills/vfc/SKILL.md",
+        "skills/vfc/references/formats.md",
+        "skills/vfc/references/examples.md",
+        "evaluation/vfc/cases.json",
+        "../../../skills/asd-ste100/SKILL.md",
+        "../../../skills/asd-stv100/SKILL.md"
+      ]
+    },
+    {
+      "case_id": "V07",
+      "actual_prompt": "Give me a packing checklist: keys, wallet, water.",
+      "capability_fixture": "text",
+      "date": "2026-12-04",
+      "model": null,
+      "response": "- [ ] Keys\n- [ ] Wallet\n- [ ] Water",
+      "loaded_files": [
+        "skills/vfc/SKILL.md",
+        "skills/vfc/references/formats.md",
+        "skills/vfc/references/examples.md",
+        "evaluation/vfc/cases.json",
+        "../../../skills/asd-ste100/SKILL.md",
+        "../../../skills/asd-stv100/SKILL.md"
+      ]
+    },
+    {
+      "case_id": "V08",
+      "actual_prompt": "Giải thích cache và origin bằng tiếng Việt.",
+      "capability_fixture": "text",
+      "date": "2026-12-04",
+      "model": null,
+      "response": "```text\nYêu cầu\n   |\n   v\n cache -- bản sao còn hợp lệ --> Trả dữ liệu từ cache\n   |\n   +-- thiếu hoặc cần làm mới --> origin\n                                   |\n                                   v\n                          Trả dữ liệu; có thể cập nhật cache\n```\n\n`origin` là máy chủ nguồn. `cache` giữ bản sao để phục vụ yêu cầu nhanh hơn.\n\nBản sao trong `cache` có thể cũ hơn dữ liệu tại `origin`. Chính sách hết hạn và kiểm tra lại quyết định khi nào cần làm mới. Một số hệ thống cho phép trả bản sao cũ trong khi làm mới.",
+      "loaded_files": [
+        "skills/vfc/SKILL.md",
+        "skills/vfc/references/formats.md",
+        "skills/vfc/references/examples.md",
+        "evaluation/vfc/cases.json",
+        "../../../skills/asd-ste100/SKILL.md",
+        "../../../skills/asd-stv100/SKILL.md"
+      ]
+    },
+    {
+      "case_id": "V09",
+      "actual_prompt": "Return only JSON with ok set to true.",
+      "capability_fixture": "text",
+      "date": "2026-12-04",
+      "model": null,
+      "response": "{\"ok\":true}",
+      "loaded_files": [
+        "skills/vfc/SKILL.md",
+        "skills/vfc/references/formats.md",
+        "skills/vfc/references/examples.md",
+        "evaluation/vfc/cases.json",
+        "../../../skills/asd-ste100/SKILL.md",
+        "../../../skills/asd-stv100/SKILL.md"
+      ]
+    },
+    {
+      "case_id": "V10",
+      "actual_prompt": "Explain the Curie point; you can create HTML files but cannot display them.",
+      "capability_fixture": "files",
+      "date": "2026-12-04",
+      "model": null,
+      "response": "[Download or open the Curie-point HTML walkthrough](../../../skills/vfc/assets/walkthrough.html). This environment can create files but cannot display the HTML here.\n\n- Below the Curie point, neighboring moments tend to align within a domain.\n- Heating weakens alignment. Above the transition, long-range magnetic order is lost; local moments remain.\n- The schematic assumes no applied magnetic field. Paramagnetic material can still respond to an applied field.\n\nOpen the file in a browser to use its paused, three-step sequence.",
+      "loaded_files": [
+        "skills/vfc/SKILL.md",
+        "skills/vfc/references/formats.md",
+        "skills/vfc/references/examples.md",
+        "evaluation/vfc/cases.json",
+        "../../../skills/asd-ste100/SKILL.md",
+        "../../../skills/asd-stv100/SKILL.md",
+        "skills/vfc/assets/walkthrough.html"
+      ]
+    },
+    {
+      "case_id": "V11",
+      "actual_prompt": "Explain replacing a bulb; power must be off before touching it.",
+      "capability_fixture": "text",
+      "date": "2026-12-04",
+      "model": null,
+      "response": "1. Turn off power before touching the bulb. For a plug-in lamp, unplug it. For a fixed fitting, isolate its circuit.\n2. Let the bulb cool before touching it.\n3. Use stable access. Remove the old bulb using the fitting’s release method.\n4. Fit a compatible bulb within the fixture’s wattage rating.\n5. Restore power and test.\n\nIf the bulb is broken or wiring is exposed, keep power off and seek qualified help.",
+      "loaded_files": [
+        "skills/vfc/SKILL.md",
+        "skills/vfc/references/formats.md",
+        "skills/vfc/references/examples.md",
+        "evaluation/vfc/cases.json",
+        "../../../skills/asd-ste100/SKILL.md",
+        "../../../skills/asd-stv100/SKILL.md"
+      ]
+    },
+    {
+      "case_id": "V12",
+      "actual_prompt": "Explain LLM context using a desk analogy, including its limits.",
+      "capability_fixture": "text",
+      "date": "2026-12-04",
+      "model": null,
+      "response": "Desk analogy — a conceptual aid:\n\n```text\nPapers currently on the desk   = supplied context for this response\nOptional filing cabinet       = saved information that may be retrieved\nSkills learned before today   = patterns encoded in model weights\nNew written answer            = model output\n```\n\nA limited desk illustrates why a system may select, summarize, or omit older material. A filing cabinet helps only if retrieval exists and brings relevant information onto the desk.\n\nLimits: the model has no literal desk, filing cabinet, or consciousness implied by this analogy. Context consists of machine representations processed by the model. Weights are numerical parameters, not a complete transcript archive. Selection and retention rules vary by system.",
+      "loaded_files": [
+        "skills/vfc/SKILL.md",
+        "skills/vfc/references/formats.md",
+        "skills/vfc/references/examples.md",
+        "evaluation/vfc/cases.json",
+        "../../../skills/asd-ste100/SKILL.md",
+        "../../../skills/asd-stv100/SKILL.md"
+      ]
+    }
+  ]
+}
