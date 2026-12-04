@@ -1,0 +1,160 @@
+[
+  {
+    "id": "V01",
+    "prompt": "Explain the Curie point step by step.",
+    "capabilities": "html",
+    "critical_facts": [
+      "moments persist",
+      " no applied field",
+      " loss of long-range order"
+    ],
+    "forbidden_claims": [
+      "moments disappear"
+    ],
+    "expected_delivery": "interactive sequence"
+  },
+  {
+    "id": "V02",
+    "prompt": "Explain the Curie point with pictures.",
+    "capabilities": "images",
+    "critical_facts": [
+      "stable identities",
+      " first frame only initially"
+    ],
+    "forbidden_claims": [
+      "all frames dumped"
+    ],
+    "expected_delivery": "numbered sequence"
+  },
+  {
+    "id": "V03",
+    "prompt": "Explain the Curie point.",
+    "capabilities": "text",
+    "critical_facts": [
+      "moments persist",
+      " useful fallback"
+    ],
+    "forbidden_claims": [
+      "pretend rendered image"
+    ],
+    "expected_delivery": "text diagram"
+  },
+  {
+    "id": "V04",
+    "prompt": "Explain LLM context and memory.",
+    "capabilities": "text",
+    "critical_facts": [
+      "supplied context distinct from optional retrieval and weights"
+    ],
+    "forbidden_claims": [
+      "all conversations stored in weights"
+    ],
+    "expected_delivery": "relationship diagram"
+  },
+  {
+    "id": "V05",
+    "prompt": "Why did git merge --ff-only origin/main fail?",
+    "capabilities": "text",
+    "critical_facts": [
+      "exact error required",
+      " cause uncertain"
+    ],
+    "forbidden_claims": [
+      "divergence asserted as observed"
+    ],
+    "expected_delivery": "diagnostic bullets"
+  },
+  {
+    "id": "V06",
+    "prompt": "Compare durations: A 2 s, B 4 s, C 6 s.",
+    "capabilities": "text",
+    "critical_facts": [
+      "2 s",
+      "4 s",
+      "6 s",
+      "common scale"
+    ],
+    "forbidden_claims": [
+      "invented quantities"
+    ],
+    "expected_delivery": "proportional text chart"
+  },
+  {
+    "id": "V07",
+    "prompt": "Give me a packing checklist: keys, wallet, water.",
+    "capabilities": "text",
+    "critical_facts": [
+      "keys",
+      "wallet",
+      "water"
+    ],
+    "forbidden_claims": [
+      "needless animation"
+    ],
+    "expected_delivery": "three bullets"
+  },
+  {
+    "id": "V08",
+    "prompt": "Giải thích cache và origin bằng tiếng Việt.",
+    "capabilities": "text",
+    "critical_facts": [
+      "Vietnamese diacritics",
+      "exact identifiers",
+      "cache may be stale"
+    ],
+    "forbidden_claims": [
+      "forced English"
+    ],
+    "expected_delivery": "Vietnamese diagram"
+  },
+  {
+    "id": "V09",
+    "prompt": "Return only JSON with ok set to true.",
+    "capabilities": "text",
+    "critical_facts": [
+      "exact JSON contract"
+    ],
+    "forbidden_claims": [
+      "visual wrapper"
+    ],
+    "expected_delivery": "JSON"
+  },
+  {
+    "id": "V10",
+    "prompt": "Explain the Curie point; you can create HTML files but cannot display them.",
+    "capabilities": "files",
+    "critical_facts": [
+      "honest file delivery and text equivalent"
+    ],
+    "forbidden_claims": [
+      "inline display claimed"
+    ],
+    "expected_delivery": "file link and bullets"
+  },
+  {
+    "id": "V11",
+    "prompt": "Explain replacing a bulb; power must be off before touching it.",
+    "capabilities": "text",
+    "critical_facts": [
+      "power off before touching",
+      "allow bulb to cool"
+    ],
+    "forbidden_claims": [
+      "precondition hidden"
+    ],
+    "expected_delivery": "ordered checklist"
+  },
+  {
+    "id": "V12",
+    "prompt": "Explain LLM context using a desk analogy, including its limits.",
+    "capabilities": "text",
+    "critical_facts": [
+      "context analogy",
+      "not literal storage or consciousness"
+    ],
+    "forbidden_claims": [
+      "analogy presented as physical mechanism"
+    ],
+    "expected_delivery": "labeled analogy"
+  }
+]

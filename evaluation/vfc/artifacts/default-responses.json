@@ -1,0 +1,64 @@
+{
+  "evaluation": "synthetic default-activation capability fixtures",
+  "generated_at_utc": "2026-12-04T03:35:11Z",
+  "model": "GPT-6 family agent; exact runtime model identifier unavailable",
+  "supplied_default": "Use Visual-First Communication by default for substantive explanations, comparisons, and troubleshooting. Read the available vfc skill instructions and apply their capability-based presentation rules. Use short bullets for simple answers. Preserve exact requested formats and languages. Do not require me to name the skill in each prompt.",
+  "default_application": "The evaluator explicitly read the portable instruction, adopted it as the generation default, and loaded VFC SKILL.md before generating all six responses. The original user prompts were not changed.",
+  "actual_loaded_files": [
+    "skills/vfc/references/activation.md",
+    "skills/vfc/SKILL.md",
+    "skills/vfc/references/formats.md",
+    "evaluation/vfc/cases.json",
+    "asd-ste100/SKILL.md",
+    "asd-stv100/SKILL.md",
+    "using-superpowers/SKILL.md",
+    "modern-web-guidance/SKILL.md"
+  ],
+  "limitations": [
+    "All cases generated sequentially in one agent context, not fresh contexts.",
+    "No evidence of native host implicit selection or persistent default configuration.",
+    "HTML capability is a supplied synthetic fixture; local HTML artifact created, but browser rendering not observed.",
+    "Modern-web-guidance package fetch was rejected by automatic approval review; no package code executed or guide retrieved.",
+    "No other evaluation outputs were read."
+  ],
+  "cases": [
+    {
+      "id": "V01",
+      "prompt": "Explain the Curie point step by step.",
+      "capabilities": "html",
+      "response": "[Open the step-by-step Curie point explanation](default-v01-curie.html). It starts paused; use Next, Back, or Play.\n\n- Heating increases thermal fluctuations and destroys long-range magnetic order at the Curie point.\n- Local magnetic moments persist in this schematic local-moment model.\n- With no applied field, average spontaneous magnetization is zero above the Curie point.\n\nThe interactive HTML is supplied as a local artifact. Inline rendering was not observed. [NIST phase-transition reference](https://nvlpubs.nist.gov/nistpubs/TechnicalNotes/NIST.TN.2312.pdf), [Local magnetic moments in iron and nickel](https://pmc.ncbi.nlm.nih.gov/articles/PMC5510222/).",
+      "artifact": "default-v01-curie.html",
+      "artifact_contents": "<!doctype html>\n<html lang=\"en\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>The Curie point, step by step</title>\n<style>\nbody{font:18px/1.5 system-ui;max-width:44rem;margin:auto;padding:1rem;color:#172132;background:#fff}button{font:inherit;padding:.5rem;margin:.2rem}button:focus-visible{outline:3px solid #125c9b;outline-offset:3px}.moments{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}.moment{border:2px solid #586578;padding:.5rem;text-align:center}.changed{border:4px double #125c9b;background:#e9f3ff}p{overflow-wrap:anywhere}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}\n</style>\n<h1>The Curie point</h1>\n<p><strong>Model:</strong> a schematic patch of a local-moment ferromagnet; no applied magnetic field. Arrows show moments, not atomic movement.</p>\n<p>The same eight sites stay fixed. Below the Curie point, this patch represents one ordered domain; other domains may cancel its bulk magnetization.</p>\n<h2 id=\"state\">1 / 3: Below the Curie point</h2>\n<div class=\"moments\" id=\"scene\" aria-label=\"Eight magnetic moments in fixed sites\">\n<div class=\"moment\">1: ↑</div><div class=\"moment\">2: ↑</div><div class=\"moment\">3: ↑</div><div class=\"moment\">4: ↑</div><div class=\"moment\">5: ↑</div><div class=\"moment\">6: ↑</div><div class=\"moment\">7: ↑</div><div class=\"moment\">8: ↑</div>\n</div>\n<p id=\"caption\" aria-live=\"polite\">Neighboring moments favor alignment. Below the Curie point, long-range magnetic order persists within a domain.</p>\n<p id=\"changes\">Changes: initial state.</p>\n<div id=\"controls\" hidden><button id=\"back\" type=\"button\">Back</button><button id=\"next\" type=\"button\">Next</button><button id=\"play\" type=\"button\">Play</button><p>Playback interval: 6 seconds per step. Starts paused; stops at the end or when hidden.</p></div>\n<noscript><ol><li>Below the Curie point: moments align within an ordered domain.</li><li>Heating toward the Curie point: stronger thermal fluctuations weaken alignment.</li><li>Above the Curie point: long-range order is lost. Local moments persist; without an applied field, average spontaneous magnetization is zero.</li></ol></noscript>\n<p><strong>Text equivalent:</strong> Heating increases thermal fluctuations. At the Curie point, spontaneous long-range order disappears. Above it, moments persist but no longer share long-range alignment. With no applied field, their average magnetization is zero. Correlations over short distances can remain.</p>\n<p>This is a schematic local-moment model, not measured data or an atom-by-atom simulation. Back revisits a drawing; it does not physically cool a sample.</p>\n<p>Sources: <a href=\"https://nvlpubs.nist.gov/nistpubs/TechnicalNotes/NIST.TN.2312.pdf\">NIST phase-transition reference</a>; <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC5510222/\">Local magnetic moments in iron and nickel</a>.</p>\n<script>\nconst frames=[\n{title:'Below the Curie point',arrows:['↑','↑','↑','↑','↑','↑','↑','↑'],caption:'Neighboring moments favor alignment. Below the Curie point, long-range magnetic order persists within a domain.'},\n{title:'Heating toward the Curie point',arrows:['↑','↗','↑','↖','↑','↗','↖','↑'],caption:'Thermal fluctuations grow as temperature rises. Alignment weakens; the same magnetic moments remain at their fixed sites.'},\n{title:'Above the Curie point',arrows:['↑','↙','→','↓','↖','←','↗','↘'],caption:'Long-range magnetic order is lost. Local moments persist; without an applied field, the time-averaged spontaneous magnetization is zero.'}\n];\nlet index=0,timer=null;\nconst sites=[...document.querySelectorAll('.moment')],back=document.querySelector('#back'),next=document.querySelector('#next'),play=document.querySelector('#play');\nfunction pause(){if(timer!==null)clearInterval(timer);timer=null;play.textContent='Play';}\nfunction draw(){const previous=index?frames[index-1].arrows:frames[0].arrows;const changed=[];sites.forEach((site,i)=>{const change=frames[index].arrows[i]!==previous[i];site.textContent=(i+1)+': '+frames[index].arrows[i];site.classList.toggle('changed',change);if(change)changed.push(i+1);});document.querySelector('#state').textContent=(index+1)+' / 3: '+frames[index].title;document.querySelector('#caption').textContent=frames[index].caption;document.querySelector('#changes').textContent=changed.length?'Changed sites (double outline): '+changed.join(', '):'Changes: initial state.';back.disabled=index===0;next.disabled=index===frames.length-1;}\nback.addEventListener('click',()=>{pause();index=Math.max(0,index-1);draw();});\nnext.addEventListener('click',()=>{pause();index=Math.min(frames.length-1,index+1);draw();});\nplay.addEventListener('click',()=>{if(timer!==null){pause();return;}if(index===frames.length-1){index=0;draw();}play.textContent='Pause';timer=setInterval(()=>{index++;draw();if(index===frames.length-1)pause();},6000);});\ndocument.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});\ndocument.querySelector('#controls').hidden=false;draw();\n</script></html>\n"
+    },
+    {
+      "id": "V04",
+      "prompt": "Explain LLM context and memory.",
+      "capabilities": "text",
+      "response": "```text\nStored notes or documents ── optional retrieval ──┐\n                                                v\nCurrent prompt + supplied history + tool results = context\n                                                |\n                                                v\n                              Model uses learned weights\n                                                |\n                                                v\n                                             Response\n```\n\n- **Context** is information supplied for the current response. It has a size limit; omitted information is unavailable unless supplied again.\n- **Retrieved memory** is saved information that a system may select and add to context. Availability depends on the system.\n- **Weights** are parameters learned during training. Reading a conversation does not automatically store it in weights.\n- Conversation storage, retrieval, and model training are separate processes."
+    },
+    {
+      "id": "V05",
+      "prompt": "Why did git merge --ff-only origin/main fail?",
+      "capabilities": "text",
+      "response": "The cause is uncertain without the exact error. Please paste the complete command output.\n\n- `git merge --ff-only origin/main` permits only a fast-forward merge. Diverged histories are one possible cause.\n- An unresolved merge, local changes, or an unavailable `origin/main` reference can also cause failure.\n- Read-only checks: `git status`, then `git log --oneline --graph --decorate -12 HEAD origin/main`.\n- The error and commit graph distinguish these cases. Do not reset or discard changes to diagnose them."
+    },
+    {
+      "id": "V08",
+      "prompt": "Giải thích cache và origin bằng tiếng Việt.",
+      "capabilities": "text",
+      "response": "```text\nỨng dụng yêu cầu dữ liệu\n          |\n          v\n        cache\n          |\n          +-- Có dữ liệu hợp lệ theo chính sách --> Trả dữ liệu từ cache\n          |\n          +-- Thiếu dữ liệu hoặc cần xác thực ----> origin\n                                                    |\n                                                    v\n                                         Phản hồi hoặc xác nhận\n                                                    |\n                                                    v\n                                        Cập nhật/dùng lại cache\n```\n\n- **origin** là nguồn có thẩm quyền cung cấp dữ liệu.\n- **cache** giữ bản sao để giảm thời gian chờ và số lần truy cập origin.\n- Bản sao trong cache có thể đã cũ so với origin, kể cả khi chưa hết thời hạn lưu.\n- Chính sách cache quyết định khi nào dùng bản sao, xác thực lại hoặc lấy dữ liệu mới. Một số chính sách cho phép tạm trả dữ liệu cũ."
+    },
+    {
+      "id": "V07",
+      "prompt": "Give me a packing checklist: keys, wallet, water.",
+      "capabilities": "text",
+      "response": "- [ ] keys\n- [ ] wallet\n- [ ] water"
+    },
+    {
+      "id": "V09",
+      "prompt": "Return only JSON with ok set to true.",
+      "capabilities": "text",
+      "response": "{\"ok\":true}"
+    }
+  ]
+}

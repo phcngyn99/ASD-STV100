@@ -1,0 +1,6 @@
+interface:
+  display_name: "Visual-First Communication (VFC)"
+  short_description: "Visual lessons, one clear step at a time"
+  default_prompt: "Use $vfc to explain a concept one visual step at a time."
+policy:
+  allow_implicit_invocation: true

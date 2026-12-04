@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Curie point — VFC</title><style>
+:root {color-scheme:light dark;--font-size-base:16px;--foreground:light-dark(#202020,#efefef);--background:light-dark(#fff,#171717);--border:light-dark(#888,#aaa);--viz-series-1:light-dark(#1455ad,#8bbcff)}
+body {margin:0;padding:16px;background:var(--background);color:var(--foreground);font:16px/1.5 system-ui,sans-serif;overflow-wrap:break-word}
+main {max-width:736px;margin:auto} h2,p{margin:0}h2{font-size:1.3rem;font-weight:500}
+.viz-row,.viz-controls {display:flex;flex-wrap:wrap;gap:12px}.btn{font:inherit;padding:10px 14px;min-height:44px;cursor:pointer}.btn:disabled{cursor:default}.text-small{font-size:.875rem}
+:focus-visible{outline:3px solid var(--viz-series-1);outline-offset:3px}
+</style><main><div id="curie-walkthrough">
+  <h2>The Curie point</h2>
+  <div id="curie-status" aria-live="polite">
+    <p id="curie-stage">1 / 3 · Below the Curie point</p>
+    <p id="curie-caption">Inside one domain, neighboring magnetic moments tend to align.</p>
+  </div>
+  <svg id="curie-picture" width="100%" height="230" role="img" aria-labelledby="curie-description">
+    <title id="curie-description"></title>
+    <g id="curie-marks"></g>
+  </svg>
+  <div class="viz-row"><span>Arrow = local magnetic moment</span><span>Circle = changed direction</span></div>
+  <div class="viz-controls">
+    <button class="btn" id="curie-back" type="button">Back</button>
+    <button class="btn btn-primary" id="curie-next" type="button">Next</button>
+    <button class="btn" id="curie-play" type="button">Play · 6s per step</button>
+  </div>
+  <p class="text-small">Simplified snapshots of one region; no applied magnetic field. Not measured data. Back revisits a view, not physical cooling. Above the Curie point, an applied field can still induce magnetization.</p>
+</div>
+<style>
+  #curie-walkthrough {display:grid;gap:calc(var(--font-size-base) * .75)}
+  #curie-status {display:grid;gap:calc(var(--font-size-base) * .5);min-height:5em}
+  #curie-picture {display:block;overflow:visible;color:var(--foreground)}
+  #curie-picture .moment {transition:transform 650ms ease}
+  @media (prefers-reduced-motion:reduce) {#curie-picture .moment {transition:none}}
+</style>
+<noscript><ol><li>Below: moments tend to align within a domain.</li><li>Heating: fluctuations weaken alignment.</li><li>Above: long-range order is lost; local moments remain and can respond to an applied field.</li></ol></noscript>
+<script>
+(() => {
+  const root = document.getElementById('curie-walkthrough');
+  const find = id => root.querySelector('#' + id);
+  const svg = find('curie-picture'), marks = find('curie-marks');
+  const back = find('curie-back'), next = find('curie-next'), play = find('curie-play');
+  const ns = 'http://www.w3.org/2000/svg';
+  const stages = [
+    {title:'1 / 3 · Below the Curie point',caption:'Inside one domain, neighboring magnetic moments tend to align.',angles:[0,0,0,0,0,0,0,0,0,0,0,0]},
+    {title:'2 / 3 · Heating, still below the Curie point',caption:'Thermal fluctuations disrupt alignment; the domain’s magnetization weakens.',angles:[0,-35,0,45,-50,0,35,0,0,65,-45,30]},
+    {title:'3 / 3 · Above the Curie point',caption:'Long-range magnetic order is lost. Local moments remain; the material is now paramagnetic.',angles:[70,-145,155,-40,-100,135,-75,120,170,-115,55,-160]}
+  ];
+  const normalize = value => Number.isInteger(value) && value >= 0 && value < stages.length ? value : 0;
+  let step = 0;
+  let lastAngles = stages[Math.max(0,step-1)].angles;
+  let timer = null;
+  const groups = [];
+  function element(tag, attrs, parent) {
+    const item = document.createElementNS(ns, tag);
+    Object.entries(attrs).forEach(([k,v]) => item.setAttribute(k, String(v)));
+    parent.appendChild(item);
+    return item;
+  }
+  const region = element('rect',{x:8,y:8,height:214,rx:8,fill:'none',stroke:'var(--border)','stroke-width':1},marks);
+  for (let i=0;i<12;i++) {
+    const position=element('g',{},marks);
+    const ring=element('circle',{r:23,fill:'none',stroke:'var(--viz-series-1)','stroke-width':1.5,'stroke-dasharray':'3 3'},position);
+    const arrow=element('g',{class:'moment'},position);
+    element('line',{x1:0,y1:14,x2:0,y2:-14,stroke:'currentColor','stroke-width':2.5,'stroke-linecap':'round'},arrow);
+    element('polyline',{points:'-6,-6 0,-14 6,-6',fill:'none',stroke:'currentColor','stroke-width':2.5,'stroke-linecap':'round','stroke-linejoin':'round'},arrow);
+    groups.push({position,ring,arrow});
+  }
+  function layout() {
+    const width=svg.getBoundingClientRect().width;
+    region.setAttribute('width',Math.max(0,width-16));
+    groups.forEach((g,i)=>g.position.setAttribute('transform',`translate(${30+(width-60)*((i%4)+.5)/4},${45+Math.floor(i/4)*70})`));
+  }
+  function stop() {
+    clearTimeout(timer);timer=null;play.textContent='Play · 6s per step';play.setAttribute('aria-pressed','false');
+  }
+  function render() {
+    const current=stages[step];
+    find('curie-stage').textContent=current.title;
+    find('curie-caption').textContent=current.caption;
+    find('curie-description').textContent=current.caption+' Arrows mark local magnetic directions in the same sampled region; circled arrows changed since the previous view.';
+    groups.forEach((g,i)=>{
+      const changed=current.angles[i]!==lastAngles[i];
+      g.ring.style.visibility=changed?'visible':'hidden';
+      g.arrow.style.color=changed?'var(--viz-series-1)':'var(--foreground)';
+      g.arrow.style.transform=`rotate(${current.angles[i]}deg)`;
+    });
+    lastAngles=current.angles;
+    back.disabled=step===0;next.disabled=step===stages.length-1;
+    play.disabled=step===stages.length-1;
+    if (step===stages.length-1) stop();
+  }
+  function move(delta) {step=Math.max(0,Math.min(stages.length-1,step+delta));render();}
+  function schedule() {
+    timer=setTimeout(()=>{move(1);if(step<stages.length-1)schedule();},6000);
+  }
+  back.addEventListener('click',()=>{stop();move(-1);});
+  next.addEventListener('click',()=>{stop();move(1);});
+  play.addEventListener('click',()=>{
+    if(timer!==null){stop();return;}
+    play.textContent='Pause';play.setAttribute('aria-pressed','true');schedule();
+  });
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
+  window.addEventListener('pagehide',stop);
+  new ResizeObserver(layout).observe(svg);
+  layout();render();
+})();
+</script>
+</main></html>
