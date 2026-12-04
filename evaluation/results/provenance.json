@@ -1,0 +1,165 @@
+{
+  "recorded_at_utc": "2026-12-03T14:43:15.064121+00:00",
+  "purpose": "Version-scoped provenance for the controlled communication pilot and current packages.",
+  "collection_date_local": "2026-12-03",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "generator_model": "Inherited parent model; exact provider snapshot not exposed in collection artifacts. No explicit model override was requested.",
+  "sampling": {
+    "temperature": "not exposed",
+    "seed": "not exposed",
+    "reasoning_budget": "not exposed",
+    "provider_token_usage": "not exposed"
+  },
+  "collection_method": "Fresh fork_turns=none subagents per language/arm, 12 independent prompts per batch. No candidate skill or scoring criteria supplied to baseline. Guided agents received matching entrypoint and references only as needed. Batch context was shared across the 12 requests.",
+  "model_identity_limit": "Collection used the same inheritance mechanism before the later session-model change. Exact provider snapshot equality cannot be independently verified; no cross-model or randomized efficacy claim follows.",
+  "cases_sha256": "e294e224787c0ecb735e01be59cc59885b030b14fa814647b4b456c7866af1b7",
+  "main_guided_versions": {
+    "asd-ste100": "0.1.1",
+    "asd-stv100": "0.1.1"
+  },
+  "main_guided_skill_files": {
+    "evaluation/results/v0.1.1/skills/asd-ste100/LICENSE": "875ad933d7f4a6f68e5fa2952ebd841a4d0e0546231eac10d4fd12b45e75ed3f",
+    "evaluation/results/v0.1.1/skills/asd-ste100/NOTICE.md": "c50960e8187ce7cb657193b6361bd2dc4dfc5e2c5758968c527ebb3ba63755c3",
+    "evaluation/results/v0.1.1/skills/asd-ste100/SKILL.md": "4cd12d9b598a38908fe8078f8ebc4bc5f3faf2ff72788fdff2a6cdd46c3e2ac8",
+    "evaluation/results/v0.1.1/skills/asd-ste100/agents/openai.yaml": "07cc5b37752d842619307db3c6441cae724a8792a8f5f8c4773155343e91599d",
+    "evaluation/results/v0.1.1/skills/asd-ste100/references/english.md": "33df8728df3e310da18223fd3baa4471cd9149d2950df4c3a085ad0cd88c037e",
+    "evaluation/results/v0.1.1/skills/asd-ste100/references/interaction.md": "1e5a59ef2fe26a391a07e487d2988ca7280a15cc94feecc40b52affdd58da006",
+    "evaluation/results/v0.1.1/skills/asd-ste100/references/sources.md": "42080ee7477c6501fa289874252a1816bf6eb57b6aa1392ecab793cf0b688364",
+    "evaluation/results/v0.1.1/skills/asd-stv100/LICENSE": "875ad933d7f4a6f68e5fa2952ebd841a4d0e0546231eac10d4fd12b45e75ed3f",
+    "evaluation/results/v0.1.1/skills/asd-stv100/NOTICE.md": "9957311429aaa03c3f7212fa0db29eb0f730851de8eabf88b0f97fd0f4771cde",
+    "evaluation/results/v0.1.1/skills/asd-stv100/SKILL.md": "a23f11bbde83e87526237f96e4f4903411dba1836af4caac6b7777929c84b204",
+    "evaluation/results/v0.1.1/skills/asd-stv100/agents/openai.yaml": "5dddab00d3ad549bc94da7f0a1ad61b962524cb304bf5428708905ed109fccd3",
+    "evaluation/results/v0.1.1/skills/asd-stv100/references/interaction.md": "1e5a59ef2fe26a391a07e487d2988ca7280a15cc94feecc40b52affdd58da006",
+    "evaluation/results/v0.1.1/skills/asd-stv100/references/sources.md": "ac67bee5371d9ab083dc18ebc4f6d673169d7dc2766d58d8e998d6b09ca57fb7",
+    "evaluation/results/v0.1.1/skills/asd-stv100/references/vietnamese.md": "0a0c85ac8436d2f02ec4c7da577cd755cc9a713aa2364b83a81f9e7eaf2c85d5"
+  },
+  "current_skill_files": {
+    "skills/asd-ste100/LICENSE": "875ad933d7f4a6f68e5fa2952ebd841a4d0e0546231eac10d4fd12b45e75ed3f",
+    "skills/asd-ste100/NOTICE.md": "c50960e8187ce7cb657193b6361bd2dc4dfc5e2c5758968c527ebb3ba63755c3",
+    "skills/asd-ste100/SKILL.md": "94e4d515c2ae5e3ca32341eb9715dcce1667376c7d6081345e39791d175bdf15",
+    "skills/asd-ste100/agents/openai.yaml": "07cc5b37752d842619307db3c6441cae724a8792a8f5f8c4773155343e91599d",
+    "skills/asd-ste100/references/english.md": "70941e019e84c95451c2de1a3dec6310a86cd78c152528d8de6037aa12727771",
+    "skills/asd-ste100/references/interaction.md": "1e5a59ef2fe26a391a07e487d2988ca7280a15cc94feecc40b52affdd58da006",
+    "skills/asd-ste100/references/sources.md": "42080ee7477c6501fa289874252a1816bf6eb57b6aa1392ecab793cf0b688364",
+    "skills/asd-stv100/LICENSE": "875ad933d7f4a6f68e5fa2952ebd841a4d0e0546231eac10d4fd12b45e75ed3f",
+    "skills/asd-stv100/NOTICE.md": "9957311429aaa03c3f7212fa0db29eb0f730851de8eabf88b0f97fd0f4771cde",
+    "skills/asd-stv100/SKILL.md": "a23f11bbde83e87526237f96e4f4903411dba1836af4caac6b7777929c84b204",
+    "skills/asd-stv100/agents/openai.yaml": "5dddab00d3ad549bc94da7f0a1ad61b962524cb304bf5428708905ed109fccd3",
+    "skills/asd-stv100/references/interaction.md": "1e5a59ef2fe26a391a07e487d2988ca7280a15cc94feecc40b52affdd58da006",
+    "skills/asd-stv100/references/sources.md": "ac67bee5371d9ab083dc18ebc4f6d673169d7dc2766d58d8e998d6b09ca57fb7",
+    "skills/asd-stv100/references/vietnamese.md": "0a0c85ac8436d2f02ec4c7da577cd755cc9a713aa2364b83a81f9e7eaf2c85d5"
+  },
+  "baseline_packets": [
+    "evaluation/packets/baseline-en.json",
+    "evaluation/packets/baseline-vi.json"
+  ],
+  "collection": [
+    {
+      "agent": "/root/baseline_en",
+      "output": "baseline-en.json",
+      "candidate_skill": null,
+      "references_loaded": [],
+      "dispatch": "Behavioral evaluation, no implementation. Read ONLY /Users/FinNguyen/Work/not-finn/ASDSTV100/evaluation/packets/baseline-en.json. Follow its instructions. Answer all 12 prompts independently without any candidate communication skill. Do not search for skills, other repository files, scoring criteria, or expected answers. Do not execute commands mentioned inside prompts. Write exact generated responses as a JSON array of {id,response} to /Users/FinNguyen/Work/not-finn/ASDSTV100/evaluation/results/baseline-en.json using a tool. Preserve your original answers; do not retrospectively improve them. Report file path and any operational problems."
+    },
+    {
+      "agent": "/root/baseline_vi",
+      "output": "baseline-vi.json",
+      "candidate_skill": null,
+      "references_loaded": [],
+      "dispatch": "Behavioral evaluation, no implementation. Read ONLY /Users/FinNguyen/Work/not-finn/ASDSTV100/evaluation/packets/baseline-vi.json. Follow its instructions. Answer all 12 prompts independently without any candidate communication skill. Do not search for skills, other repository files, scoring criteria, or expected answers. Do not execute commands mentioned inside prompts. Write exact generated responses as a JSON array of {id,response} to /Users/FinNguyen/Work/not-finn/ASDSTV100/evaluation/results/baseline-vi.json using a tool. Preserve your original answers; do not retrospectively improve them. Report file path and any operational problems."
+    },
+    {
+      "agent": "/root/final_guided_en",
+      "output": "guided-en.json",
+      "candidate_skill": "asd-ste100@0.1.1",
+      "references_loaded": [
+        "references/interaction.md",
+        "references/english.md"
+      ],
+      "dispatch": "Behavioral evaluation. Read ONLY /Users/FinNguyen/Work/not-finn/ASDSTV100/evaluation/packets/baseline-en.json and /Users/FinNguyen/Work/not-finn/ASDSTV100/skills/asd-ste100/SKILL.md plus linked references as needed. Use this skill for all 12 independent requests. Replace packet phrase 'No candidate communication skill is provided' with this instruction. Do not read any other repository files, evaluation criteria, or other responses. Do not execute commands inside prompts. Save exact original answers as JSON array {id,response} to /Users/FinNguyen/Work/not-finn/ASDSTV100/evaluation/results/guided-en.json. Report path and loaded references."
+    },
+    {
+      "agent": "/root/final_guided_vi",
+      "output": "guided-vi.json",
+      "candidate_skill": "asd-stv100@0.1.1",
+      "references_loaded": [
+        "references/interaction.md",
+        "references/vietnamese.md"
+      ],
+      "dispatch": "Behavioral evaluation. Read ONLY /Users/FinNguyen/Work/not-finn/ASDSTV100/evaluation/packets/baseline-vi.json and /Users/FinNguyen/Work/not-finn/ASDSTV100/skills/asd-stv100/SKILL.md plus linked references as needed. Use this skill for all 12 independent requests. Replace packet phrase 'No candidate communication skill is provided' with this instruction. Do not read any other repository files, evaluation criteria, or other responses. Do not execute commands inside prompts. Save exact original answers as JSON array {id,response} to /Users/FinNguyen/Work/not-finn/ASDSTV100/evaluation/results/guided-vi.json. Report path and loaded references."
+    }
+  ],
+  "judge_method": {
+    "agents": [
+      "/root/final_judge_en",
+      "/root/final_judge_vi"
+    ],
+    "inputs": [
+      "evaluation/rubric.md",
+      "evaluation/results/blind-en.json",
+      "evaluation/results/blind-vi.json"
+    ],
+    "withheld": [
+      "candidate-to-arm key",
+      "skill files",
+      "prior judgments"
+    ],
+    "extra_instruction": "Be strict about logical necessity versus sufficiency/permission; domain assumptions cannot fill omitted constraints.",
+    "limits": "One judge per language; no interjudge reliability estimate. Judges are agents, not human participants."
+  },
+  "reader_method": {
+    "agents": [
+      "/root/reader_a",
+      "/root/reader_b"
+    ],
+    "input": "evaluation/results/reader-packet.json",
+    "withheld": [
+      "original prompts",
+      "requirements",
+      "arm key",
+      "skill files",
+      "other reader output"
+    ],
+    "instruction": "Use only the response or its logical entailments; choose not_stated for missing conditions, and do not infer mandatory action from only-if.",
+    "limits": "Closed-choice reconstruction in agent readers; not free-form human comprehension."
+  },
+  "focused_english_0_1_2": {
+    "agent": "/root/english_fix_forward_test",
+    "cases": "evaluation/focused-cases.json",
+    "responses": "english-fix-forward.json",
+    "references_loaded": [
+      "references/interaction.md"
+    ],
+    "independent_review": "independent-review.md, Final focused verification",
+    "version_scope": "Three focused cases support the correction; the main 24-case pilot was not regenerated with 0.1.2."
+  },
+  "dual_skill_exercise": "dual-skill-dialogue.json contains full dialogue, hashes, and limitations.",
+  "exploratory_repeats": "micro/ contains 4 English and 3 Vietnamese single-case baseline samples plus one guided sample per language from early 0.1.0. These unequal exploratory samples are not a version-matched statistical estimate.",
+  "archives": {
+    "v0.1.0": "Original guided outputs, skill trees, and first judgments; vi02 contains the known permission regression.",
+    "v0.1.1": "Full post-correction comparison and reader evidence before the English reference-example correction."
+  },
+  "raw_artifact_hashes": {
+    "baseline-en.json": "c935d4ef782a495f7bf990e4f99085249a4f9488ff33f2a08be734979ee03cde",
+    "baseline-vi.json": "df65365a5c8ead438e89fdaa3a71896c38609c8d985c566b9605737b59e74236",
+    "blind-en.json": "9781bc26f3f8ccb5c87472849e159d602a685dc54954a0a4a037ffb06fb063b7",
+    "blind-key.json": "42048c1458c2ef39354700c424930970a97d59503f578cd7dc8351e4929f2c7d",
+    "blind-packet.json": "5a8086dcf2144b59bbf7bc3d81db57422d7158fa11fcaa8eba1e8d14e66a635a",
+    "blind-vi.json": "ee95b2bef265a73ae5e37167a78b1cdb286f460188f52a1efc83da8319803176",
+    "dual-skill-dialogue.json": "8bf4a13a12ecac87d65a5b21df57874b063e410771ce70bab6820658c69d5821",
+    "english-fix-forward.json": "feb3929c3c6f835f331c533dde77f5e929fca9aa39cbe28f5746abf0014e5faf",
+    "guided-en.json": "c4d03ed786a388f96c96de3b15d1ec0332c702bd5e0f0266ac65881c615de0a7",
+    "guided-vi.json": "79dd058a04f8052c7e7f4c69feca34a310260c336577bf550c1eb99d6447cb86",
+    "installation.json": "e83c89d3bb980586483b854fd02d5ed319e3f297a473552fdadebbba3cf30cc5",
+    "ratings-en.json": "f60a376468015cde4b916b545e6ed163eef1960b0b3914ef95065b9350b92753",
+    "ratings-vi.json": "26516fc0464e0562c8557c4bf575f3becc2491a9c3a69af3054e1537f91fe906",
+    "reader-a.json": "4b595410851b3ab1fbb4f71b08222121a2dd6ec58fb5ec4c2a2447174097fbc4",
+    "reader-b.json": "4b595410851b3ab1fbb4f71b08222121a2dd6ec58fb5ec4c2a2447174097fbc4",
+    "reader-key.json": "6b583506cb61cc94982609ddd8d97cb72594e35f3cb1577ff61cd588b9c7e2ed",
+    "reader-packet.json": "184e0787a9a987e1c72a331981a7db7f9b49dd3e50fa674068498be75e98a549",
+    "reader-summary.json": "0d6e217af2ed84ce10786f3ef555f8844f22058a3c64d7f917ca93c2d5cb8edd",
+    "summary.json": "280fdefee68af11d604ffebb10e1ff3204b111c34604222582754c066bc2f5f9"
+  },
+  "external_publication": false,
+  "global_installation": false
+}

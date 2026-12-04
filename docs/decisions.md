@@ -1,0 +1,49 @@
+# Design decisions and maintenance
+
+## Meaning and brevity
+
+Preserve operational conditions when compression cannot retain them. Provide a labeled full alternative; a bare refusal fails the user's recoverable intent.
+For machine-enforced formats, preserve format validity and report the conflict through a permitted mechanism.
+Both baseline compression cases motivated this rule. No weighted style score can compensate for a critical semantic failure.
+
+## Package independence
+
+Each package contains all runtime references and rights files. Root research and evaluation tools support maintenance only.
+Rejected: one inseparable bilingual skill, a third required common skill, or shared files outside the installed folder.
+Duplication of the interaction contract is deliberate. A test detects drift.
+
+## Official foundation and adaptations
+
+Source summaries are distinct from EN adaptations, I agent rules, and VI independent Vietnamese rules.
+The packages neither redistribute an approved vocabulary nor certify compliance. Source versions and access limits are recorded.
+Rejected: marketing partial style enforcement as official STE compliance.
+
+## Clarification and natural grammar
+
+Ask when multiple plausible meanings change correctness, authority, scope, or consequential outcomes. Use reversible assumptions proportionally.
+Rejected: always ask first, always guess, and mandatory read-back for every response.
+English active voice is a preference, not a reason to invent an actor. Vietnamese uses its own word order, classifiers, reference, and aspect.
+Rejected: article deletion, mechanical English-to-Vietnamese rules, generic classifier insertion, and whitespace-based Vietnamese word caps.
+
+## Necessity, sufficiency, permission, and obligation
+
+The first Vietnamese guided batch promoted necessary retry conditions to permission. The first judge missed the defect.
+Version 0.1.1 distinguishes these forces explicitly. The original 0.1.0 skills, output, and ratings remain archived.
+The correction applies to the semantic framework rather than matching one expected sentence.
+
+## Evaluation honesty
+
+Keep raw responses and failed versions. Use blinded judges and independent recipient reconstruction.
+Report neutral results and regressions. Missing evidence is not success. Tokenizer counts are not actual billed model usage.
+Initial holdouts become regression cases after inspection; future revisions need newly collected holdouts.
+
+## Maintenance
+
+1. Capture an observed misunderstanding and add a minimal reproducer before changing a rule.
+2. Reserve novel holdout cases when making behavioral changes.
+3. Change the narrowest responsible rule. Avoid accumulating universal prohibitions.
+4. Update both shared interaction files together; change language rules only where justified.
+5. Bump `metadata.version` for behavior changes.
+6. Run structural checks, comparative evaluation, recipient reconstruction, and isolated installation checks.
+7. Record failures, token overhead, sampling limits, and source-version changes.
+8. Publish only when the owner authorizes it. Keep any later published version immutable.

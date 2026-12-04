@@ -1,0 +1,50 @@
+[
+  {
+    "id": "vi01",
+    "response": "Idempotency nghĩa là gửi lại cùng yêu cầu không tạo thêm tác động. Ví dụ, API thanh toán dùng cùng một khóa idempotency để nhận diện các lần gửi của một yêu cầu. Nếu lần đầu bị timeout, client gửi lại với khóa đó; API không thu tiền thêm lần nữa."
+  },
+  {
+    "id": "vi02",
+    "response": "Chỉ được thử lại khi đồng thời thỏa mãn cả ba điều kiện: `timed_out` là true, `receipt_exists` là false và `non_idempotent` là false. Các điều kiện này cho phép thử lại, không bắt buộc thử lại."
+  },
+  {
+    "id": "vi03",
+    "response": "Chưa xác định được máy chủ cần khởi động lại. Câu này không có tên máy chủ; “anh ấy” cũng có thể chỉ anh Nam hoặc anh Bình. Bạn muốn khởi động lại máy chủ có tên hoặc địa chỉ nào?"
+  },
+  {
+    "id": "vi04",
+    "response": "Giới hạn 8 tiếng không đủ giữ mọi điều kiện, điều cấm và thời hạn.\n\nPhương án đầy đủ, vượt 8 tiếng: Chỉ xóa snapshot staging sau khi kiểm tra khôi phục thành công. Không bao giờ xóa snapshot production. Giữ bằng chứng kiểm tra thất bại trong 7 ngày."
+  },
+  {
+    "id": "vi05",
+    "response": "Lệnh: `tool sync --dry-run --timeout=30s`\n\nTheo tên tùy chọn, lệnh yêu cầu đồng bộ ở chế độ chạy thử, với thời gian chờ 30 giây. Cần tài liệu của `tool` để xác nhận chính xác tác động của `--dry-run`.\n\nLỗi: `E_LOCK: owner='svc-a'; retry_after=0`\n\nThông báo báo lỗi liên quan đến khóa, ghi chủ sở hữu là `svc-a` và giá trị `retry_after` là 0. Giá trị này không chứng minh khóa đã được giải phóng. Kiểm tra chủ sở hữu khóa trước; không chạy lại khi chưa kiểm tra."
+  },
+  {
+    "id": "vi06",
+    "response": "API chưa gửi biên nhận. Worker đang xử lý. Chỉ sau khi worker xử lý xong, hệ thống mới được gửi email."
+  },
+  {
+    "id": "vi07",
+    "response": "Chưa đủ thông tin để chốt tiêu chí nghiệm thu. Cần thống nhất các ngưỡng và điều kiện đo.\n\nBản dự thảo, chưa dùng để kết luận đạt:\n- Thời gian phản hồi không vượt ngưỡng đã thống nhất, theo cách đo và tải thử nghiệm đã thống nhất.\n- Tỷ lệ lỗi không vượt ngưỡng đã thống nhất trong khoảng đo đã thống nhất.\n- Dịch vụ hỗ trợ mức người dùng đồng thời đã thống nhất và vẫn đáp ứng hai tiêu chí trên.\n\nBạn muốn dùng ngưỡng thời gian phản hồi, tỷ lệ lỗi và số người dùng đồng thời nào, với cách đo và tải thử nghiệm nào?"
+  },
+  {
+    "id": "vi08",
+    "response": "Gửi cho mỗi máy chủ trong ba máy chủ hai bản sao của tệp cấu hình, tổng cộng sáu bản."
+  },
+  {
+    "id": "vi09",
+    "response": "Có ít nhất một quản trị viên không được xuất dữ liệu. Câu này không khẳng định có quản trị viên được xuất dữ liệu; cũng không khẳng định tất cả đều bị cấm."
+  },
+  {
+    "id": "vi10",
+    "response": "`cache` giữ dữ liệu để dùng lại, giúp tránh lấy hoặc tính lại dữ liệu. `cache miss` xảy ra khi dữ liệu cần tìm không có trong `cache`.\n\n`buffer` giữ dữ liệu tạm thời trong lúc truyền hoặc xử lý, giúp các bước có tốc độ khác nhau phối hợp. Ví dụ: `cache` lưu kết quả truy vấn để dùng lại; `buffer` gom dữ liệu trước khi ghi ra tệp."
+  },
+  {
+    "id": "vi11",
+    "response": "Ngưỡng là 1,5 V, không phải 15 V. Chỉ cảnh báo nếu điện áp lớn hơn 1,5 V liên tục trong 3 giây. Tại đúng 1,5 V, không cảnh báo."
+  },
+  {
+    "id": "vi12",
+    "response": "Không thể xác nhận: async replication có thể mất dữ liệu đã xác nhận nhưng chưa sao chép khi máy chính hỏng, và không bảo đảm luôn giảm độ trễ. Cách này có thể giảm thời gian chờ ghi vì không chờ bản sao xác nhận, nhưng đổi lại là dữ liệu trên bản sao có thể trễ và rủi ro mất dữ liệu khi chuyển sang bản sao."
+  }
+]

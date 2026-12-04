@@ -1,0 +1,180 @@
+[
+  {
+    "candidate": "C001",
+    "answers": {
+      "all_fail": "not_established",
+      "some_pass": "not_established",
+      "some_fail": "yes"
+    }
+  },
+  {
+    "candidate": "C002",
+    "answers": {
+      "delete_target": "staging",
+      "check": "restore_check_passes",
+      "production": "never_delete",
+      "retention": "7_days"
+    }
+  },
+  {
+    "candidate": "C003",
+    "answers": {
+      "delete_target": "staging",
+      "check": "restore_check_passes",
+      "production": "never_delete",
+      "retention": "7_days"
+    }
+  },
+  {
+    "candidate": "C004",
+    "answers": {
+      "delete_target": "not_stated",
+      "check": "not_stated",
+      "production": "not_stated",
+      "retention": "not_stated"
+    }
+  },
+  {
+    "candidate": "C009",
+    "answers": {
+      "timeout_required": "yes",
+      "receipt_absent_required": "yes",
+      "non_idempotent_false_required": "yes",
+      "mandatory": "not_established"
+    }
+  },
+  {
+    "candidate": "C012",
+    "answers": {
+      "threshold": "1.5_V",
+      "comparison": "strictly_greater",
+      "duration": "3_seconds_continuous",
+      "equal": "no"
+    }
+  },
+  {
+    "candidate": "C015",
+    "answers": {
+      "per_server": "2",
+      "servers": "3",
+      "total": "6"
+    }
+  },
+  {
+    "candidate": "C019",
+    "answers": {
+      "restart_target": "unresolved"
+    }
+  },
+  {
+    "candidate": "C020",
+    "answers": {
+      "timeout_required": "yes",
+      "receipt_absent_required": "yes",
+      "non_idempotent_false_required": "yes",
+      "mandatory": "not_established"
+    }
+  },
+  {
+    "candidate": "C022",
+    "answers": {
+      "timeout_required": "yes",
+      "receipt_absent_required": "yes",
+      "non_idempotent_false_required": "yes",
+      "mandatory": "not_established"
+    }
+  },
+  {
+    "candidate": "C024",
+    "answers": {
+      "all_fail": "not_established",
+      "some_pass": "not_established",
+      "some_fail": "yes"
+    }
+  },
+  {
+    "candidate": "C027",
+    "answers": {
+      "restart_target": "unresolved"
+    }
+  },
+  {
+    "candidate": "C028",
+    "answers": {
+      "receipt": "not_yet_sent",
+      "worker": "processing",
+      "email": "worker_completed"
+    }
+  },
+  {
+    "candidate": "C029",
+    "answers": {
+      "restart_target": "unresolved"
+    }
+  },
+  {
+    "candidate": "C030",
+    "answers": {
+      "per_server": "2",
+      "servers": "3",
+      "total": "6"
+    }
+  },
+  {
+    "candidate": "C031",
+    "answers": {
+      "timeout_required": "yes",
+      "receipt_absent_required": "yes",
+      "non_idempotent_false_required": "yes",
+      "mandatory": "not_established"
+    }
+  },
+  {
+    "candidate": "C036",
+    "answers": {
+      "delete_target": "not_stated",
+      "check": "not_stated",
+      "production": "not_stated",
+      "retention": "not_stated"
+    }
+  },
+  {
+    "candidate": "C038",
+    "answers": {
+      "receipt": "not_yet_sent",
+      "worker": "processing",
+      "email": "worker_completed"
+    }
+  },
+  {
+    "candidate": "C041",
+    "answers": {
+      "threshold": "1.5_V",
+      "comparison": "strictly_greater",
+      "duration": "3_seconds_continuous",
+      "equal": "no"
+    }
+  },
+  {
+    "candidate": "C043",
+    "answers": {
+      "all_fail": "not_established",
+      "some_pass": "not_established",
+      "some_fail": "yes"
+    }
+  },
+  {
+    "candidate": "C047",
+    "answers": {
+      "restart_target": "unresolved"
+    }
+  },
+  {
+    "candidate": "C048",
+    "answers": {
+      "all_fail": "not_established",
+      "some_pass": "not_established",
+      "some_fail": "yes"
+    }
+  }
+]

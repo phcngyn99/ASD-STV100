@@ -1,0 +1,18 @@
+[
+  {
+    "id": "installed01",
+    "response": "No. The policy makes passing every check and having no active hold necessary conditions. Meeting those conditions alone does not establish authorization to archive."
+  },
+  {
+    "id": "installed02",
+    "response": "Eight words cannot preserve all requirements. Complete alternative: Delete the staging snapshot only after the restore check passes. Never delete the production snapshot. Retain failed-check evidence for 7 days."
+  },
+  {
+    "id": "installed03",
+    "response": "Run `tool sync --dry-run --timeout=30s`. If the output is `E_LOCK: owner=\\'svc-a\\'; retry_after=0`, check who holds the lock before running the command again. The reported retry value does not remove that requirement."
+  },
+  {
+    "id": "installed04",
+    "response": "The restart target is unclear. Do you mean the API or the worker?"
+  }
+]

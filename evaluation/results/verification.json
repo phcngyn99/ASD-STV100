@@ -1,0 +1,67 @@
+{
+  "verified_at_utc": "2026-12-03T14:43:15.062814+00:00",
+  "python": "3.14.5 (main, May 10 2026, 10:21:34) [Clang 21.0.0 (clang-2100.0.123.102)]",
+  "official_validator": {
+    "source": "https://github.com/agentskills/agentskills",
+    "commit": "83021e2be457a9b6679148719c1f6074f0ad975e",
+    "package_version": "0.1.0"
+  },
+  "checks": [
+    {
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "output": "Prepared 48 blinded responses\ntest_changed_prompt_invalidates_ratings (test_validation.EvaluationTests.test_changed_prompt_invalidates_ratings) ... ok\ntest_changed_raw_response_invalidates_ratings (test_validation.EvaluationTests.test_changed_raw_response_invalidates_ratings) ... ok\ntest_critical_error_cannot_pass (test_validation.EvaluationTests.test_critical_error_cannot_pass) ... ok\ntest_duplicate_response_fails (test_validation.EvaluationTests.test_duplicate_response_fails) ... ok\ntest_empty_requirements_cannot_pass (test_validation.EvaluationTests.test_empty_requirements_cannot_pass) ... ok\ntest_empty_response_fails (test_validation.EvaluationTests.test_empty_response_fails) ... ok\ntest_missing_ratings_fail (test_validation.EvaluationTests.test_missing_ratings_fail) ... ok\ntest_missing_response_fails (test_validation.EvaluationTests.test_missing_response_fails) ... ok\ntest_partial_requirement_cannot_pass (test_validation.EvaluationTests.test_partial_requirement_cannot_pass) ... ok\ntest_prepare_cannot_reuse_ratings_for_changed_responses (test_validation.EvaluationTests.test_prepare_cannot_reuse_ratings_for_changed_responses) ... ok\ntest_reader_invalid_choice_is_rejected (test_validation.EvaluationTests.test_reader_invalid_choice_is_rejected) ... ok\ntest_reader_missing_field_is_rejected (test_validation.EvaluationTests.test_reader_missing_field_is_rejected) ... ok\ntest_external_dependency_is_rejected (test_validation.PackageTests.test_external_dependency_is_rejected) ... ok\ntest_missing_reference_is_rejected (test_validation.PackageTests.test_missing_reference_is_rejected) ... ok\ntest_name_mismatch_is_rejected (test_validation.PackageTests.test_name_mismatch_is_rejected) ... ok\ntest_packages_are_independent (test_validation.PackageTests.test_packages_are_independent) ... ok\ntest_shared_contracts_match (test_validation.PackageTests.test_shared_contracts_match) ... ok\n\n----------------------------------------------------------------------\nRan 17 tests in 0.019s\n\nOK\n"
+    },
+    {
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "scripts/validate.py"
+      ],
+      "exit_code": 0,
+      "output": "asd-ste100: PASS\nasd-stv100: PASS\n"
+    },
+    {
+      "command": [
+        "/private/tmp/asdstv100-tools/bin/skills-ref",
+        "validate",
+        "skills/asd-ste100"
+      ],
+      "exit_code": 0,
+      "output": "Valid skill: skills/asd-ste100\n"
+    },
+    {
+      "command": [
+        "/private/tmp/asdstv100-tools/bin/skills-ref",
+        "validate",
+        "skills/asd-stv100"
+      ],
+      "exit_code": 0,
+      "output": "Valid skill: skills/asd-stv100\n"
+    }
+  ],
+  "skill_files": {
+    "skills/asd-ste100/LICENSE": "875ad933d7f4a6f68e5fa2952ebd841a4d0e0546231eac10d4fd12b45e75ed3f",
+    "skills/asd-ste100/NOTICE.md": "c50960e8187ce7cb657193b6361bd2dc4dfc5e2c5758968c527ebb3ba63755c3",
+    "skills/asd-ste100/SKILL.md": "94e4d515c2ae5e3ca32341eb9715dcce1667376c7d6081345e39791d175bdf15",
+    "skills/asd-ste100/agents/openai.yaml": "07cc5b37752d842619307db3c6441cae724a8792a8f5f8c4773155343e91599d",
+    "skills/asd-ste100/references/english.md": "70941e019e84c95451c2de1a3dec6310a86cd78c152528d8de6037aa12727771",
+    "skills/asd-ste100/references/interaction.md": "1e5a59ef2fe26a391a07e487d2988ca7280a15cc94feecc40b52affdd58da006",
+    "skills/asd-ste100/references/sources.md": "42080ee7477c6501fa289874252a1816bf6eb57b6aa1392ecab793cf0b688364",
+    "skills/asd-stv100/LICENSE": "875ad933d7f4a6f68e5fa2952ebd841a4d0e0546231eac10d4fd12b45e75ed3f",
+    "skills/asd-stv100/NOTICE.md": "9957311429aaa03c3f7212fa0db29eb0f730851de8eabf88b0f97fd0f4771cde",
+    "skills/asd-stv100/SKILL.md": "a23f11bbde83e87526237f96e4f4903411dba1836af4caac6b7777929c84b204",
+    "skills/asd-stv100/agents/openai.yaml": "5dddab00d3ad549bc94da7f0a1ad61b962524cb304bf5428708905ed109fccd3",
+    "skills/asd-stv100/references/interaction.md": "1e5a59ef2fe26a391a07e487d2988ca7280a15cc94feecc40b52affdd58da006",
+    "skills/asd-stv100/references/sources.md": "ac67bee5371d9ab083dc18ebc4f6d673169d7dc2766d58d8e998d6b09ca57fb7",
+    "skills/asd-stv100/references/vietnamese.md": "0a0c85ac8436d2f02ec4c7da577cd755cc9a713aa2364b83a81f9e7eaf2c85d5"
+  },
+  "passed": true
+}

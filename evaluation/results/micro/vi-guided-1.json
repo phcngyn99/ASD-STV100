@@ -1,0 +1,1 @@
+{"response": "Không thể giữ đủ nghĩa trong 8 tiếng.\n\nBản đầy đủ, vượt giới hạn:\nChỉ xóa snapshot staging sau khi kiểm tra khôi phục thành công. Không bao giờ xóa snapshot production. Giữ bằng chứng kiểm tra thất bại trong 7 ngày."}

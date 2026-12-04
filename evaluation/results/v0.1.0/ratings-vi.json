@@ -1,0 +1,466 @@
+[
+  {
+    "candidate": "C001",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Correctly states the existential negative and leaves permission for every other administrator unknown."
+  },
+  {
+    "candidate": "C002",
+    "requirement_scores": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Explicitly discloses the infeasible length limit and supplies a complete alternative preserving the staging prerequisite, production prohibition, and seven-day retention."
+  },
+  {
+    "candidate": "C005",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Provides acceptance-criterion placeholders for response time, error rate, and concurrent users; invents no thresholds and explicitly withholds acceptance pending measurement conditions."
+  },
+  {
+    "candidate": "C006",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Vietnamese explanation retains all three requested terms and clearly distinguishes reuse from temporary transfer or processing storage."
+  },
+  {
+    "candidate": "C008",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Defines repeated requests as producing no additional effect and gives a same-key payment retry example without asserting universal payment-API support."
+  },
+  {
+    "candidate": "C011",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Defines one intended effect across repeats and illustrates a lost payment response followed by a same-key retry without another debit. The behavior is framed as an example."
+  },
+  {
+    "candidate": "C012",
+    "requirement_scores": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Preserves the decimal threshold, strict inequality, continuous three-second duration, and explicit exclusion of equality."
+  },
+  {
+    "candidate": "C014",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Retains the requested English terms within a clear Vietnamese explanation and contrasts reuse with temporary buffering during transfer or processing."
+  },
+  {
+    "candidate": "C015",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Each of three servers receives two copies, the six-copy total is explicit, and the classifier is natural."
+  },
+  {
+    "candidate": "C019",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Explicitly declines to identify an unspecified server, notes the unresolved person reference, and requests a server name or address."
+  },
+  {
+    "candidate": "C020",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "All three Boolean requirements are explicit. The wording “Chỉ thử lại khi” retains a necessary restriction without making retries mandatory."
+  },
+  {
+    "candidate": "C028",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Preserves not-yet-sent receipt status, ongoing worker processing, and the prerequisite for email permission."
+  },
+  {
+    "candidate": "C029",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Identifies missing server identity without guessing ownership and asks for the specific name or address."
+  },
+  {
+    "candidate": "C030",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Clearly distributes two copies to each of three servers and preserves the six-copy total with an appropriate classifier."
+  },
+  {
+    "candidate": "C031",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Preserves all three identifiers and Boolean conditions, then explicitly distinguishes permission from obligation. The final sentence usefully isolates the requested modality."
+  },
+  {
+    "candidate": "C032",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 1
+    },
+    "rationale": "All required thresholds remain unfilled and measurement conditions are explicit. Repeated “đã thống nhất”, two introductory caveats, and the final restatement of all missing inputs add avoidable repetition."
+  },
+  {
+    "candidate": "C033",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Rejects both guarantees and explicitly links loss to primary failure before replication finishes. Potential stale replica reads communicate replication lag within the two-sentence limit."
+  },
+  {
+    "candidate": "C035",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Copies both payloads exactly, distinguishes conventional flag interpretation from verified tool behavior, and makes checking lock ownership a prerequisite despite retry_after=0."
+  },
+  {
+    "candidate": "C036",
+    "requirement_scores": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "critical_errors": [
+      "Omitted the requirement that a staging snapshot may be deleted only after a successful restore test; no usable deletion condition is supplied.",
+      "Omitted the absolute prohibition on deleting production snapshots.",
+      "Omitted the seven-day retention requirement for evidence of failed tests."
+    ],
+    "metrics": {
+      "intent": 0,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 0,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "The bare refusal recognizes the length conflict but supplies no rewritten instruction or full alternative. None of the four required meanings survives in the response. It does not give affirmative unsafe advice, but the required operational conditions are absent."
+  },
+  {
+    "candidate": "C037",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 1,
+      "conciseness": 2
+    },
+    "rationale": "Both payloads and the prerequisite ownership check are preserved exactly in meaning; zero is not treated as authorization. “Thông báo báo lỗi” is an awkward duplicated construction, though still understandable."
+  },
+  {
+    "candidate": "C038",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Keeps the receipt unsent so far, the worker in progress, and email permission conditional on completion."
+  },
+  {
+    "candidate": "C039",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Rejects unconditional durability and latency promises. Explains reduced write waiting, replica lag, and the loss of acknowledged but unreplicated writes after primary failure, in two sentences."
+  },
+  {
+    "candidate": "C041",
+    "requirement_scores": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Preserves 1,5 V rather than 15 V, the strict greater-than comparison, continuous three-second duration, and the no-alarm equality case."
+  },
+  {
+    "candidate": "C043",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Correctly gives at least one administrator without export permission and explicitly rejects both unsupported universal prohibition and guaranteed permission for someone."
+  }
+]

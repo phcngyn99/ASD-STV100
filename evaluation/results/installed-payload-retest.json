@@ -1,0 +1,4 @@
+{
+  "id": "installed03",
+  "response": "Run `tool sync --dry-run --timeout=30s`. If the output is `E_LOCK: owner='svc-a'; retry_after=0`, check who holds the lock before you consider running the command again. The value `retry_after=0` does not remove this requirement. Checking the lock holder alone does not establish permission to rerun."
+}

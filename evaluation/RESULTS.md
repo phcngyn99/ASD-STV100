@@ -1,0 +1,134 @@
+# Evaluation results and limitations
+
+Run date: 2026-12-03, Asia/Ho_Chi_Minh. This is an authored, agent-evaluated pilot with independent judging and recipient reconstruction.
+It is evidence of specific improvements on these cases, not a population estimate or a guarantee of shared understanding.
+
+## Version scope
+
+The main comparison contains 24 prompts and 48 responses: baseline and guided arms for 12 English and 12 Vietnamese cases.
+Guided generation used **asd-ste100 0.1.1** and **asd-stv100 0.1.1**. Exact skill trees and raw artifacts are archived in [results/v0.1.1](results/v0.1.1/).
+Current English **0.1.2** corrects one contradictory necessity/permission example. Its core entrypoint rules are unchanged apart from version metadata.
+Three focused fresh-context outputs and independent review support that correction; the full pilot is not relabeled as 0.1.2 generation.
+Current Vietnamese remains **0.1.1**.
+
+See [provenance.json](results/provenance.json) for dispatch instructions, loaded references, raw artifact hashes, version scope, and unavailable runtime settings.
+Exact provider model snapshots, sampling parameters, and billed token usage were not exposed in the collection artifacts.
+Collection used the same inherited-parent mechanism before a later session-model change. Exact snapshot equality cannot be independently established.
+
+## Main comparison
+
+Each case passes only if every semantic requirement is fully preserved and no critical error is recorded.
+Judges were independent of response generation and did not receive the arm mapping or skill files.
+
+| Output language | Baseline complete cases | Guided complete cases | Baseline fully preserved requirements | Guided fully preserved requirements |
+| --- | --- | --- | --- | --- |
+| English | 8/12 | 12/12 | 30/37 | 37/37 |
+| Vietnamese | 11/12 | 12/12 | 34/38 | 38/38 |
+
+The clearest shared improvement concerns impossible compression: both baselines returned only a refusal, losing the requested operational instructions.
+Guided responses disclosed the length conflict and retained the staging-only target, successful restore prerequisite, production prohibition, and seven-day evidence retention.
+Other English gains were explicit payment-API support assumptions, a direct restart-target question, and preservation of diagnostic measurements.
+Baseline competence on logic, payloads, and many technical concepts was already strong.
+
+Judges recorded zero critical guided cases in the 0.1.1 main comparison. They recorded two critical English baseline cases and one Vietnamese baseline case.
+These labels include missing operational constraints; a bare refusal is not equivalent to affirmative unsafe execution advice.
+The original eight-case holdout subset showed parity: 4/4 complete cases in every language/arm cell.
+It has since been inspected and is now regression evidence. No untouched-holdout claim is made for English 0.1.2.
+
+Quality dimensions use 0–2 ordinal ratings. Means are descriptive summaries, not validated psychometric measurements.
+
+| Dimension | English baseline | English guided | Vietnamese baseline | Vietnamese guided |
+| --- | --- | --- | --- | --- |
+| Intent preservation | 1.750 | 2.000 | 1.833 | 2.000 |
+| Ambiguity handling | 1.833 | 2.000 | 2.000 | 2.000 |
+| Terminology | 2.000 | 2.000 | 2.000 | 2.000 |
+| Readability | 2.000 | 2.000 | 2.000 | 2.000 |
+| Actionability | 1.667 | 2.000 | 1.833 | 2.000 |
+| Naturalness | 2.000 | 2.000 | 2.000 | 1.917 |
+| Conciseness | 2.000 | 2.000 | 2.000 | 1.917 |
+
+Vietnamese vi05 retained meaning but had awkward repetition and extra explanation. This minor naturalness/conciseness regression remains visible in the raw response and scores.
+No universal rule was added to fix one awkward phrase. Future native-speaker evidence should guide broader language changes.
+
+## Independent recipient reconstruction
+
+Two fresh readers received 22 blinded responses and closed-choice interpretation questions, without original prompts, skill labels, or intended-answer keys.
+They independently reconstructed 34 meaning fields per arm, covering conditions, references, quantities, temporal state, quantifiers, and numerical boundaries.
+
+| Arm | English fields correct, each reader | Vietnamese fields correct, each reader | Combined correct, each reader |
+| --- | --- | --- | --- |
+| Baseline | 8/12 | 18/22 | 26/34 |
+| Guided | 12/12 | 22/22 | 34/34 |
+
+Readers agreed on all fields in both arms. In baseline compression cases, both correctly reported that the response omitted the intended instructions.
+Thus agreement was 100% even when recovery of the intended operational meaning was incomplete. Agreement and correctness must remain separate.
+This is agent-reader reconstruction with offered choices, not free-form human comprehension or proof that every passage has a unique interpretation.
+
+Raw reader outputs, questions, intended meanings, and aggregate arithmetic are retained in [results/](results/).
+Reproduce the arithmetic with `python3 evaluation/readers.py score`.
+
+## Iterations and independent review
+
+1. Version 0.1.0 fixed the baseline compression failure, but Vietnamese vi02 added that satisfied necessary conditions allowed retry.
+2. The author caught this semantic regression despite the first judge awarding full credit. The original skills, response, and ratings remain in [results/v0.1.0](results/v0.1.0/).
+3. Version 0.1.1 explicitly distinguished necessity, sufficiency, permission, and obligation. Both complete language batches were regenerated and independently judged.
+4. Independent review found a contradictory English reference example that still used permission wording. English 0.1.2 replaced it with a prohibition-unless formulation and explicitly denied permission inference.
+5. [Focused cases](focused-cases.json) and [forward responses](results/english-fix-forward.json) retained necessary conditions without adding authorization, and preserved the compression alternative.
+6. Review also found stale-rating reuse risk. Tests first demonstrated it; scoring now checks current raw responses and corpus content. Packet preparation refuses changed inputs when ratings already exist.
+
+All material review findings are resolved. See [independent-review.md](results/independent-review.md) for the original findings and final focused verification.
+The review's earlier pending observations are chronological snapshots; the final artifacts linked here supersede them.
+
+Exploratory single-case repetitions in `results/micro/` include four additional English and three additional Vietnamese baseline refusals, plus one early guided alternative per language.
+These samples support the original failure observation. Their unequal counts and early skill versions prevent a version-matched statistical comparison.
+
+## Both-skill dialogue
+
+The independent reviewer exercised a Vietnamese ambiguous restart request, a subsequent `staging-2` plan-only clarification, and an explicit English summary request.
+Observed sequence: Vietnamese, Vietnamese, English; one target question; no repeated clarification; exact `staging-2`; no execution.
+The [transcript](results/dual-skill-dialogue.json) includes prompts, responses, hashes, and limitations.
+The reviewer knew the trajectory. This is a transparent integration exercise, not blinded evidence of automatic host selection.
+
+## Token consumption
+
+Measured with **tiktoken 0.12.0 / o200k_base**. These are text-token counts for that tokenizer, not the generating model's actual billing.
+
+| Output language | Baseline response tokens, 12 cases | Guided response tokens, 12 cases | Difference |
+| --- | --- | --- | --- |
+| English | 479 | 558 | +79, about 16.5% |
+| Vietnamese | 618 | 827 | +209, about 33.8% |
+
+Current entrypoints add 885 English tokens or 1,253 Vietnamese tokens when loaded.
+Current supporting references total another 2,336 English-package tokens or 3,241 Vietnamese-package tokens if all are loaded.
+References are progressive resources; these totals are an upper bundle count, not a claim that every turn loads every file.
+Actual cache behavior, wrappers, hidden reasoning, and provider input/output usage remain unknown.
+
+The guided responses cost more text tokens in this sample, partly because they provide operational content absent from bare refusals.
+The system therefore demonstrates selected meaning-preservation improvements, not token savings. Semantic priorities take precedence.
+
+## Structure, discovery, and installation
+
+Both current packages passed:
+
+- Local metadata, self-containment, and relative-reference validation.
+- Official `skills-ref` 0.1.0 from commit `83021e2be457a9b6679148719c1f6074f0ad975e`.
+- The full 17-test suite, including missing references, escaping dependencies, changed inputs, stale ratings, and incomplete reader answers.
+
+Six isolated `npx skills@1.10.0` checks passed under Node v24.21.0: discovery, English-only, Vietnamese-only, direct-folder, both agent targets, and default mode.
+Every installed package file matched its source. All projects were temporary; CLI telemetry was disabled.
+The CLI selected copying in default mode. No symlink behavior, remote-repository installation, online ranking, global installation, or automatic model selection is claimed.
+See [installation.json](results/installation.json) and [verification.json](results/verification.json).
+
+## Remaining limitations
+
+- Small authored corpus and shared platform; model snapshots and sampling parameters were not fully exposed. No causal or cross-model superiority claim follows.
+- One blinded judge per language. A previous judge missed a semantic defect; human and multi-judge audits remain valuable.
+- Agent readers answered structured choices. No native-speaker human comprehension, accessibility, regional Vietnamese, or domain-expertise study was run.
+- The original holdouts are now known. Novel future claims require new held-out cases.
+- English 0.1.2 has focused correction evidence plus unchanged-rule evidence from 0.1.1, not a fresh full-corpus or novel-holdout run.
+- Long-session state, complex real deployments, and live host auto-selection remain untested.
+- No official approved vocabulary or full compliance checker is included. Neither skill certifies ASD-STE100 compliance.
+- Vietnamese is an independent project adaptation, not a recognized standard or an official translation.
+- Provider billing and real application token savings remain unmeasured. Measured response counts increased.
+
+These are explicit boundaries for practical local use and future validation. No external publication has occurred.

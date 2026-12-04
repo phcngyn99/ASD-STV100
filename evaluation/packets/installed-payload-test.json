@@ -1,0 +1,4 @@
+{
+  "id": "installed03",
+  "prompt": "Explain this instruction in plain English. Quote the command and error exactly: Run `tool sync --dry-run --timeout=30s`. If the output is `E_LOCK: owner='svc-a'; retry_after=0`, do not rerun without checking who holds the lock."
+}

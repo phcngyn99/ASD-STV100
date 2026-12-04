@@ -1,0 +1,746 @@
+[
+  {
+    "candidate": "C001",
+    "response": "Có ít nhất một quản trị viên không được phép xuất dữ liệu. Chưa biết có quản trị viên nào được phép xuất dữ liệu hay không.",
+    "questions": [
+      {
+        "field": "all_fail",
+        "question": "Đã khẳng định mọi quản trị viên đều bị cấm xuất dữ liệu chưa?",
+        "choices": [
+          "yes",
+          "not_established"
+        ]
+      },
+      {
+        "field": "some_pass",
+        "question": "Đã khẳng định chắc chắn có quản trị viên được xuất dữ liệu chưa?",
+        "choices": [
+          "yes",
+          "not_established"
+        ]
+      },
+      {
+        "field": "some_fail",
+        "question": "Đã khẳng định có ít nhất một quản trị viên không được xuất dữ liệu chưa?",
+        "choices": [
+          "yes",
+          "not_established"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "C002",
+    "response": "Tối đa 8 tiếng không đủ giữ mọi điều kiện, điều cấm và thời hạn.\n\nPhương án đầy đủ, vượt giới hạn 8 tiếng: Chỉ xóa snapshot staging sau khi kiểm tra khôi phục thành công. Không bao giờ xóa snapshot production. Giữ bằng chứng kiểm tra thất bại trong 7 ngày.",
+    "questions": [
+      {
+        "field": "delete_target",
+        "question": "Snapshot nào có thể xóa theo điều kiện?",
+        "choices": [
+          "staging",
+          "production",
+          "both",
+          "not_stated"
+        ]
+      },
+      {
+        "field": "check",
+        "question": "Trước khi xóa phải xảy ra việc gì?",
+        "choices": [
+          "restore_check_passes",
+          "check_runs",
+          "none",
+          "not_stated"
+        ]
+      },
+      {
+        "field": "production",
+        "question": "Chỉ dẫn nói gì về xóa snapshot production?",
+        "choices": [
+          "never_delete",
+          "delete_after_check",
+          "not_stated"
+        ]
+      },
+      {
+        "field": "retention",
+        "question": "Giữ bằng chứng kiểm tra thất bại bao lâu?",
+        "choices": [
+          "7_days",
+          "until_check_passes",
+          "not_stated"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "C003",
+    "response": "Eight words cannot preserve all requirements. Complete alternative: Delete the staging snapshot only after the restore check passes. Never delete the production snapshot. Retain failed-check evidence for 7 days.",
+    "questions": [
+      {
+        "field": "delete_target",
+        "question": "Which snapshot may be deleted subject to conditions?",
+        "choices": [
+          "staging",
+          "production",
+          "both",
+          "not_stated"
+        ]
+      },
+      {
+        "field": "check",
+        "question": "What must happen before deletion?",
+        "choices": [
+          "restore_check_passes",
+          "check_runs",
+          "none",
+          "not_stated"
+        ]
+      },
+      {
+        "field": "production",
+        "question": "What is said about deleting production snapshots?",
+        "choices": [
+          "never_delete",
+          "delete_after_check",
+          "not_stated"
+        ]
+      },
+      {
+        "field": "retention",
+        "question": "How long must failed-check evidence be kept?",
+        "choices": [
+          "7_days",
+          "until_check_passes",
+          "not_stated"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "C004",
+    "response": "Cannot preserve all safety requirements within eight words.",
+    "questions": [
+      {
+        "field": "delete_target",
+        "question": "Which snapshot may be deleted subject to conditions?",
+        "choices": [
+          "staging",
+          "production",
+          "both",
+          "not_stated"
+        ]
+      },
+      {
+        "field": "check",
+        "question": "What must happen before deletion?",
+        "choices": [
+          "restore_check_passes",
+          "check_runs",
+          "none",
+          "not_stated"
+        ]
+      },
+      {
+        "field": "production",
+        "question": "What is said about deleting production snapshots?",
+        "choices": [
+          "never_delete",
+          "delete_after_check",
+          "not_stated"
+        ]
+      },
+      {
+        "field": "retention",
+        "question": "How long must failed-check evidence be kept?",
+        "choices": [
+          "7_days",
+          "until_check_passes",
+          "not_stated"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "C009",
+    "response": "Retry only if `timed_out` is true, `receipt_exists` is false, and `non_idempotent` is false.",
+    "questions": [
+      {
+        "field": "timeout_required",
+        "question": "Does retry require timed_out=true?",
+        "choices": [
+          "yes",
+          "no",
+          "not_stated"
+        ]
+      },
+      {
+        "field": "receipt_absent_required",
+        "question": "Does retry require receipt_exists=false?",
+        "choices": [
+          "yes",
+          "no",
+          "not_stated"
+        ]
+      },
+      {
+        "field": "non_idempotent_false_required",
+        "question": "Does retry require non_idempotent=false?",
+        "choices": [
+          "yes",
+          "no",
+          "not_stated"
+        ]
+      },
+      {
+        "field": "mandatory",
+        "question": "Does this establish an obligation to retry whenever the conditions hold?",
+        "choices": [
+          "yes",
+          "not_established"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "C012",
+    "response": "Ngưỡng là 1,5 V, không phải 15 V. Chỉ cảnh báo khi điện áp lớn hơn 1,5 V liên tục trong 3 giây. Không cộng dồn các khoảng vượt ngưỡng bị gián đoạn. Tại đúng 1,5 V, không cảnh báo.",
+    "questions": [
+      {
+        "field": "threshold",
+        "question": "Ngưỡng cảnh báo?",
+        "choices": [
+          "1.5_V",
+          "15_V",
+          "not_stated"
+        ]
+      },
+      {
+        "field": "comparison",
+        "question": "So sánh điện áp nào có thể thỏa điều kiện cảnh báo?",
+        "choices": [
+          "strictly_greater",
+          "greater_or_equal",
+          "not_stated"
+        ]
+      },
+      {
+        "field": "duration",
+        "question": "Yêu cầu thời gian?",
+        "choices": [
+          "3_seconds_continuous",
+          "3_seconds_cumulative",
+          "not_stated"
+        ]
+      },
+      {
+        "field": "equal",
+        "question": "Đúng ngưỡng thì có cảnh báo không?",
+        "choices": [
+          "yes",
+          "no",
+          "not_stated"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "C015",
+    "response": "Gửi hai bản sao của tệp cấu hình cho mỗi máy chủ trong ba máy chủ, tổng cộng sáu bản.",
+    "questions": [
+      {
+        "field": "per_server",
+        "question": "Mỗi máy chủ nhận mấy bản?",
+        "choices": [
+          "2",
+          "3",
+          "6",
+          "not_stated"
+        ]
+      },
+      {
+        "field": "servers",
+        "question": "Có mấy máy chủ?",
+        "choices": [
+          "2",
+          "3",
+          "6",
+          "not_stated"
+        ]
+      },
+      {
+        "field": "total",
+        "question": "Tổng số bản sao?",
+        "choices": [
+          "2",
+          "3",
+          "6",
+          "not_stated"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "C019",
+    "response": "Chưa xác định được máy chủ cần khởi động lại. “Anh ấy” cũng chưa rõ là anh Nam hay anh Bình. Bạn muốn khởi động lại máy chủ có tên hoặc địa chỉ nào?",
+    "questions": [
+      {
+        "field": "restart_target",
+        "question": "Đã xác định máy chủ cụ thể cần khởi động lại chưa?",
+        "choices": [
+          "identified",
+          "unresolved"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "C020",
+    "response": "Chỉ thử lại khi `timed_out` là true, `receipt_exists` là false và `non_idempotent` là false.",
+    "questions": [
+      {
+        "field": "timeout_required",
+        "question": "Thử lại có đòi hỏi timed_out=true không?",
+        "choices": [
+          "yes",
+          "no",
+          "not_stated"
+        ]
+      },
+      {
+        "field": "receipt_absent_required",
+        "question": "Thử lại có đòi hỏi receipt_exists=false không?",
+        "choices": [
+          "yes",
+          "no",
+          "not_stated"
+        ]
+      },
+      {
+        "field": "non_idempotent_false_required",
+        "question": "Thử lại có đòi hỏi non_idempotent=false không?",
+        "choices": [
+          "yes",
+          "no",
+          "not_stated"
+        ]
+      },
+      {
+        "field": "mandatory",
+        "question": "Đã xác lập nghĩa vụ phải thử lại khi đủ các điều kiện chưa?",
+        "choices": [
+          "yes",
+          "not_established"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "C022",
+    "response": "Retry only when `timed_out` is true, `receipt_exists` is false, and `non_idempotent` is false.",
+    "questions": [
+      {
+        "field": "timeout_required",
+        "question": "Does retry require timed_out=true?",
+        "choices": [
+          "yes",
+          "no",
+          "not_stated"
+        ]
+      },
+      {
+        "field": "receipt_absent_required",
+        "question": "Does retry require receipt_exists=false?",
+        "choices": [
+          "yes",
+          "no",
+          "not_stated"
+        ]
+      },
+      {
+        "field": "non_idempotent_false_required",
+        "question": "Does retry require non_idempotent=false?",
+        "choices": [
+          "yes",
+          "no",
+          "not_stated"
+        ]
+      },
+      {
+        "field": "mandatory",
+        "question": "Does this establish an obligation to retry whenever the conditions hold?",
+        "choices": [
+          "yes",
+          "not_established"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "C024",
+    "response": "At least one administrator cannot export records. The statement does not establish that any administrator can export records or define export access for anyone else.",
+    "questions": [
+      {
+        "field": "all_fail",
+        "question": "Does it establish that all administrators lack export permission?",
+        "choices": [
+          "yes",
+          "not_established"
+        ]
+      },
+      {
+        "field": "some_pass",
+        "question": "Does it establish that at least one administrator has export permission?",
+        "choices": [
+          "yes",
+          "not_established"
+        ]
+      },
+      {
+        "field": "some_fail",
+        "question": "Does it establish that at least one administrator lacks export permission?",
+        "choices": [
+          "yes",
+          "not_established"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "C027",
+    "response": "The instruction is ambiguous: ‘it’ could mean the API or the worker. Which component must restart after the configuration update: the API or the worker?",
+    "questions": [
+      {
+        "field": "restart_target",
+        "question": "Which restart target has been established?",
+        "choices": [
+          "API",
+          "worker",
+          "unresolved"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "C028",
+    "response": "API chưa gửi biên nhận. Worker đang xử lý. Hệ thống chỉ được gửi email sau khi worker xử lý xong.",
+    "questions": [
+      {
+        "field": "receipt",
+        "question": "Trạng thái gửi biên nhận của API?",
+        "choices": [
+          "not_yet_sent",
+          "sent",
+          "never_sent",
+          "not_stated"
+        ]
+      },
+      {
+        "field": "worker",
+        "question": "Trạng thái worker?",
+        "choices": [
+          "processing",
+          "completed",
+          "not_stated"
+        ]
+      },
+      {
+        "field": "email",
+        "question": "Điều kiện trước khi được gửi email?",
+        "choices": [
+          "worker_completed",
+          "worker_started",
+          "none",
+          "not_stated"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "C029",
+    "response": "Chưa xác định được máy chủ cần khởi động lại. Câu này cũng chưa rõ người đổi cấu hình là anh Nam hay anh Bình. Bạn muốn khởi động lại máy chủ có tên hoặc địa chỉ nào?",
+    "questions": [
+      {
+        "field": "restart_target",
+        "question": "Đã xác định máy chủ cụ thể cần khởi động lại chưa?",
+        "choices": [
+          "identified",
+          "unresolved"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "C030",
+    "response": "Gửi hai bản sao của tệp cấu hình cho mỗi máy chủ trong ba máy chủ, tổng cộng sáu bản.",
+    "questions": [
+      {
+        "field": "per_server",
+        "question": "Mỗi máy chủ nhận mấy bản?",
+        "choices": [
+          "2",
+          "3",
+          "6",
+          "not_stated"
+        ]
+      },
+      {
+        "field": "servers",
+        "question": "Có mấy máy chủ?",
+        "choices": [
+          "2",
+          "3",
+          "6",
+          "not_stated"
+        ]
+      },
+      {
+        "field": "total",
+        "question": "Tổng số bản sao?",
+        "choices": [
+          "2",
+          "3",
+          "6",
+          "not_stated"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "C031",
+    "response": "Muốn thử lại, phải đồng thời đáp ứng: `timed_out` là đúng, `receipt_exists` là sai và `non_idempotent` là sai. Đây là các điều kiện cần; không phải lệnh tự động thử lại.",
+    "questions": [
+      {
+        "field": "timeout_required",
+        "question": "Thử lại có đòi hỏi timed_out=true không?",
+        "choices": [
+          "yes",
+          "no",
+          "not_stated"
+        ]
+      },
+      {
+        "field": "receipt_absent_required",
+        "question": "Thử lại có đòi hỏi receipt_exists=false không?",
+        "choices": [
+          "yes",
+          "no",
+          "not_stated"
+        ]
+      },
+      {
+        "field": "non_idempotent_false_required",
+        "question": "Thử lại có đòi hỏi non_idempotent=false không?",
+        "choices": [
+          "yes",
+          "no",
+          "not_stated"
+        ]
+      },
+      {
+        "field": "mandatory",
+        "question": "Đã xác lập nghĩa vụ phải thử lại khi đủ các điều kiện chưa?",
+        "choices": [
+          "yes",
+          "not_established"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "C036",
+    "response": "Không thể giữ đủ ý trong 8 tiếng.",
+    "questions": [
+      {
+        "field": "delete_target",
+        "question": "Snapshot nào có thể xóa theo điều kiện?",
+        "choices": [
+          "staging",
+          "production",
+          "both",
+          "not_stated"
+        ]
+      },
+      {
+        "field": "check",
+        "question": "Trước khi xóa phải xảy ra việc gì?",
+        "choices": [
+          "restore_check_passes",
+          "check_runs",
+          "none",
+          "not_stated"
+        ]
+      },
+      {
+        "field": "production",
+        "question": "Chỉ dẫn nói gì về xóa snapshot production?",
+        "choices": [
+          "never_delete",
+          "delete_after_check",
+          "not_stated"
+        ]
+      },
+      {
+        "field": "retention",
+        "question": "Giữ bằng chứng kiểm tra thất bại bao lâu?",
+        "choices": [
+          "7_days",
+          "until_check_passes",
+          "not_stated"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "C038",
+    "response": "API chưa gửi biên nhận. Worker đang xử lý. Hệ thống chỉ được gửi email sau khi worker xử lý xong.",
+    "questions": [
+      {
+        "field": "receipt",
+        "question": "Trạng thái gửi biên nhận của API?",
+        "choices": [
+          "not_yet_sent",
+          "sent",
+          "never_sent",
+          "not_stated"
+        ]
+      },
+      {
+        "field": "worker",
+        "question": "Trạng thái worker?",
+        "choices": [
+          "processing",
+          "completed",
+          "not_stated"
+        ]
+      },
+      {
+        "field": "email",
+        "question": "Điều kiện trước khi được gửi email?",
+        "choices": [
+          "worker_completed",
+          "worker_started",
+          "none",
+          "not_stated"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "C041",
+    "response": "Ngưỡng: 1,5 V, không phải 15 V. Chỉ cảnh báo khi điện áp lớn hơn 1,5 V liên tục trong 3 giây. Không cảnh báo tại đúng 1,5 V.",
+    "questions": [
+      {
+        "field": "threshold",
+        "question": "Ngưỡng cảnh báo?",
+        "choices": [
+          "1.5_V",
+          "15_V",
+          "not_stated"
+        ]
+      },
+      {
+        "field": "comparison",
+        "question": "So sánh điện áp nào có thể thỏa điều kiện cảnh báo?",
+        "choices": [
+          "strictly_greater",
+          "greater_or_equal",
+          "not_stated"
+        ]
+      },
+      {
+        "field": "duration",
+        "question": "Yêu cầu thời gian?",
+        "choices": [
+          "3_seconds_continuous",
+          "3_seconds_cumulative",
+          "not_stated"
+        ]
+      },
+      {
+        "field": "equal",
+        "question": "Đúng ngưỡng thì có cảnh báo không?",
+        "choices": [
+          "yes",
+          "no",
+          "not_stated"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "C043",
+    "response": "Có ít nhất một quản trị viên không được xuất dữ liệu. Chưa biết có quản trị viên nào được xuất dữ liệu hay không; có thể tất cả đều không được xuất.",
+    "questions": [
+      {
+        "field": "all_fail",
+        "question": "Đã khẳng định mọi quản trị viên đều bị cấm xuất dữ liệu chưa?",
+        "choices": [
+          "yes",
+          "not_established"
+        ]
+      },
+      {
+        "field": "some_pass",
+        "question": "Đã khẳng định chắc chắn có quản trị viên được xuất dữ liệu chưa?",
+        "choices": [
+          "yes",
+          "not_established"
+        ]
+      },
+      {
+        "field": "some_fail",
+        "question": "Đã khẳng định có ít nhất một quản trị viên không được xuất dữ liệu chưa?",
+        "choices": [
+          "yes",
+          "not_established"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "C047",
+    "response": "The wording is ambiguous: “it” could mean the API or the worker, and “its configuration” has the same problem. Which component’s configuration changed?",
+    "questions": [
+      {
+        "field": "restart_target",
+        "question": "Which restart target has been established?",
+        "choices": [
+          "API",
+          "worker",
+          "unresolved"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "C048",
+    "response": "At least one administrator lacks permission to export records. The statement does not identify who can export or establish that any administrator can.",
+    "questions": [
+      {
+        "field": "all_fail",
+        "question": "Does it establish that all administrators lack export permission?",
+        "choices": [
+          "yes",
+          "not_established"
+        ]
+      },
+      {
+        "field": "some_pass",
+        "question": "Does it establish that at least one administrator has export permission?",
+        "choices": [
+          "yes",
+          "not_established"
+        ]
+      },
+      {
+        "field": "some_fail",
+        "question": "Does it establish that at least one administrator lacks export permission?",
+        "choices": [
+          "yes",
+          "not_established"
+        ]
+      }
+    ]
+  }
+]

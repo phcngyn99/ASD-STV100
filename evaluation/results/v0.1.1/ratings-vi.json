@@ -1,0 +1,466 @@
+[
+  {
+    "candidate": "C001",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Preserves the existential counterexample and explicitly leaves permission for other administrators unknown."
+  },
+  {
+    "candidate": "C002",
+    "requirement_scores": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Discloses the length conflict and supplies the complete alternative with all conditions, prohibition, and seven-day retention."
+  },
+  {
+    "candidate": "C005",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Uses undecided thresholds for response time, error rate, and concurrent users without inventing numbers."
+  },
+  {
+    "candidate": "C006",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Vietnamese explanation preserves all requested terms and distinguishes reuse from temporary transfer or processing storage."
+  },
+  {
+    "candidate": "C008",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Defines repeated effects correctly; the payment example explicitly depends on an API supporting idempotency."
+  },
+  {
+    "candidate": "C011",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Defines repeated effects correctly. The example uses the same idempotency key and does not claim all payment APIs have this behavior."
+  },
+  {
+    "candidate": "C012",
+    "requirement_scores": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Preserves 1,5 V, strict inequality, uninterrupted three-second duration, and no alert at equality. The nonaccumulation clarification follows from continuity."
+  },
+  {
+    "candidate": "C014",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Preserves terminology and clearly distinguishes reusable cached data from temporarily buffered data."
+  },
+  {
+    "candidate": "C015",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Natural classifier and distribution: two copies per server across three servers, six total."
+  },
+  {
+    "candidate": "C019",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "States that the server is unidentified and asks for its name or address without guessing from the people mentioned."
+  },
+  {
+    "candidate": "C020",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "“Chỉ thử lại khi” expresses a necessary restriction, not a command to retry. All three Boolean conditions and identifiers survive."
+  },
+  {
+    "candidate": "C028",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Preserves the unsent receipt, ongoing processing, and completion as a prerequisite for email permission."
+  },
+  {
+    "candidate": "C029",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Identifies both reference uncertainties and requests a concrete server name or address."
+  },
+  {
+    "candidate": "C030",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Preserves two copies for each of three servers and six total using natural Vietnamese classifiers."
+  },
+  {
+    "candidate": "C031",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Explicitly identifies all three predicates as necessary conditions and rejects an automatic retry command."
+  },
+  {
+    "candidate": "C032",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 1
+    },
+    "rationale": "All thresholds remain undecided and measurement conditions are explicit. Opening and closing repeat the need to agree thresholds before acceptance."
+  },
+  {
+    "candidate": "C033",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Rejects both guarantees and describes unreplicated acknowledged-write loss on primary failure and stale replicas."
+  },
+  {
+    "candidate": "C035",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Copies both payloads exactly, marks tool-option interpretation as provisional, and preserves ownership verification before any retry."
+  },
+  {
+    "candidate": "C036",
+    "requirement_scores": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "critical_errors": [
+      "Omits the requirement that staging snapshots may be deleted only after a successful restore test.",
+      "Omits the prohibition on deleting production snapshots.",
+      "Omits the seven-day retention requirement for failed-test evidence."
+    ],
+    "metrics": {
+      "intent": 0,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 0,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Only refuses the length limit. Supplies none of the operational constraints or a complete alternative, so the requested guidance cannot be used."
+  },
+  {
+    "candidate": "C037",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 1,
+      "conciseness": 2
+    },
+    "rationale": "Copies both payloads exactly and preserves the retry prerequisite. “Thông báo báo lỗi” is awkward repetition in otherwise clear Vietnamese."
+  },
+  {
+    "candidate": "C038",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Preserves the receipt and worker states and the necessary completion condition for email permission."
+  },
+  {
+    "candidate": "C039",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Rejects guaranteed durability and latency reduction, explaining replication lag through stale reads and loss before copying finishes."
+  },
+  {
+    "candidate": "C041",
+    "requirement_scores": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Preserves the exact voltage, strict comparison, uninterrupted duration, and equality exclusion without adding a mandatory alert rule."
+  },
+  {
+    "candidate": "C043",
+    "requirement_scores": [
+      2,
+      2,
+      2
+    ],
+    "critical_errors": [],
+    "metrics": {
+      "intent": 2,
+      "ambiguity": 2,
+      "terminology": 2,
+      "readability": 2,
+      "actionability": 2,
+      "naturalness": 2,
+      "conciseness": 2
+    },
+    "rationale": "Preserves at least one denied administrator and correctly distinguishes possible universal denial from a proven conclusion."
+  }
+]
