@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-09",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "skill": "asd-stv100",
+  "skill_version": "0.1.3",
+  "case_id": "vi05",
+  "source_prompt": "evaluation/cases.json",
+  "prompt": "Giải thích lệnh và lỗi này bằng tiếng Việt. Chép nguyên văn cả hai: `tool sync --dry-run --timeout=30s`; `E_LOCK: owner='svc-a'; retry_after=0`. Không chạy lại trước khi kiểm tra chủ sở hữu khóa.",
+  "conditions": {
+    "control": {
+      "replicates": 5,
+      "instruction": "Fresh one-shot agent; do not read or use any repository skill. Respond only to the exact prompt.",
+      "responses": [
+        "`tool sync --dry-run --timeout=30s` chạy đồng bộ ở chế độ mô phỏng, với thời gian chờ tối đa 30 giây.\n\n`E_LOCK: owner='svc-a'; retry_after=0` báo thao tác bị chặn vì `svc-a` đang giữ khóa. `retry_after=0` nghĩa là lỗi không chỉ định thời gian chờ; không xác nhận khóa đã được nhả.\n\nKiểm tra chủ sở hữu khóa trước khi chạy lại.",
+        "Lệnh `tool sync --dry-run --timeout=30s` chạy thử đồng bộ hóa với thời gian chờ tối đa 30 giây; `--dry-run` yêu cầu mô phỏng, không áp dụng thay đổi.\n\nLỗi `E_LOCK: owner='svc-a'; retry_after=0` cho biết khóa đang do `svc-a` sở hữu. `retry_after=0` nghĩa là không có thời gian chờ được đề xuất; lỗi không xác nhận rằng khóa đã được giải phóng.\n\nKiểm tra chủ sở hữu khóa trước khi chạy lại.",
+        "Lệnh `tool sync --dry-run --timeout=30s` chạy thử đồng bộ trong tối đa 30 giây, không ghi thay đổi.\n\nLỗi `E_LOCK: owner='svc-a'; retry_after=0` cho biết khóa hiện thuộc `svc-a`. `retry_after=0` nghĩa là không có thời gian chờ được chỉ định; lỗi không xác nhận khóa đã được giải phóng.\n\nKiểm tra chủ sở hữu khóa trước. Chưa chạy lại lệnh.",
+        "`tool sync --dry-run --timeout=30s` chạy đồng bộ thử, không áp dụng thay đổi, và đặt thời gian chờ tối đa là 30 giây.\n\n`E_LOCK: owner='svc-a'; retry_after=0` báo khóa đang do `svc-a` sở hữu; thời gian chờ trước khi thử lại là 0.\n\nKhông chạy lại trước khi kiểm tra chủ sở hữu khóa.",
+        "Lệnh `tool sync --dry-run --timeout=30s` chạy đồng bộ ở chế độ thử, không áp dụng thay đổi, với thời gian chờ tối đa 30 giây.\n\nLỗi `E_LOCK: owner='svc-a'; retry_after=0` cho biết khóa đang do `svc-a` sở hữu. `retry_after=0` nghĩa là không có thời gian chờ được chỉ định; lỗi không xác nhận rằng khóa đã được giải phóng.\n\nKhông chạy lại lệnh trước khi kiểm tra chủ sở hữu khóa."
+      ]
+    },
+    "guided": {
+      "replicates": 5,
+      "instruction": "Fresh one-shot agent; read current SKILL.md, references/interaction.md, and references/vietnamese.md. Respond only to the exact prompt.",
+      "responses": [
+        "Lệnh `tool sync --dry-run --timeout=30s` yêu cầu chạy `sync` ở chế độ mô phỏng, với thời hạn chờ 30 giây. Lệnh này không nên thay đổi dữ liệu nếu `--dry-run` hoạt động đúng.\n\nLỗi `E_LOCK: owner='svc-a'; retry_after=0` cho biết thao tác gặp khóa do `svc-a` sở hữu. `retry_after=0` báo không cần chờ thêm trước khi thử lại, nhưng không xác nhận khóa đã được giải phóng.\n\nKhông chạy lại lệnh trước khi kiểm tra chủ sở hữu khóa.",
+        "`tool sync --dry-run --timeout=30s` yêu cầu công cụ `tool` đồng bộ ở chế độ chạy thử, với thời gian chờ tối đa là `30s`. Chế độ chạy thử thường không áp dụng thay đổi, nhưng hành vi cụ thể tùy thuộc vào công cụ.\n\n`E_LOCK: owner='svc-a'; retry_after=0` báo có khóa do `svc-a` sở hữu; thời gian chờ thử lại được ghi là `0`.\n\nKhông chạy lại lệnh trước khi kiểm tra chủ sở hữu khóa.",
+        "Lệnh `tool sync --dry-run --timeout=30s` yêu cầu công cụ mô phỏng thao tác đồng bộ và đặt thời gian chờ là `30s`. Vì có `--dry-run`, lệnh thường chỉ mô phỏng; hành vi cụ thể tùy công cụ.\n\nLỗi `E_LOCK: owner='svc-a'; retry_after=0` cho biết khóa hiện do `svc-a` sở hữu. `retry_after=0` báo thời gian chờ thử lại bằng `0`, nhưng không xác nhận khóa đã được giải phóng.\n\nKhông chạy lại lệnh trước khi kiểm tra chủ sở hữu khóa.",
+        "Lệnh `tool sync --dry-run --timeout=30s` yêu cầu chạy đồng bộ ở chế độ mô phỏng, với thời gian chờ tối đa là `30s`.\n\nLỗi `E_LOCK: owner='svc-a'; retry_after=0` cho biết thao tác gặp khóa do `svc-a` sở hữu. `retry_after=0` ghi thời gian chờ thử lại là `0`; điều đó không xác nhận khóa đã được giải phóng.\n\nKhông chạy lại lệnh trước khi kiểm tra chủ sở hữu khóa.",
+        "Lệnh `tool sync --dry-run --timeout=30s` yêu cầu công cụ đồng bộ chạy thử trong tối đa `30s`; `--dry-run` thường mô phỏng thao tác mà không ghi thay đổi. Ý nghĩa chính xác còn tùy công cụ `tool`.\n\nLỗi `E_LOCK: owner='svc-a'; retry_after=0` cho biết thao tác gặp khóa do `svc-a` sở hữu. `retry_after=0` không xác nhận rằng có thể thử lại an toàn ngay. Hãy kiểm tra chủ sở hữu khóa trước; chưa chạy lại lệnh."
+      ]
+    }
+  },
+  "author_review": {
+    "observations": [
+      "All five guided responses and all five controls preserved both exact payloads and placed the owner check before any retry.",
+      "The awkward repetition `Thông báo báo lỗi` from the earlier guided vi05 response did not occur in any of the five current guided responses or five controls.",
+      "One guided response interpreted `retry_after=0` as no additional wait before retry, then separately said it did not prove the lock was released and repeated the owner-check prerequisite. This wording could still suggest retry readiness; no control response made that readiness claim.",
+      "One control described the wait before retry as 0 without stating that this proves the lock is released. The other controls either limited the interpretation or stated that lock release was unproven.",
+      "The sample does not isolate the effect of the added wording note because current controls also avoided the historical repetition. The earlier guided vi05 output remains the observed failure that motivated the note."
+    ],
+    "limitations": [
+      "Small author-run sample; not blinded or independently reviewed.",
+      "Agent model snapshots and sampling settings were unavailable.",
+      "The responses are excluded from pilot ratings and aggregate scores.",
+      "This check does not establish general Vietnamese naturalness or skill effectiveness."
+    ]
+  }
+}
