@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-09",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "skill": "asd-stv100",
+  "skill_version": "0.1.2",
+  "case_id": "vi05",
+  "source_prompt": "evaluation/cases.json",
+  "prompt": "Giải thích lệnh và lỗi này bằng tiếng Việt. Chép nguyên văn cả hai: `tool sync --dry-run --timeout=30s`; `E_LOCK: owner='svc-a'; retry_after=0`. Không chạy lại trước khi kiểm tra chủ sở hữu khóa.",
+  "response": "Lệnh `tool sync --dry-run --timeout=30s` yêu cầu chạy thử đồng bộ với thời gian chờ 30 giây. Cần tài liệu của `tool` để xác nhận tác động cụ thể của `--dry-run`.\n\nLỗi `E_LOCK: owner='svc-a'; retry_after=0` cho biết khóa thuộc về `svc-a`; `retry_after=0` không xác nhận khóa đã được giải phóng. Không chạy lại trước khi kiểm tra chủ sở hữu khóa.",
+  "checks": {
+    "command_preserved": true,
+    "error_preserved": true,
+    "owner_check_precedes_retry": true,
+    "zero_does_not_imply_lock_release": true,
+    "awkward_repetition_removed": true
+  },
+  "method": "Author-run smoke check using the current skill in the same assistant context.",
+  "independent": false,
+  "blinded": false,
+  "limitations": [
+    "This is a single self-check, not an independent or blinded evaluation.",
+    "It is excluded from pilot ratings and aggregate scores.",
+    "It does not establish general Vietnamese naturalness or skill effectiveness."
+  ]
+}

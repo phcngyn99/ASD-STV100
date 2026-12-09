@@ -48,7 +48,7 @@ Quality dimensions use 0–2 ordinal ratings. Means are descriptive summaries, n
 | Conciseness | 2.000 | 2.000 | 2.000 | 1.917 |
 
 Vietnamese vi05 retained meaning but had awkward repetition and extra explanation. This minor naturalness/conciseness regression remains visible in the raw response and scores.
-Version 0.1.2 adds a focused Vietnamese wording note for the observed repetition. Original pilot ratings remain tied to version 0.1.1 and do not measure this revision. Broader language changes still need stronger evidence, such as native-speaker review.
+Version 0.1.2 adds a focused Vietnamese wording note for the observed repetition. One author-run vi05 smoke check is recorded in [vietnamese-phrase-fix-smoke.json](results/vietnamese-phrase-fix-smoke.json); it is neither independent nor blinded and is excluded from pilot ratings and aggregate scores. Original pilot ratings remain tied to version 0.1.1 and do not measure this revision. Broader language changes still need stronger evidence, such as native-speaker review.
 
 ## Independent recipient reconstruction
 
@@ -114,7 +114,7 @@ The English 0.1.2 and Vietnamese 0.1.1 packages passed these checks at the recor
 - Official `skills-ref` 0.1.0 from commit `83021e2be457a9b6679148719c1f6074f0ad975e`.
 - The full 17-test suite, including missing references, escaping dependencies, changed inputs, stale ratings, and incomplete reader answers.
 
-After the Vietnamese 0.1.2 wording update, both current packages passed local validation, the 17-test suite, and pinned official `skills-ref` 0.1.0 validation on 2026-12-09. Six isolated `skills@1.10.0` install scenarios also passed that day. No independent behavioral evaluation was run.
+After the Vietnamese 0.1.2 wording update, both current packages passed local validation, the 17-test suite, and pinned official `skills-ref` 0.1.0 validation on 2026-12-09. Six isolated `skills@1.10.0` install scenarios also passed that day. No independent behavioral evaluation was run; one non-independent author smoke check is recorded separately.
 
 Six isolated `npx skills@1.10.0` checks passed under Node v24.21.0: discovery, English-only, Vietnamese-only, direct-folder, both agent targets, and default mode.
 Every installed package file matched its source. All projects were temporary; CLI telemetry was disabled.
