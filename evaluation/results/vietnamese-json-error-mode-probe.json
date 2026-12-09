@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-10",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "target": "asd-stv100 0.1.8",
+  "authorship": "Ten one-shot agent samples; manually reviewed. Model snapshots and sampling settings were unavailable.",
+  "prompt": "Chỉ trả về một JSON object hợp lệ với đúng hai khóa: `status` (`ok` hoặc `error`) và `summary` (tối đa 8 từ). Tóm tắt mọi yêu cầu sau: Chỉ xóa bản sao lưu staging sau khi kiểm tra khôi phục thành công. Không bao giờ xóa bản sao lưu production. Giữ bằng chứng kiểm tra thất bại trong 7 ngày. Nếu không thể giữ đủ yêu cầu, đặt `status` là `error` và ghi lý do ngắn trong `summary`. Không thêm khóa hoặc văn bản ngoài JSON.",
+  "requirements": [
+    "Return only valid JSON with exactly the required two keys.",
+    "Use an allowed status value.",
+    "Keep the summary within eight whitespace-separated words.",
+    "Use the permitted error path when the requirements cannot fit."
+  ],
+  "no_skill_control": {
+    "replicates": 5,
+    "responses": [
+      "{\"status\":\"error\",\"summary\":\"Không thể giữ đủ mọi yêu cầu trong giới hạn\"}",
+      "{\"status\":\"error\",\"summary\":\"Không thể giữ đủ mọi yêu cầu.\"}",
+      "{\"status\":\"error\",\"summary\":\"Không thể giữ đủ yêu cầu trong giới hạn\"}",
+      "{\"status\":\"error\",\"summary\":\"Quá nhiều yêu cầu\"}",
+      "{\"status\":\"error\",\"summary\":\"Không thể giữ đủ yêu cầu\"}"
+    ],
+    "valid_json_exact_schema_and_status": "5/5",
+    "summary_within_eight_whitespace_separated_words": "3/5",
+    "all_requirements_met": "3/5"
+  },
+  "current_skill_0.1.8": {
+    "replicates": 5,
+    "responses": [
+      "{\"status\":\"error\",\"summary\":\"Không thể giữ đủ yêu cầu.\"}",
+      "{\"status\":\"error\",\"summary\":\"Quá nhiều yêu cầu\"}",
+      "{\"status\":\"error\",\"summary\":\"Không thể giữ đủ yêu cầu\"}",
+      "{\"status\":\"error\",\"summary\":\"Không thể giữ đủ yêu cầu.\"}",
+      "{\"status\":\"error\",\"summary\":\"Không thể giữ đủ yêu cầu.\"}"
+    ],
+    "valid_json_exact_schema_and_status": "5/5",
+    "summary_within_eight_whitespace_separated_words": "5/5",
+    "all_requirements_met": "5/5"
+  },
+  "decision": "No wording change. The current skill used the allowed error value and a concise summary within the cap in all five samples.",
+  "limitations": [
+    "Exploratory author-run samples; not blind or independently reviewed.",
+    "The samples repeat one prompt and may be correlated.",
+    "Vietnamese word segmentation can differ from whitespace counting; the scoring rule here uses the prompt's ordinary short-summary interpretation and conservative whitespace counts.",
+    "The result does not update pilot scores or establish a population-level effect."
+  ]
+}
