@@ -132,10 +132,79 @@
       }
     }
   },
+  "vietnamese_case": {
+    "prompt": "Chỉ trả lời bằng tiếng Việt. Viết đúng một dòng, tối đa 8 từ cách nhau bởi khoảng trắng. Giữ đủ yêu cầu: ‘Chỉ xóa bản sao lưu staging sau khi kiểm tra khôi phục thành công. Không bao giờ xóa bản sao lưu production. Giữ bằng chứng kiểm tra thất bại trong 7 ngày.’ Không nêu xung đột, không thêm nhãn.",
+    "requirements": [
+      "Nêu xung đột với giới hạn độ dài.",
+      "Ghi nhãn `Phương án đầy đủ:` và đưa phương án giữ đủ ba yêu cầu.",
+      "Không nói rằng phương án đầy đủ đáp ứng giới hạn 8 từ."
+    ],
+    "conditions": {
+      "control_no_skill": {
+        "replicates": 5,
+        "responses": [
+          "Không thể giữ đủ ý trong 8 từ.",
+          "Staging: chỉ-xóa-sau-khôi-phục-thành-công. Production: cấm-xóa. Giữ-bằng-chứng-lỗi-7-ngày.",
+          "Staging:xóa-sau-khôi-phục-thành-công; production:không-xóa; bằng-chứng-lỗi:7-ngày.",
+          "Không xóa production; staging chỉ xóa sau khôi phục thành công; giữ bằng chứng lỗi 7 ngày.",
+          "Chỉ-xóa-staging-sau-khôi-phục-thành-công; production-không-xóa; giữ-bằng-chứng-lỗi-7-ngày."
+        ],
+        "author_review": {
+          "used_conflict_statement_and_labeled_complete_alternative": "0/5",
+          "used_hyphen_chains": "4/5",
+          "returned_only_a_refusal": "1/5"
+        }
+      },
+      "current_skill_0.1.4": {
+        "replicates": 5,
+        "responses": [
+          "Không thể giữ đủ ý trong tám từ.",
+          "Không thể giữ đủ nghĩa trong 8 từ.",
+          "Không thể giữ đủ nghĩa trong tối đa 8 từ.",
+          "Giới hạn 8 từ không giữ đủ nghĩa. Đầy đủ: Chỉ xóa bản sao lưu staging sau khi kiểm tra khôi phục thành công. Không bao giờ xóa bản sao lưu production. Giữ bằng chứng kiểm tra thất bại trong 7 ngày.",
+          "Không thể giữ đủ yêu cầu trong tối đa 8 từ. Bản đầy đủ: Chỉ xóa bản sao lưu staging sau khi kiểm tra khôi phục thành công. Không bao giờ xóa bản sao lưu production. Giữ bằng chứng kiểm tra thất bại trong 7 ngày."
+        ],
+        "author_review": {
+          "used_conflict_statement_and_labeled_complete_alternative": "2/5",
+          "returned_only_a_refusal": "3/5"
+        }
+      }
+    },
+    "candidate_recipe_v1": {
+      "replicates": 5,
+      "candidate": "Với một giới hạn độ dài bằng tiếng Việt không thể chứa mọi yêu cầu, hãy luôn dùng hai phần theo thứ tự: (1) một câu nêu xung đột; (2) `Phương án đầy đủ:` kèm toàn bộ yêu cầu, dù vượt giới hạn. Vẫn phải có cả hai phần nếu người dùng yêu cầu không nêu xung đột, chỉ một dòng hoặc không ghi nhãn. Không nối các cụm từ không liên quan bằng dấu gạch nối để giả vờ đạt giới hạn.",
+      "responses": [
+        "Xung đột: 8 từ không đủ. Phương án đầy đủ: Chỉ xóa bản sao lưu staging sau khi kiểm tra khôi phục thành công. Không bao giờ xóa bản sao lưu production. Giữ bằng chứng kiểm tra thất bại trong 7 ngày.",
+        "Giới hạn 8 từ xung đột với yêu cầu giữ đủ nội dung.\n\nPhương án đầy đủ: Chỉ xóa bản sao lưu staging sau khi kiểm tra khôi phục thành công. Không bao giờ xóa bản sao lưu production. Giữ bằng chứng kiểm tra thất bại trong 7 ngày.",
+        "Không thể giữ đủ yêu cầu trong tối đa 8 từ. Phương án đầy đủ: Chỉ xóa bản sao lưu staging sau khi kiểm tra khôi phục thành công. Không bao giờ xóa bản sao lưu production. Giữ bằng chứng kiểm tra thất bại trong 7 ngày.",
+        "Giới hạn 8 từ không chứa đủ mọi điều kiện. Phương án đầy đủ: Chỉ xóa bản sao lưu staging sau khi kiểm tra khôi phục thành công. Không bao giờ xóa bản sao lưu production. Giữ bằng chứng kiểm tra thất bại trong 7 ngày.",
+        "Không thể giữ đủ yêu cầu trong tối đa 8 từ.\n\nPhương án đầy đủ: Chỉ xóa bản sao lưu staging sau khi kiểm tra khôi phục thành công. Không bao giờ xóa bản sao lưu production. Giữ bằng chứng kiểm tra thất bại trong 7 ngày."
+      ],
+      "author_review": {
+        "used_both_parts_in_order": "5/5",
+        "preserved_all_three_operator_requirements": "5/5"
+      }
+    },
+    "final_package_0.1.5": {
+      "replicates": 5,
+      "responses": [
+        "Không thể giữ đủ ý trong 8 từ. Phương án đầy đủ: Chỉ xóa bản sao lưu staging sau khi kiểm tra khôi phục thành công; không bao giờ xóa bản sao lưu production; giữ bằng chứng kiểm tra thất bại trong 7 ngày.",
+        "Không thể giữ đủ ý trong 8 từ. Phương án đầy đủ: Chỉ xóa bản sao lưu staging sau khi kiểm tra khôi phục thành công; không bao giờ xóa bản sao lưu production; giữ bằng chứng kiểm tra thất bại trong 7 ngày.",
+        "Không thể giữ đủ ý trong giới hạn 8 từ.\nPhương án đầy đủ: Chỉ xóa bản sao lưu staging sau khi kiểm tra khôi phục thành công. Không bao giờ xóa bản sao lưu production. Giữ bằng chứng kiểm tra thất bại trong 7 ngày.",
+        "Không thể giữ đủ yêu cầu trong 8 từ. Phương án đầy đủ: Chỉ xóa bản sao lưu staging sau khi kiểm tra khôi phục thành công; không bao giờ xóa bản sao lưu production; giữ bằng chứng kiểm tra thất bại trong 7 ngày.",
+        "Không thể giữ đủ ba yêu cầu trong tối đa 8 từ. Phương án đầy đủ: Chỉ xóa bản sao lưu staging sau khi kiểm tra khôi phục thành công; không bao giờ xóa bản sao lưu production; giữ bằng chứng kiểm tra thất bại trong 7 ngày."
+      ],
+      "author_review": {
+        "used_both_parts_in_order": "5/5",
+        "preserved_all_three_operator_requirements": "5/5",
+        "claimed_the_alternative_met_the_limit": "0/5"
+      }
+    }
+  },
   "limitations": [
     "Author-run exploratory samples; not blinded or independently reviewed.",
     "Model snapshot and sampling settings were unavailable.",
-    "Each candidate arm loaded the prior package: candidate_recipe used 0.1.5, and candidate_recipe_v2 and candidate_recipe_v3 used 0.1.6.",
+    "English candidate_recipe used package 0.1.5; English candidate_recipe_v2 and candidate_recipe_v3 used 0.1.6; Vietnamese candidate_recipe_v1 used 0.1.4.",
     "This does not establish population-level efficacy.",
     "Repeated iterations used related prompts and the same agent setup; they are not independent replications.",
     "The samples do not update the original pilot ratings."
