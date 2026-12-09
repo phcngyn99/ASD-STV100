@@ -77,6 +77,7 @@ Không coi số tiếng, số từ hay số token là phép đo thay thế cho v
 ## Lỗi thường gặp
 
 - Dịch từng từ tiếng Anh làm câu tiếng Việt sai quan hệ.
+- Tránh cụm từ lặp gây vấp; viết “thông báo lỗi”, không viết “thông báo báo lỗi”.
 - Bỏ “chưa” hoặc “mới” để câu ngắn hơn.
 - Dùng đại từ lịch sự nhưng không rõ đại từ chỉ ai.
 - Dùng “cái” như loại từ chung bắt buộc.
