@@ -9,7 +9,7 @@ The main comparison contains 24 prompts and 48 responses: baseline and guided ar
 Guided generation used **asd-ste100 0.1.1** and **asd-stv100 0.1.1**. Exact skill trees and raw artifacts are archived in [results/v0.1.1](results/v0.1.1/).
 Current English **0.1.2** corrects one contradictory necessity/permission example. Its core entrypoint rules are unchanged apart from version metadata.
 Three focused fresh-context outputs and independent review support that correction; the full pilot is not relabeled as 0.1.2 generation.
-Current Vietnamese remains **0.1.1**.
+Current Vietnamese is **0.1.2**. It adds a focused wording note; the original comparison and ratings remain 0.1.1 evidence.
 
 See [provenance.json](results/provenance.json) for dispatch instructions, loaded references, raw artifact hashes, version scope, and unavailable runtime settings.
 Exact provider model snapshots, sampling parameters, and billed token usage were not exposed in the collection artifacts.
@@ -108,11 +108,13 @@ The system therefore demonstrates selected meaning-preservation improvements, no
 
 ## Structure, discovery, and installation
 
-Both current packages passed:
+The English 0.1.2 and Vietnamese 0.1.1 packages passed these checks at the recorded revision:
 
 - Local metadata, self-containment, and relative-reference validation.
 - Official `skills-ref` 0.1.0 from commit `83021e2be457a9b6679148719c1f6074f0ad975e`.
 - The full 17-test suite, including missing references, escaping dependencies, changed inputs, stale ratings, and incomplete reader answers.
+
+After the Vietnamese 0.1.2 wording update, both current packages passed local validation and the same 17-test suite. The official validator was not rerun for that update.
 
 Six isolated `npx skills@1.10.0` checks passed under Node v24.21.0: discovery, English-only, Vietnamese-only, direct-folder, both agent targets, and default mode.
 Every installed package file matched its source. All projects were temporary; CLI telemetry was disabled.

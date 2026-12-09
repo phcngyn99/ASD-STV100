@@ -71,7 +71,7 @@ The main comparison used version 0.1.1. English 0.1.2 subsequently corrected one
 Archived versions and failures are retained; later fixes are not mislabeled as outputs from the original pilot.
 See [results and limitations](evaluation/RESULTS.md), [raw evidence](evaluation/results/), and [independent review](evaluation/results/independent-review.md).
 
-Both current packages passed the official `skills-ref` validator and local structural tests.
+The English 0.1.2 and Vietnamese 0.1.1 packages passed the pinned official `skills-ref` validator. The current packages pass local structural validation and the 17-test suite.
 Six isolated `npx skills@1.10.0` scenarios verified discovery, separate installs, a direct-folder install, and combined installs with content equality.
 The tested default mode copied files; no symlink behavior is claimed.
 
