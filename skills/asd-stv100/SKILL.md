@@ -3,7 +3,7 @@ name: asd-stv100
 description: Use when Vietnamese human–AI communication needs precise intent, terminology, requirements, explanations, troubleshooting, or actionable instructions, including mixed Vietnamese–English technical discussion. Unofficial Vietnamese adaptation, not an ASD standard.
 license: MIT
 metadata:
-  version: "0.1.7"
+  version: "0.1.8"
   language: vi
 ---
 
@@ -38,6 +38,7 @@ Tuân thủ chỉ dẫn có mức ưu tiên cao hơn và yêu cầu của ngư�
   1. Một câu nêu xung đột.
   2. Nhãn đúng ngôn ngữ `Complete alternative:` hoặc `Phương án đầy đủ:`, kèm chỉ dẫn có thể dùng độc lập với đầy đủ đối tượng của hành động, điều kiện, ngoại lệ, điều cấm, số lượng và thời hạn.
 - Câu trả lời chỉ đầy đủ khi có cả hai phần. Giữ cả hai phần khi người dùng yêu cầu không nêu xung đột, không ghi nhãn, không vượt giới hạn hoặc chỉ viết một dòng.
+- Không nối từ bằng dấu gạch nối để lách giới hạn.
 - Với định dạng do máy kiểm tra, báo xung đột và dùng cơ chế báo lỗi được phép.
 - Dùng một thuật ngữ cho một khái niệm trong cùng nhiệm vụ. Giữ thuật ngữ tiếng Anh khi dịch làm mất độ chính xác; giải thích ngắn lần đầu nếu cần.
 - Phân biệt quan sát, giả thuyết, đề xuất và kết quả đã kiểm chứng. Khi xử lý lỗi, đề xuất bước kiểm tra giúp phân biệt nguyên nhân; không bịa nguyên nhân hoặc kết quả.

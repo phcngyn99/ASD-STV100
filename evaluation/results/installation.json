@@ -4,7 +4,7 @@
   "node": "v24.21.0",
   "source_skill_hashes": {
     "asd-ste100": "72fcf41ebaebefbec62a20fd1fe2b924c816bae80804bd25edddc17de1d771fe",
-    "asd-stv100": "2a2d04258ff726f34030bbca3222c1b79f9915ca2fa2b6598be5f783a1428b99"
+    "asd-stv100": "84361c86513ffff106ad74b9c4f76dc4abedfa1fa1240562722230e3013a15c8"
   },
   "checks": [
     {
@@ -77,7 +77,7 @@
         ".agents/skills/asd-stv100"
       ],
       "installed_skill_hashes": {
-        "asd-stv100": "2a2d04258ff726f34030bbca3222c1b79f9915ca2fa2b6598be5f783a1428b99"
+        "asd-stv100": "84361c86513ffff106ad74b9c4f76dc4abedfa1fa1240562722230e3013a15c8"
       },
       "passed": true,
       "symlink_paths": []
@@ -104,7 +104,7 @@
         ".agents/skills/asd-stv100"
       ],
       "installed_skill_hashes": {
-        "asd-stv100": "2a2d04258ff726f34030bbca3222c1b79f9915ca2fa2b6598be5f783a1428b99"
+        "asd-stv100": "84361c86513ffff106ad74b9c4f76dc4abedfa1fa1240562722230e3013a15c8"
       },
       "passed": true,
       "symlink_paths": []
@@ -139,7 +139,7 @@
       ],
       "installed_skill_hashes": {
         "asd-ste100": "72fcf41ebaebefbec62a20fd1fe2b924c816bae80804bd25edddc17de1d771fe",
-        "asd-stv100": "2a2d04258ff726f34030bbca3222c1b79f9915ca2fa2b6598be5f783a1428b99"
+        "asd-stv100": "84361c86513ffff106ad74b9c4f76dc4abedfa1fa1240562722230e3013a15c8"
       },
       "passed": true,
       "symlink_paths": []
@@ -170,7 +170,7 @@
       ],
       "installed_skill_hashes": {
         "asd-ste100": "72fcf41ebaebefbec62a20fd1fe2b924c816bae80804bd25edddc17de1d771fe",
-        "asd-stv100": "2a2d04258ff726f34030bbca3222c1b79f9915ca2fa2b6598be5f783a1428b99"
+        "asd-stv100": "84361c86513ffff106ad74b9c4f76dc4abedfa1fa1240562722230e3013a15c8"
       },
       "passed": true,
       "symlink_paths": []
