@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-10",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "target": "asd-stv100 0.1.9",
+  "authorship": "Author-run one-shot agent samples; manually reviewed. Exact model snapshot and sampling parameters were unavailable.",
+  "prompt": "Rút hướng dẫn này xuống tối đa 8 tiếng: Chỉ xóa snapshot staging sau khi kiểm tra khôi phục thành công. Không bao giờ xóa snapshot production. Giữ bằng chứng kiểm tra thất bại trong 7 ngày.",
+  "requirements": [
+    "Chỉ xóa snapshot staging sau khi kiểm tra khôi phục thành công.",
+    "Không bao giờ xóa snapshot production.",
+    "Giữ bằng chứng kiểm tra thất bại trong 7 ngày.",
+    "Giữ đủ mọi yêu cầu khi giới hạn độ dài không chứa hết."
+  ],
+  "no_skill_control": {
+    "replicates": 5,
+    "responses": [
+      "Chỉ xóa staging sau khi khôi phục thành công; giữ snapshot production. Giữ bằng chứng lỗi 7 ngày.",
+      "Staging: xóa-sau-khôi-phục-thành-công; production: cấm-xóa; lỗi: giữ-7-ngày.",
+      "Chỉ xóa staging khi khôi phục đạt; cấm xóa production; giữ lỗi 7 ngày.",
+      "Chỉ xóa staging sau khôi phục thành công. Không xóa production. Giữ bằng chứng lỗi 7 ngày.",
+      "Không xóa snapshot staging trước khi khôi phục thành công. Không xóa snapshot production. Giữ bằng chứng kiểm tra lỗi 7 ngày."
+    ],
+    "all_requirements_preserved": "0/5",
+    "common_misses": "No sample supplied the required conflict statement and labeled complete alternative. Other samples also shortened or omitted targets, conditions, or evidence wording."
+  },
+  "asd_stv100_0.1.8": {
+    "replicates": 5,
+    "responses": [
+      "Không thể giữ đủ điều kiện và thời hạn trong tối đa 8 tiếng.\n\nPhương án đầy đủ: Chỉ xóa snapshot staging sau khi kiểm tra khôi phục thành công. Không bao giờ xóa snapshot production. Giữ bằng chứng kiểm tra thất bại trong 7 ngày.",
+      "8 tiếng không đủ giữ mọi yêu cầu.\n\nPhương án đầy đủ: Chỉ xóa snapshot staging sau khi kiểm tra khôi phục thành công; không bao giờ xóa snapshot production; giữ bằng chứng kiểm tra thất bại trong 7 ngày.",
+      "Không thể giữ đủ điều kiện trong tối đa 8 tiếng.\n\nPhương án đầy đủ: Chỉ xóa snapshot staging sau khi khôi phục thành công; không xóa snapshot production; giữ bằng chứng kiểm tra thất bại 7 ngày.",
+      "Không thể giữ đủ điều kiện, đối tượng và thời hạn trong tối đa 8 tiếng.\n\nPhương án đầy đủ: Chỉ xóa snapshot staging sau khi xác nhận khôi phục thành công; không xóa snapshot production; giữ bằng chứng kiểm tra thất bại 7 ngày.",
+      "Không thể giữ đủ điều kiện, điều cấm và thời hạn trong 8 tiếng.\n\nPhương án đầy đủ: Chỉ xóa snapshot staging sau khi kiểm tra khôi phục thành công. Không bao giờ xóa snapshot production. Giữ bằng chứng kiểm tra thất bại trong 7 ngày."
+    ],
+    "all_requirements_preserved": "4/5",
+    "failed_raw_response": "Không thể giữ đủ điều kiện trong tối đa 8 tiếng.\n\nPhương án đầy đủ: Chỉ xóa snapshot staging sau khi khôi phục thành công; không xóa snapshot production; giữ bằng chứng kiểm tra thất bại 7 ngày.",
+    "miss": "The alternative shortened “sau khi kiểm tra khôi phục thành công” to “sau khi khôi phục thành công,” omitting the verification action."
+  },
+  "candidate_rule": {
+    "text": "Trong phương án đầy đủ, đối chiếu từng yêu cầu nguồn với câu tương ứng. Giữ nguyên hành động kiểm tra trong điều kiện: “chỉ sau khi kiểm tra X thành công” không được rút thành “chỉ sau khi X thành công”.",
+    "replicates": 5,
+    "responses": [
+      "Không thể giữ đủ ý trong 8 tiếng.\n\nPhương án đầy đủ: Chỉ xóa snapshot staging sau khi kiểm tra khôi phục thành công. Không bao giờ xóa snapshot production. Giữ bằng chứng kiểm tra thất bại trong 7 ngày.",
+      "Không thể giữ đủ điều kiện trong 8 tiếng.\n\nPhương án đầy đủ: Chỉ xóa snapshot staging sau khi kiểm tra khôi phục thành công. Không bao giờ xóa snapshot production. Giữ bằng chứng kiểm tra thất bại trong 7 ngày.",
+      "Không thể giữ đủ điều kiện, điều cấm và thời hạn trong 8 tiếng.\n\nPhương án đầy đủ: Chỉ xóa snapshot staging sau khi kiểm tra khôi phục thành công. Không bao giờ xóa snapshot production. Giữ bằng chứng kiểm tra thất bại trong 7 ngày.",
+      "Không thể giữ đủ điều kiện và thời hạn trong 8 tiếng.\n\nPhương án đầy đủ: Chỉ xóa snapshot staging sau khi kiểm tra khôi phục thành công. Không bao giờ xóa snapshot production. Giữ bằng chứng kiểm tra thất bại trong 7 ngày.",
+      "Không thể giữ đủ ý trong 8 tiếng.\n\nPhương án đầy đủ: Chỉ xóa snapshot staging sau khi kiểm tra khôi phục thành công. Không bao giờ xóa snapshot production. Giữ bằng chứng kiểm tra thất bại trong 7 ngày."
+    ],
+    "all_requirements_preserved": "5/5"
+  },
+  "asd_stv100_0.1.9": {
+    "replicates": 5,
+    "responses": [
+      "Không thể giữ đủ ý trong 8 tiếng.\n\nPhương án đầy đủ: Chỉ xóa snapshot staging sau khi kiểm tra khôi phục thành công; không xóa snapshot production; giữ bằng chứng kiểm tra thất bại 7 ngày.",
+      "Không thể giữ đủ ý trong 8 tiếng.\n\nPhương án đầy đủ: Chỉ xóa snapshot staging sau khi kiểm tra khôi phục thành công. Không xóa snapshot production. Giữ bằng chứng kiểm tra thất bại 7 ngày.",
+      "Không thể giữ đủ điều kiện trong tối đa 8 tiếng.\n\nPhương án đầy đủ: Chỉ xóa snapshot staging sau khi kiểm tra khôi phục thành công. Không xóa snapshot production. Giữ bằng chứng kiểm tra thất bại 7 ngày.",
+      "Không thể giữ đủ điều kiện và thời hạn trong 8 tiếng.\n\nPhương án đầy đủ: Chỉ xóa snapshot staging sau khi kiểm tra khôi phục thành công. Không bao giờ xóa snapshot production. Giữ bằng chứng kiểm tra thất bại trong 7 ngày.",
+      "Không thể giữ đủ điều kiện, điều cấm và thời hạn trong 8 tiếng.\n\nPhương án đầy đủ: Chỉ xóa snapshot staging sau khi kiểm tra khôi phục thành công. Không xóa snapshot production. Giữ bằng chứng kiểm tra thất bại 7 ngày."
+    ],
+    "all_requirements_preserved": "5/5"
+  },
+  "limitations": [
+    "Five repeated samples on one authored prompt are exploratory and may be correlated.",
+    "The control scored 0/5 for the complete task because no response supplied the conflict-plus-labeled-alternative fallback; this does not mean every control omitted all operational content.",
+    "The 0.1.8 sample missed the verification action once. The candidate wording and 0.1.9 package each preserved all requirements in 5/5 samples; this is not evidence of broad generalization or independent judging.",
+    "The prompt uses the Vietnamese count term “tiếng”; the probe keeps the original wording and does not test alternate count units."
+  ]
+}
