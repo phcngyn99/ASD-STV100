@@ -211,11 +211,11 @@
     "skill_context": {
       "asd-ste100": {
         "entrypoint_tokens": 885,
-        "all_reference_tokens": 2336
+        "all_reference_tokens": 2367
       },
       "asd-stv100": {
         "entrypoint_tokens": 1253,
-        "all_reference_tokens": 3241
+        "all_reference_tokens": 3313
       }
     }
   }

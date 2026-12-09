@@ -101,7 +101,7 @@ Measured with **tiktoken 0.12.0 / o200k_base**. These are text-token counts for 
 | Vietnamese | 618 | 827 | +209, about 33.8% |
 
 Current entrypoints add 885 English tokens or 1,253 Vietnamese tokens when loaded.
-Current supporting references total another 2,336 English-package tokens or 3,241 Vietnamese-package tokens if all are loaded.
+Current supporting references total another 2,367 English-package tokens or 3,313 Vietnamese-package tokens if all are loaded.
 References are progressive resources; these totals are an upper bundle count, not a claim that every turn loads every file.
 Actual cache behavior, wrappers, hidden reasoning, and provider input/output usage remain unknown.
 
