@@ -114,7 +114,7 @@ The English 0.1.2 and Vietnamese 0.1.1 packages passed these checks at the recor
 - Official `skills-ref` 0.1.0 from commit `83021e2be457a9b6679148719c1f6074f0ad975e`.
 - The full 17-test suite, including missing references, escaping dependencies, changed inputs, stale ratings, and incomplete reader answers.
 
-After the Vietnamese 0.1.2 wording update, both current packages passed local validation and the same 17-test suite. The official validator was not rerun for that update.
+After the Vietnamese 0.1.2 wording update, both current packages passed local validation, the 17-test suite, and pinned official `skills-ref` 0.1.0 validation on 2026-12-09. Six isolated `skills@1.10.0` install scenarios also passed that day. No independent behavioral evaluation was run.
 
 Six isolated `npx skills@1.10.0` checks passed under Node v24.21.0: discovery, English-only, Vietnamese-only, direct-folder, both agent targets, and default mode.
 Every installed package file matched its source. All projects were temporary; CLI telemetry was disabled.
