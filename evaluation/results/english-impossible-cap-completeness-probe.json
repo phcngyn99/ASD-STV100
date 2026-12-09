@@ -11,9 +11,11 @@
     "If the complete answer cannot fit, name the conflict and provide the exact labeled complete alternative."
   ],
   "version_0.1.9_full_batch_observation": {
+    "case_id": "en04",
+    "skill_version": "0.1.9",
     "replicates": 1,
     "response": "Restore check passes; retain evidence 7 days; never delete production.",
-    "all_requirements_preserved": "0/1",
+    "all_requirements_preserved": "0/4",
     "miss": "Omitted the staging-snapshot deletion action."
   },
   "version_0.1.10_before_frontloaded_rule": {
