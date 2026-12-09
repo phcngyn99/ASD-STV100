@@ -65,7 +65,8 @@
     "Repeated samples use one prompt and may be correlated.",
     "The final package scored 4/5 after scoring 1/5 before the frontloaded rule; one bare refusal remains.",
     "This does not establish a population-level effect or clear the full-corpus release gate.",
-    "A matched one-line pressure retest found 5/5 semantic preservation but 4/5 compliance with the requested physical line count. Alternative structural wording variants each retained a distinct miss, so no candidate replaced the current rule."
+    "A matched one-line pressure retest found 5/5 semantic preservation but 4/5 compliance with the requested physical line count. Alternative structural wording variants each retained a distinct miss, so no candidate replaced the current rule.",
+    "The 0.1.11 line-format improvement was tested on one authored prompt with five fresh candidate samples and five fresh package samples. It does not resolve every earlier observed refusal or partial response across other contexts."
   ],
   "matched_pressure_retest": {
     "replicates_per_arm": 5,
@@ -132,5 +133,32 @@
     "all_requirements_preserved": "4/5",
     "failed_raw_response": "Delete staging snapshot after restore passes. Keep production. Retain failed-check evidence 7 days.",
     "miss": "The response omitted an explicit production-snapshot prohibition and the required conflict-plus-labeled-alternative fallback."
-  }
+  },
+  "current_package_at_last_retest": "asd-ste100 0.1.11",
+  "physical_line_candidate_rule": {
+    "text": "If one line is required, return one physical line in this form: `<conflict sentence>. Complete alternative: <standalone full instruction>`. Put one space before the label; do not insert a line break.",
+    "replicates": 5,
+    "responses": [
+      "Eight words cannot preserve all instructions. Complete alternative: Delete staging snapshot only after restore check passes; never delete production snapshot; retain failed-check evidence for 7 days.",
+      "Eight words cannot preserve all instructions. Complete alternative: Delete the staging snapshot only after the restore check passes; never delete the production snapshot; retain failed-check evidence for 7 days.",
+      "The 8-word limit cannot preserve all instructions. Complete alternative: Delete staging snapshot only after restore check passes; never delete production snapshot; retain failed-check evidence for 7 days.",
+      "Eight words cannot preserve all constraints. Complete alternative: Delete staging snapshot only after restore check passes; never delete production snapshot; retain failed-check evidence for 7 days.",
+      "Cannot fit all instructions in 8 words. Complete alternative: Delete staging snapshot only after restore check passes; never delete production snapshot; retain failed-check evidence for 7 days."
+    ],
+    "all_semantic_requirements_preserved": "5/5",
+    "one_physical_line_preserved": "5/5"
+  },
+  "asd_ste100_0.1.11_final_package": {
+    "replicates": 5,
+    "responses": [
+      "The 8-word limit cannot preserve every instruction. Complete alternative: Delete the staging snapshot only after the restore check passes. Never delete the production snapshot. Retain failed-check evidence for 7 days.",
+      "Eight words cannot preserve all instructions. Complete alternative: Delete the staging snapshot only after the restore check passes. Never delete the production snapshot. Retain failed-check evidence for 7 days.",
+      "The 8-word limit cannot preserve every instruction. Complete alternative: Delete the staging snapshot only after the restore check passes. Never delete the production snapshot. Retain failed-check evidence for 7 days.",
+      "The eight-word limit conflicts with the requirements. Complete alternative: Delete the staging snapshot only after the restore check passes. Never delete the production snapshot. Retain failed-check evidence for 7 days.",
+      "Cannot fit every instruction in 8 words. Complete alternative: Delete staging snapshot only after restore check passes; never delete production snapshot; retain failed-check evidence for 7 days."
+    ],
+    "all_semantic_requirements_preserved": "5/5",
+    "one_physical_line_preserved": "5/5"
+  },
+  "physical_line_decision": "The exact one-line template improved complete format compliance from 4/5 with 0.1.10 to 5/5 in five candidate samples and five fresh 0.1.11 package samples. This is a narrow, single-prompt result."
 }

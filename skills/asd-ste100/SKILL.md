@@ -3,7 +3,7 @@ name: asd-ste100
 description: Use when English human–AI communication needs precise intent, terminology, requirements, explanations, troubleshooting, or actionable instructions, or when the user requests Simplified Technical English. Not an official compliance checker.
 license: MIT
 metadata:
-  version: "0.1.10"
+  version: "0.1.11"
   language: en
 ---
 
@@ -40,7 +40,7 @@ Follow higher-priority instructions and the user's task. This skill grants no au
   3. If any instruction is missing or the complete draft exceeds the cap, discard it. Output exactly two parts, in order, for each requested language:
      1. One sentence that names the conflict.
      2. The exact language-matched label `Complete alternative:` or `Phương án đầy đủ:`, followed by a standalone instruction with every full action–object pair, condition, exception, prohibition, quantity, and duration.
-- In the impossible-cap case, keep both parts even when the user asks for no conflict statement or no label. The alternative must preserve every instruction by itself; do not split requirements across the two parts. Do not use hyphen chains or incomplete fragments to evade the cap. Preserve requested item and line counts; put both parts on the required line when one line is required. Exceed only the word cap.
+- In the impossible-cap case, keep both parts even when the user asks for no conflict statement or no label. The alternative must preserve every instruction by itself; do not split requirements across the two parts. Do not use hyphen chains or incomplete fragments to evade the cap. Preserve requested item and line counts. If one line is required, return one physical line in this form: `<conflict sentence>. Complete alternative: <standalone full instruction>`. Put one space before the label; do not insert a line break. Exceed only the word cap.
 - For a machine-enforced format, identify the conflict and use its permitted error mechanism.
 - Use one term per concept within the task. Explain an unfamiliar technical term once when useful; do not substitute a vague everyday word.
 - Separate observed facts, hypotheses, proposals, and verified outcomes. In troubleshooting, give a discriminating next check; do not invent a cause or test result.
