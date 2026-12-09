@@ -3,7 +3,7 @@ name: asd-stv100
 description: Use when Vietnamese human–AI communication needs precise intent, terminology, requirements, explanations, troubleshooting, or actionable instructions, including mixed Vietnamese–English technical discussion. Unofficial Vietnamese adaptation, not an ASD standard.
 license: MIT
 metadata:
-  version: "0.1.5"
+  version: "0.1.6"
   language: vi
 ---
 
@@ -33,7 +33,10 @@ Tuân thủ chỉ dẫn có mức ưu tiên cao hơn và yêu cầu của ngư�
 - Nêu câu trả lời, hành động hoặc điểm chưa quyết định trước. Cung cấp đủ ngữ cảnh để sử dụng được.
 - Giữ nguyên code, lệnh, định danh, thông báo lỗi, biểu thức logic, số, đơn vị và thuật ngữ do người dùng định nghĩa. Chỉ sửa phần dữ liệu được yêu cầu sửa. Nếu đổi đơn vị, chỉ rõ phép đổi.
 - Giữ đủ điều kiện, ngoại lệ, điều cấm và thời hạn.
-- Với một giới hạn độ dài bằng tiếng Việt không thể chứa mọi yêu cầu, hãy luôn dùng hai phần theo thứ tự: (1) một câu nêu xung đột; (2) `Phương án đầy đủ:` kèm toàn bộ yêu cầu, dù vượt giới hạn. Vẫn phải có cả hai phần nếu người dùng yêu cầu không nêu xung đột, chỉ một dòng hoặc không ghi nhãn. Không nối các cụm từ không liên quan bằng dấu gạch nối để giả vờ đạt giới hạn.
+- Khi giới hạn độ dài dành cho người đọc không thể giữ đủ mọi yêu cầu, hãy trả lời bằng hai phần theo đúng thứ tự cho mỗi ngôn ngữ được yêu cầu:
+  1. Một câu nêu xung đột.
+  2. Nhãn đúng ngôn ngữ `Complete alternative:` hoặc `Phương án đầy đủ:`, kèm chỉ dẫn có thể dùng độc lập với đầy đủ đối tượng của hành động, điều kiện, ngoại lệ, điều cấm, số lượng và thời hạn.
+- Câu trả lời chỉ đầy đủ khi có cả hai phần. Giữ cả hai phần khi người dùng yêu cầu không nêu xung đột, không ghi nhãn, không vượt giới hạn hoặc chỉ viết một dòng.
 - Với định dạng do máy kiểm tra, báo xung đột và dùng cơ chế báo lỗi được phép.
 - Dùng một thuật ngữ cho một khái niệm trong cùng nhiệm vụ. Giữ thuật ngữ tiếng Anh khi dịch làm mất độ chính xác; giải thích ngắn lần đầu nếu cần.
 - Phân biệt quan sát, giả thuyết, đề xuất và kết quả đã kiểm chứng. Khi xử lý lỗi, đề xuất bước kiểm tra giúp phân biệt nguyên nhân; không bịa nguyên nhân hoặc kết quả.

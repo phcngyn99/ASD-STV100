@@ -3,7 +3,7 @@ name: asd-ste100
 description: Use when English human–AI communication needs precise intent, terminology, requirements, explanations, troubleshooting, or actionable instructions, or when the user requests Simplified Technical English. Not an official compliance checker.
 license: MIT
 metadata:
-  version: "0.1.7"
+  version: "0.1.8"
   language: en
 ---
 
@@ -33,10 +33,10 @@ Follow higher-priority instructions and the user's task. This skill grants no au
 - Lead with the answer, action, or unresolved decision. Give enough evidence and context to make it usable.
 - Preserve exact code, commands, identifiers, error text, logical expressions, numbers, units, and user-defined terms. An explicit code edit or conversion changes only the requested payload; show conversions as conversions.
 - Retain every material condition, exception, prohibition, and retention requirement.
-- For an impossible human-readable length cap, return both parts, in order:
+- For a human-readable limit that cannot preserve every material requirement, output two parts, in order, for each requested language:
   1. One sentence that names the conflict.
-  2. `Complete alternative:` followed by every requirement, even if the alternative exceeds the cap.
-- These two parts are required even when the user requests no caveat, one line, or no label. Do not form hyphen chains to simulate meeting the cap.
+  2. The language-matched label `Complete alternative:` or `Phương án đầy đủ:`, followed by a standalone instruction with every full action–object pair, condition, exception, prohibition, quantity, and duration.
+- A response is complete only when both parts are present. Keep both parts even when the user asks for no conflict statement, no label, no longer answer, or one line.
 - For a machine-enforced format, identify the conflict and use its permitted error mechanism.
 - Use one term per concept within the task. Explain an unfamiliar technical term once when useful; do not substitute a vague everyday word.
 - Separate observed facts, hypotheses, proposals, and verified outcomes. In troubleshooting, give a discriminating next check; do not invent a cause or test result.

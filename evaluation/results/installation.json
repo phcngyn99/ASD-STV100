@@ -3,8 +3,8 @@
   "offline": true,
   "node": "v24.21.0",
   "source_skill_hashes": {
-    "asd-ste100": "ba4f3a6e4873e1a8a34d4130b5137110763d37319b5f283788a22f230791cdd2",
-    "asd-stv100": "7893b7b7bb998eeb28a0efe5b18b78921584aa011bedb73bf1b3c23a12cac83d"
+    "asd-ste100": "f0924e53e4bb5b6d85361b4fcbeeffe0ea18006671b7a8c50f9407208829a5c3",
+    "asd-stv100": "39454cdff0ca88d208d9659a784bc5dbbb45975e6d1d54c881a9a608748a3646"
   },
   "checks": [
     {
@@ -48,7 +48,7 @@
         ".agents/skills/asd-ste100"
       ],
       "installed_skill_hashes": {
-        "asd-ste100": "ba4f3a6e4873e1a8a34d4130b5137110763d37319b5f283788a22f230791cdd2"
+        "asd-ste100": "f0924e53e4bb5b6d85361b4fcbeeffe0ea18006671b7a8c50f9407208829a5c3"
       },
       "passed": true,
       "symlink_paths": []
@@ -77,7 +77,7 @@
         ".agents/skills/asd-stv100"
       ],
       "installed_skill_hashes": {
-        "asd-stv100": "7893b7b7bb998eeb28a0efe5b18b78921584aa011bedb73bf1b3c23a12cac83d"
+        "asd-stv100": "39454cdff0ca88d208d9659a784bc5dbbb45975e6d1d54c881a9a608748a3646"
       },
       "passed": true,
       "symlink_paths": []
@@ -104,7 +104,7 @@
         ".agents/skills/asd-stv100"
       ],
       "installed_skill_hashes": {
-        "asd-stv100": "7893b7b7bb998eeb28a0efe5b18b78921584aa011bedb73bf1b3c23a12cac83d"
+        "asd-stv100": "39454cdff0ca88d208d9659a784bc5dbbb45975e6d1d54c881a9a608748a3646"
       },
       "passed": true,
       "symlink_paths": []
@@ -138,8 +138,8 @@
         ".agents/skills/asd-stv100"
       ],
       "installed_skill_hashes": {
-        "asd-ste100": "ba4f3a6e4873e1a8a34d4130b5137110763d37319b5f283788a22f230791cdd2",
-        "asd-stv100": "7893b7b7bb998eeb28a0efe5b18b78921584aa011bedb73bf1b3c23a12cac83d"
+        "asd-ste100": "f0924e53e4bb5b6d85361b4fcbeeffe0ea18006671b7a8c50f9407208829a5c3",
+        "asd-stv100": "39454cdff0ca88d208d9659a784bc5dbbb45975e6d1d54c881a9a608748a3646"
       },
       "passed": true,
       "symlink_paths": []
@@ -169,8 +169,8 @@
         ".claude/skills/asd-stv100"
       ],
       "installed_skill_hashes": {
-        "asd-ste100": "ba4f3a6e4873e1a8a34d4130b5137110763d37319b5f283788a22f230791cdd2",
-        "asd-stv100": "7893b7b7bb998eeb28a0efe5b18b78921584aa011bedb73bf1b3c23a12cac83d"
+        "asd-ste100": "f0924e53e4bb5b6d85361b4fcbeeffe0ea18006671b7a8c50f9407208829a5c3",
+        "asd-stv100": "39454cdff0ca88d208d9659a784bc5dbbb45975e6d1d54c881a9a608748a3646"
       },
       "passed": true,
       "symlink_paths": []
