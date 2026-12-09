@@ -1,6 +1,6 @@
 {
   "recorded_at_utc": "2026-12-03T14:43:15.064121+00:00",
-  "purpose": "Version-scoped provenance for the controlled communication pilot and current packages.",
+  "purpose": "Version-scoped provenance for the controlled communication pilot and package state at recording time.",
   "collection_date_local": "2026-12-03",
   "timezone": "Asia/Ho_Chi_Minh",
   "generator_model": "Inherited parent model; exact provider snapshot not exposed in collection artifacts. No explicit model override was requested.",
@@ -150,7 +150,7 @@
     "english-fix-forward.json": "feb3929c3c6f835f331c533dde77f5e929fca9aa39cbe28f5746abf0014e5faf",
     "guided-en.json": "c4d03ed786a388f96c96de3b15d1ec0332c702bd5e0f0266ac65881c615de0a7",
     "guided-vi.json": "79dd058a04f8052c7e7f4c69feca34a310260c336577bf550c1eb99d6447cb86",
-    "installation.json": "e83c89d3bb980586483b854fd02d5ed319e3f297a473552fdadebbba3cf30cc5",
+    "installation-2026-12-03.json": "e83c89d3bb980586483b854fd02d5ed319e3f297a473552fdadebbba3cf30cc5",
     "ratings-en.json": "f60a376468015cde4b916b545e6ed163eef1960b0b3914ef95065b9350b92753",
     "ratings-vi.json": "26516fc0464e0562c8557c4bf575f3becc2491a9c3a69af3054e1537f91fe906",
     "reader-a.json": "4b595410851b3ab1fbb4f71b08222121a2dd6ec58fb5ec4c2a2447174097fbc4",

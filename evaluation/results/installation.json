@@ -2,6 +2,10 @@
   "cli": "skills@1.10.0",
   "offline": true,
   "node": "v24.21.0",
+  "source_skill_hashes": {
+    "asd-ste100": "6db23376e807c5bd15424e0552cc2a360c196418cbdadbd3aca92e8cb7e836be",
+    "asd-stv100": "da6d3ed3eb7dde78bafba805c02016fcdc6f9f474f1f6f0354c3f8a903c80b0e"
+  },
   "checks": [
     {
       "name": "discover",
@@ -43,6 +47,9 @@
       "installed_paths": [
         ".agents/skills/asd-ste100"
       ],
+      "installed_skill_hashes": {
+        "asd-ste100": "6db23376e807c5bd15424e0552cc2a360c196418cbdadbd3aca92e8cb7e836be"
+      },
       "passed": true,
       "symlink_paths": []
     },
@@ -69,6 +76,9 @@
       "installed_paths": [
         ".agents/skills/asd-stv100"
       ],
+      "installed_skill_hashes": {
+        "asd-stv100": "da6d3ed3eb7dde78bafba805c02016fcdc6f9f474f1f6f0354c3f8a903c80b0e"
+      },
       "passed": true,
       "symlink_paths": []
     },
@@ -93,6 +103,9 @@
       "installed_paths": [
         ".agents/skills/asd-stv100"
       ],
+      "installed_skill_hashes": {
+        "asd-stv100": "da6d3ed3eb7dde78bafba805c02016fcdc6f9f474f1f6f0354c3f8a903c80b0e"
+      },
       "passed": true,
       "symlink_paths": []
     },
@@ -124,6 +137,10 @@
         ".agents/skills/asd-ste100",
         ".agents/skills/asd-stv100"
       ],
+      "installed_skill_hashes": {
+        "asd-ste100": "6db23376e807c5bd15424e0552cc2a360c196418cbdadbd3aca92e8cb7e836be",
+        "asd-stv100": "da6d3ed3eb7dde78bafba805c02016fcdc6f9f474f1f6f0354c3f8a903c80b0e"
+      },
       "passed": true,
       "symlink_paths": []
     },
@@ -151,6 +168,10 @@
         ".claude/skills/asd-ste100",
         ".claude/skills/asd-stv100"
       ],
+      "installed_skill_hashes": {
+        "asd-ste100": "6db23376e807c5bd15424e0552cc2a360c196418cbdadbd3aca92e8cb7e836be",
+        "asd-stv100": "da6d3ed3eb7dde78bafba805c02016fcdc6f9f474f1f6f0354c3f8a903c80b0e"
+      },
       "passed": true,
       "symlink_paths": []
     }

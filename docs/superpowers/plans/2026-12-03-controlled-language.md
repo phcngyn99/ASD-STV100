@@ -37,4 +37,4 @@
 
 ## Progress
 
-Completed. See docs/acceptance.md and evaluation/RESULTS.md for requirement-by-requirement evidence, version scope, and limitations. The main comparison is version 0.1.1; current English 0.1.2 also passed a focused independent correction test. Current packages pass structural validation, 17 tests, and six isolated installation checks. No publication performed.
+Completed against the package state at the time. See docs/acceptance.md and evaluation/RESULTS.md for current evidence, version scope, and limitations. The main comparison is version 0.1.1; English 0.1.2 also passed a focused independent correction test. That revision passed structural validation, 17 tests, and six isolated installation checks. No publication performed.

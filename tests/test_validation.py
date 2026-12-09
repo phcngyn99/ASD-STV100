@@ -8,11 +8,26 @@ from evaluation.readers import validate_answers
 
 from scripts.validate import validate_skill
 from evaluation.evaluate import check_responses, check_ratings, summarize
+from scripts import check_install
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 class PackageTests(unittest.TestCase):
+    def test_package_tree_hash_is_stable_and_content_sensitive(self):
+        tree_hash = getattr(check_install, 'tree_hash', None)
+        self.assertTrue(callable(tree_hash), 'installer needs a package tree hash')
+        with tempfile.TemporaryDirectory() as directory:
+            first = Path(directory) / 'first'
+            second = Path(directory) / 'second'
+            first.mkdir()
+            second.mkdir()
+            (first / 'SKILL.md').write_text('version 0.1.4\n')
+            (second / 'SKILL.md').write_text('version 0.1.4\n')
+            self.assertEqual(tree_hash(first), tree_hash(second))
+            (second / 'SKILL.md').write_text('version 0.1.5\n')
+            self.assertNotEqual(tree_hash(first), tree_hash(second))
+
     def test_packages_are_independent(self):
         for name in ('asd-ste100', 'asd-stv100'):
             with tempfile.TemporaryDirectory() as directory:
