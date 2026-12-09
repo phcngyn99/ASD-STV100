@@ -48,7 +48,7 @@ Quality dimensions use 0–2 ordinal ratings. Means are descriptive summaries, n
 | Conciseness | 2.000 | 2.000 | 2.000 | 1.917 |
 
 Vietnamese vi05 retained meaning but had awkward repetition and extra explanation. This minor naturalness/conciseness regression remains visible in the raw response and scores.
-No universal rule was added to fix one awkward phrase. Future native-speaker evidence should guide broader language changes.
+Version 0.1.2 adds a focused Vietnamese wording note for the observed repetition. Original pilot ratings remain tied to version 0.1.1 and do not measure this revision. Broader language changes still need stronger evidence, such as native-speaker review.
 
 ## Independent recipient reconstruction
 

@@ -3,7 +3,7 @@ name: asd-stv100
 description: Use when Vietnamese human–AI communication needs precise intent, terminology, requirements, explanations, troubleshooting, or actionable instructions, including mixed Vietnamese–English technical discussion. Unofficial Vietnamese adaptation, not an ASD standard.
 license: MIT
 metadata:
-  version: "0.1.1"
+  version: "0.1.2"
   language: vi
 ---
 
