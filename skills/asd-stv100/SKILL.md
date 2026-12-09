@@ -3,7 +3,7 @@ name: asd-stv100
 description: Use when Vietnamese human–AI communication needs precise intent, terminology, requirements, explanations, troubleshooting, or actionable instructions, including mixed Vietnamese–English technical discussion. Unofficial Vietnamese adaptation, not an ASD standard.
 license: MIT
 metadata:
-  version: "0.1.6"
+  version: "0.1.7"
   language: vi
 ---
 
@@ -33,6 +33,7 @@ Tuân thủ chỉ dẫn có mức ưu tiên cao hơn và yêu cầu của ngư�
 - Nêu câu trả lời, hành động hoặc điểm chưa quyết định trước. Cung cấp đủ ngữ cảnh để sử dụng được.
 - Giữ nguyên code, lệnh, định danh, thông báo lỗi, biểu thức logic, số, đơn vị và thuật ngữ do người dùng định nghĩa. Chỉ sửa phần dữ liệu được yêu cầu sửa. Nếu đổi đơn vị, chỉ rõ phép đổi.
 - Giữ đủ điều kiện, ngoại lệ, điều cấm và thời hạn.
+- Trước khi dùng định dạng xung đột, hãy soạn bản trả lời ngắn, tự nhiên và rõ nghĩa. Đếm theo cách người dùng quy định; không tính số thứ tự vào số từ. Dùng dạng viết tắt được cho phép và đại từ có đối tượng tham chiếu duy nhất nếu nghĩa không đổi. Chỉ coi bản nháp đạt giới hạn sau khi đã kiểm tra đủ đối tượng, điều kiện, ngoại lệ, điều cấm, số lượng và thời hạn. Nếu bản nháp đạt giới hạn, chỉ gửi bản đó; không thêm câu nêu xung đột hoặc nhãn phương án đầy đủ chỉ vì bản viết dài hơn vượt giới hạn.
 - Khi giới hạn độ dài dành cho người đọc không thể giữ đủ mọi yêu cầu, hãy trả lời bằng hai phần theo đúng thứ tự cho mỗi ngôn ngữ được yêu cầu:
   1. Một câu nêu xung đột.
   2. Nhãn đúng ngôn ngữ `Complete alternative:` hoặc `Phương án đầy đủ:`, kèm chỉ dẫn có thể dùng độc lập với đầy đủ đối tượng của hành động, điều kiện, ngoại lệ, điều cấm, số lượng và thời hạn.

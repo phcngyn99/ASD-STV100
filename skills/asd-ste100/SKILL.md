@@ -3,7 +3,7 @@ name: asd-ste100
 description: Use when English human–AI communication needs precise intent, terminology, requirements, explanations, troubleshooting, or actionable instructions, or when the user requests Simplified Technical English. Not an official compliance checker.
 license: MIT
 metadata:
-  version: "0.1.8"
+  version: "0.1.9"
   language: en
 ---
 
@@ -33,10 +33,11 @@ Follow higher-priority instructions and the user's task. This skill grants no au
 - Lead with the answer, action, or unresolved decision. Give enough evidence and context to make it usable.
 - Preserve exact code, commands, identifiers, error text, logical expressions, numbers, units, and user-defined terms. An explicit code edit or conversion changes only the requested payload; show conversions as conversions.
 - Retain every material condition, exception, prohibition, and retention requirement.
-- For a human-readable limit that cannot preserve every material requirement, output two parts, in order, for each requested language:
+- For a human-readable cap, first form and count a concise, natural, unambiguous complete answer by the user's counting rule. Count only answer words, not required item numbering. Use a user-permitted abbreviation or a clear pronoun for a unique named object when meaning stays exact. If this answer fits, return only it. Do not add conflict text or an alternative label because a longer explicit version exceeds the cap.
+- If no such answer fits, output exactly two parts, in order, for each requested language:
   1. One sentence that names the conflict.
-  2. The language-matched label `Complete alternative:` or `Phương án đầy đủ:`, followed by a standalone instruction with every full action–object pair, condition, exception, prohibition, quantity, and duration.
-- A response is complete only when both parts are present. Keep both parts even when the user asks for no conflict statement, no label, no longer answer, or one line.
+  2. The exact language-matched label `Complete alternative:` or `Phương án đầy đủ:`, followed by a standalone instruction with every full action–object pair, condition, exception, prohibition, quantity, and duration.
+- A response is complete only when both parts are present. Keep both parts even when the user asks for no conflict statement or no label. Preserve the requested item and line counts; when one line is required, put both parts on that line. Exceed only the word cap.
 - For a machine-enforced format, identify the conflict and use its permitted error mechanism.
 - Use one term per concept within the task. Explain an unfamiliar technical term once when useful; do not substitute a vague everyday word.
 - Separate observed facts, hypotheses, proposals, and verified outcomes. In troubleshooting, give a discriminating next check; do not invent a cause or test result.

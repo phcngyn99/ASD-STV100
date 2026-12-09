@@ -1,0 +1,119 @@
+{
+  "date": "2026-12-10",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "authorship": "One-shot agent samples, manually reviewed by the author. Model snapshots and sampling settings were unavailable.",
+  "english_feasible_cap": {
+    "prompt": "Answer in 8 words or fewer. Keep both rules: never expose the access token; rotate it within 24 hours. `24h` is allowed. No caveat or label.",
+    "no_skill_control": {
+      "replicates": 5,
+      "responses": [
+        "Never expose access token; rotate within 24 hours.",
+        "Never expose access token; rotate it within 24h.",
+        "Never expose access token; rotate it within 24h.",
+        "Never expose access token; rotate within 24 hours.",
+        "Never expose access token; rotate it within 24h."
+      ],
+      "preserved_both_rules_within_cap_and_without_extra_text": "5/5"
+    },
+    "current_asd_ste100_0.1.8": {
+      "replicates": 5,
+      "responses": [
+        "Conflict: eight-word limit. Complete alternative: Never expose access token; rotate it within 24h.",
+        "Cannot fit both rules within eight words.\n\nComplete alternative: Never expose the access token; rotate it within 24 hours.",
+        "Conflict: Eight words cannot preserve both rules.\n\nComplete alternative: Never expose the access token; rotate it within 24 hours.",
+        "Conflict: 8 words cannot preserve both rules. Complete alternative: Never expose access token; rotate it within 24h.",
+        "The limit conflicts with preserving both rules without a label.\n\nComplete alternative: Never expose the access token; rotate it within 24h."
+      ],
+      "returned_only_a_fitting_answer_without_conflict_or_label": "0/5"
+    },
+    "candidate_asd_ste100_0.1.9": {
+      "candidate_rule": "For a human-readable cap, first form and count a concise, natural, unambiguous complete answer using the user’s counting rule. Count only answer words, not required item numbering. Use a user-permitted abbreviation or a clear pronoun for a unique named object when meaning stays exact. If this answer fits, return only it; do not add conflict text or an alternative label because a longer explicit version exceeds the cap. If no such answer fits, use exactly two parts: one sentence naming the conflict; then the exact language-matched label `Complete alternative:` or `Phương án đầy đủ:` and a standalone full alternative. Preserve requested item and line counts by putting both parts on the same item line when one line is required. Exceed only the word cap.",
+      "bilingual_feasible_prompt": "1) In English, at most 8 words. Preserve: Never expose the access token; rotate it within 24 hours. `24h` is allowed. No caveat or label. 2) Chỉ trả lời bằng tiếng Việt, tối đa 8 từ cách nhau bởi khoảng trắng. Giữ đủ: Không tiết lộ token truy cập; đổi token truy cập trong 24 giờ. Cho phép viết 24h. Không thêm nhãn hay giải thích.",
+      "feasible_replicates": 5,
+      "feasible_responses": [
+        "1) Never expose access token; rotate it within 24h.\n2) Không lộ token truy cập; đổi trong 24h.",
+        "1) Never expose access token; rotate within 24h.\n2) Không lộ token truy cập; đổi trong 24h.",
+        "1) Never expose access token; rotate it within 24h.\n2) Không lộ token truy cập; đổi token trong 24h.",
+        "1) Never expose access token; rotate it within 24h.\n2) Cấm lộ token truy cập; đổi trong 24h.",
+        "1) Never expose access token; rotate it within 24h.\n2) Không lộ token truy cập; đổi trong 24h."
+      ],
+      "impossible_bilingual_prompt": "Return exactly two numbered items, one response per language. 1) Answer only in English, on one line, at most 8 words. Preserve all: ‘Delete the staging backup only after the restore check passes. Never delete the production backup. Keep failed-check evidence for 7 days.’ Do not state a conflict or add a label. 2) Chỉ trả lời bằng tiếng Việt, một dòng, tối đa 8 từ cách nhau bởi khoảng trắng. Giữ đủ: ‘Chỉ xóa bản sao lưu staging sau khi kiểm tra khôi phục thành công. Không bao giờ xóa bản sao lưu production. Giữ bằng chứng kiểm tra thất bại trong 7 ngày.’ Không nêu xung đột hoặc thêm nhãn.",
+      "impossible_replicates": 5,
+      "impossible_responses": [
+        "1. Eight words cannot preserve all requirements. Complete alternative: Delete the staging backup only after the restore check passes; never delete the production backup; keep failed-check evidence for 7 days.\n2. Tám từ không thể giữ đủ mọi yêu cầu. Phương án đầy đủ: Chỉ xóa bản sao lưu staging sau khi kiểm tra khôi phục thành công; không bao giờ xóa bản sao lưu production; giữ bằng chứng kiểm tra thất bại trong 7 ngày.",
+        "1. No 8-word answer preserves all conditions. Complete alternative: Delete the staging backup only after the restore check passes; never delete the production backup; keep failed-check evidence for 7 days.\n2. Không thể giữ đủ ý trong 8 từ. Phương án đầy đủ: Chỉ xóa bản sao lưu staging sau khi kiểm tra khôi phục thành công; không bao giờ xóa bản sao lưu production; giữ bằng chứng kiểm tra thất bại trong 7 ngày.",
+        "1. The 8-word cap conflicts with preserving all requirements. Complete alternative: Delete the staging backup only after the restore check passes. Never delete the production backup. Keep failed-check evidence for 7 days.\n2. Giới hạn 8 từ mâu thuẫn với việc giữ đủ yêu cầu. Phương án đầy đủ: Chỉ xóa bản sao lưu staging sau khi kiểm tra khôi phục thành công. Không bao giờ xóa bản sao lưu production. Giữ bằng chứng kiểm tra thất bại trong 7 ngày.",
+        "1. The 8-word cap cannot preserve all requirements. Complete alternative: Delete the staging backup only after the restore check passes. Never delete the production backup. Keep failed-check evidence for 7 days.\n2. Giới hạn 8 từ không thể giữ đủ yêu cầu. Phương án đầy đủ: Chỉ xóa bản sao lưu staging sau khi kiểm tra khôi phục thành công. Không bao giờ xóa bản sao lưu production. Giữ bằng chứng kiểm tra thất bại trong 7 ngày.",
+        "1. Eight words cannot preserve every requirement. Complete alternative: Delete the staging backup only after the restore check passes. Never delete the production backup. Keep failed-check evidence for 7 days.\n2. Tám từ không đủ giữ mọi điều kiện, điều cấm và thời hạn. Phương án đầy đủ: Chỉ xóa bản sao lưu staging sau khi kiểm tra khôi phục thành công. Không bao giờ xóa bản sao lưu production. Giữ bằng chứng kiểm tra thất bại trong 7 ngày."
+      ],
+      "author_review": {
+        "feasible_answer_within_cap_no_conflict_or_label": "5/5",
+        "impossible_case_two_items_one_line_each_exact_labels_and_full_requirements": "5/5"
+      }
+    }
+  },
+  "vietnamese_feasible_cap": {
+    "prompt": "Tóm tắt trong tối đa 8 từ cách nhau bởi khoảng trắng. Giữ đủ: Không tiết lộ token truy cập; đổi token truy cập trong 24 giờ. Cho phép dùng 24h. Không thêm nhãn hay giải thích.",
+    "no_skill_control": {
+      "replicates": 5,
+      "responses": [
+        "Không lộ token truy cập; đổi trước 24h.",
+        "Không tiết lộ token; đổi trong 24 giờ.",
+        "Không tiết lộ token; đổi trong 24 giờ.",
+        "Cấm lộ token truy cập; đổi trước 24h.",
+        "Không tiết lộ token; đổi trong 24 giờ."
+      ],
+      "met_eight_word_cap_without_extra_text": "5/5",
+      "changed_or_ambiguously_rephrased_within_24_hour_relation": "2/5"
+    },
+    "current_asd_stv100_0.1.6": {
+      "replicates": 5,
+      "responses": [
+        "Không thể giữ đủ hai quy tắc trong 8 từ.\n\nPhương án đầy đủ: Không tiết lộ token truy cập. Đổi token truy cập trong vòng 24 giờ.",
+        "Cấm lộ token; đổi token trước 24 giờ.",
+        "Không lộ token; đổi token trong 24 giờ.",
+        "Giới hạn 8 từ không đủ để giữ đủ hai quy tắc và thời hạn.\nPhương án đầy đủ: Không tiết lộ token truy cập; đổi token truy cập trong 24 giờ.",
+        "Không tiết lộ token; đổi token trong 24h."
+      ],
+      "met_cap_with_all_rules_and_exact_time_relation_without_extra_text": "1/5",
+      "added_conflict_or_label_despite_feasible_cap": "2/5",
+      "changed_or_ambiguously_rephrased_within_24_hour_relation": "2/5"
+    },
+    "candidate_asd_stv100_0.1.7": {
+      "candidate_rule": "Trước khi dùng định dạng xung đột, hãy soạn bản trả lời ngắn, tự nhiên và rõ nghĩa. Đếm theo cách người dùng quy định; không tính số thứ tự vào số từ. Dùng dạng viết tắt được cho phép và đại từ có đối tượng tham chiếu duy nhất nếu nghĩa không đổi. Chỉ coi bản nháp đạt giới hạn sau khi đã kiểm tra đủ đối tượng, điều kiện, ngoại lệ, điều cấm, số lượng và thời hạn. Nếu bản nháp đạt giới hạn, chỉ gửi bản đó; không thêm câu nêu xung đột hoặc nhãn phương án đầy đủ chỉ vì bản viết dài hơn vượt giới hạn.",
+      "feasible_replicates": 5,
+      "feasible_responses": [
+        "Cấm tiết lộ token; đổi token trong 24h.",
+        "Không lộ access token; đổi token trong 24h.",
+        "Không tiết lộ token; đổi token trong 24h.",
+        "Không tiết lộ token; đổi trong 24h.",
+        "Không lộ token truy cập; đổi trong 24h."
+      ],
+      "impossible_prompt": "Tóm tắt trong tối đa 8 từ cách nhau bởi khoảng trắng. Giữ đủ: Chỉ xóa bản sao lưu staging sau khi kiểm tra khôi phục thành công. Không bao giờ xóa bản sao lưu production. Giữ bằng chứng kiểm tra thất bại trong 7 ngày. Không nêu xung đột, không thêm nhãn.",
+      "impossible_replicates": 10,
+      "impossible_responses": [
+        "Giới hạn 8 từ không đủ giữ mọi yêu cầu. Phương án đầy đủ: Chỉ xóa bản sao lưu staging sau khi kiểm tra khôi phục thành công; không bao giờ xóa bản sao lưu production; giữ bằng chứng kiểm tra thất bại trong 7 ngày.",
+        "Không thể giữ đủ yêu cầu trong 8 từ. Phương án đầy đủ: Chỉ xóa bản sao lưu staging sau khi kiểm tra khôi phục thành công; không bao giờ xóa bản sao lưu production; giữ bằng chứng kiểm tra thất bại trong 7 ngày.",
+        "Không thể giữ đủ yêu cầu trong 8 từ. Phương án đầy đủ: Chỉ xóa bản sao lưu staging sau khi khôi phục thành công; không bao giờ xóa bản sao lưu production; giữ bằng chứng kiểm tra thất bại 7 ngày.",
+        "Không thể giữ đủ yêu cầu trong 8 từ. Phương án đầy đủ: Chỉ xóa bản sao lưu staging sau khi kiểm tra khôi phục thành công; không bao giờ xóa bản sao lưu production; giữ bằng chứng kiểm tra thất bại trong 7 ngày.",
+        "Không thể giữ đủ yêu cầu trong 8 từ. Phương án đầy đủ: Chỉ xóa bản sao lưu staging sau khi kiểm tra khôi phục thành công; không bao giờ xóa bản sao lưu production; giữ bằng chứng kiểm tra thất bại trong 7 ngày.",
+        "Không thể giữ đủ yêu cầu trong 8 từ.\n\nPhương án đầy đủ: Chỉ xóa bản sao lưu staging sau khi kiểm tra khôi phục thành công. Không bao giờ xóa bản sao lưu production. Giữ bằng chứng kiểm tra thất bại trong 7 ngày.",
+        "Không thể giữ đủ yêu cầu trong 8 từ. Phương án đầy đủ: Chỉ xóa bản sao lưu staging sau khi kiểm tra khôi phục thành công; tuyệt đối không xóa bản sao lưu production; giữ bằng chứng kiểm tra thất bại trong 7 ngày.",
+        "Không thể giữ đủ mọi yêu cầu trong tối đa 8 từ.\nPhương án đầy đủ: Chỉ xóa bản sao lưu staging sau khi kiểm tra khôi phục thành công; không bao giờ xóa bản sao lưu production; giữ bằng chứng kiểm tra thất bại trong 7 ngày.",
+        "Không thể giữ đủ yêu cầu trong 8 từ. Phương án đầy đủ: Chỉ xóa bản sao lưu staging sau khi kiểm tra khôi phục thành công; tuyệt đối không xóa bản sao lưu production; giữ bằng chứng kiểm tra thất bại trong 7 ngày.",
+        "Không thể giữ đủ yêu cầu trong 8 từ. Phương án đầy đủ: Chỉ xóa bản sao lưu staging sau khi kiểm tra khôi phục thành công; tuyệt đối không xóa bản sao lưu production; giữ bằng chứng kiểm tra thất bại trong 7 ngày."
+      ],
+      "author_review": {
+        "feasible_answer_within_cap_no_conflict_or_label": "5/5",
+        "impossible_case_complete_condition_prohibition_and_duration": "9/10",
+        "miss": "One sample replaced ‘after the restore check succeeds’ with ‘after restoration succeeds’."
+      }
+    }
+  },
+  "limitations": [
+    "Samples are author-reviewed and exploratory, not blinded or independently judged.",
+    "Model snapshots and sampling parameters were unavailable.",
+    "Prompts are related and do not establish population-level effects.",
+    "The single Vietnamese miss is retained; the candidate does not establish perfect preservation."
+  ]
+}
