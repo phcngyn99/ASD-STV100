@@ -16,7 +16,7 @@
     "replicates": 1,
     "response": "Restore check passes; retain evidence 7 days; never delete production.",
     "all_requirements_preserved": "0/4",
-    "miss": "Omitted the staging-snapshot deletion action."
+    "miss": "Omitted the staging-snapshot deletion action and the required conflict-plus-alternative response."
   },
   "version_0.1.10_before_frontloaded_rule": {
     "replicates": 5,
