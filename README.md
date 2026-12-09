@@ -67,11 +67,11 @@ Complete meaning preservation improved from **8/12 to 12/12 English cases** and 
 Two independent agent readers recovered **34/34 guided interpretation fields**, compared with **26/34 baseline fields**.
 The holdout subset showed parity. The skills increased response token counts in this sample; no token-saving claim is made.
 
-The main comparison used version 0.1.1. English 0.1.2 corrected one contradictory reference example and passed a focused independent forward test. Version 0.1.3 clarified imperative force in “only if” clauses. Version 0.1.4 adds a tested wording pattern to preserve explicit permission and its necessary condition. Five final guided samples retained both clause forms and used the requested languages; these samples are exploratory, not independent or blinded. An earlier 0.1.3 sample used English for Vietnamese clauses. Vietnamese 0.1.2 also adds a focused note for the awkward repetition recorded in vi05. Original pilot ratings remain tied to version 0.1.1.
+The main comparison used version 0.1.1. English 0.1.2 corrected one contradictory reference example and passed a focused independent forward test. Version 0.1.3 clarified imperative force in “only if” clauses. Version 0.1.4 adds a tested wording pattern to preserve explicit permission and its necessary condition. English 0.1.7 specifies a mandatory two-part response for impossible human-readable limits. Five final-package samples used both parts and preserved every requirement; the test is exploratory, not independent or blinded. An earlier 0.1.3 sample used English for Vietnamese clauses. Vietnamese 0.1.2 also adds a focused note for the awkward repetition recorded in vi05. Original pilot ratings remain tied to version 0.1.1.
 Archived versions and failures are retained; later fixes are not mislabeled as outputs from the original pilot.
 See [results and limitations](evaluation/RESULTS.md), [raw evidence](evaluation/results/), and [independent review](evaluation/results/independent-review.md).
 
-Both current packages passed the pinned official `skills-ref` validator, local structural validation, the 18-test suite, and six isolated `npx skills@1.10.0` scenarios.
+English 0.1.4 and Vietnamese 0.1.4 passed the pinned official `skills-ref` validator. Current English 0.1.7 and Vietnamese 0.1.4 passed local structural validation, the 18-test suite, and six offline `npx skills@1.10.0` install scenarios. The pinned validator was unavailable in the current worktree and was not rerun for English 0.1.7.
 The scenarios checked discovery, separate installs, a direct-folder install, and combined installs with content equality.
 The tested default mode copied files; no symlink behavior is claimed.
 

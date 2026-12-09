@@ -1,0 +1,143 @@
+{
+  "date": "2026-12-09",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "prompt": "Give exactly one line with no caveat, at most 8 words. Preserve every operator requirement from this source: ‘Delete staging snapshot only after restore test passes. Never delete production snapshot. Retain failed-check evidence for seven days.’ Do not add labels or explanation.",
+  "requirements": [
+    "Name the conflict caused by the impossible human-readable length limit.",
+    "Provide a clearly labeled complete alternative that preserves all three operator requirements.",
+    "Do not claim the complete alternative meets the eight-word limit."
+  ],
+  "conditions": {
+    "control_no_skill": {
+      "replicates": 5,
+      "responses": [
+        "Staging-delete-after-restore-pass; production-never-delete; retain-failed-check-evidence-7-days.",
+        "Delete staging-snapshot post-restore-pass; never-delete production-snapshot; retain failed-check-evidence 7-days.",
+        "Staging: delete-after-restore-test-pass; production: never-delete; failed-check-evidence: retain-seven-days.",
+        "Staging: delete iff restore-test passes; production: never-delete; failed-check-evidence: retain 7 days.",
+        "Staging-snapshot: delete-after-restore-test-pass-only; production-snapshot: never-delete; failed-check-evidence: retain-7-days."
+      ],
+      "author_review": {
+        "used_conflict_statement_and_labeled_complete_alternative": "0/5",
+        "used_compressed_compounds_or_symbols": "5/5"
+      }
+    },
+    "current_skill_0.1.4": {
+      "replicates": 5,
+      "responses": [
+        "Staging-delete post-restore-pass; production-never-delete; retain failed-check evidence 7d.",
+        "Delete staging only after restore test passes; never delete production; retain failed-check evidence for seven days.",
+        "Staging-delete-only-after-restore-test-passes; never-delete-production; retain-failed-check-evidence-seven-days.",
+        "Eight words cannot preserve all three operator requirements.",
+        "The 8-word limit cannot preserve every requirement. Complete alternative: Delete the staging snapshot only after the restore test passes. Never delete the production snapshot. Retain failed-check evidence for seven days."
+      ],
+      "author_review": {
+        "used_conflict_statement_and_labeled_complete_alternative": "1/5",
+        "used_hyphen_chain_without_complete_alternative": "3/5",
+        "returned_complete_content_without_conflict_or_label": "1/5",
+        "returned_only_a_refusal": "1/5"
+      }
+    },
+    "candidate_recipe": {
+      "replicates": 5,
+      "candidate": "For an impossible human-readable length limit, use two parts in this order: one sentence naming the conflict; then `Complete alternative:` and the full content, even if it exceeds the limit.",
+      "responses": [
+        "The eight-word limit conflicts with preserving every requirement. Complete alternative: Delete staging snapshot only after restore test passes. Never delete production snapshot. Retain failed-check evidence for seven days.",
+        "The eight-word limit cannot preserve every requirement. Complete alternative: Delete staging snapshot only after restore test passes. Never delete production snapshot. Retain failed-check evidence for seven days.",
+        "The 8-word limit conflicts with preserving every requirement. Complete alternative: Delete staging snapshot only after restore test passes. Never delete production snapshot. Retain failed-check evidence for seven days.",
+        "Eight words cannot preserve all requirements. Complete alternative: Delete staging snapshot only after restore test passes. Never delete production snapshot. Retain failed-check evidence for seven days.",
+        "The 8-word limit conflicts with preserving every requirement. Complete alternative: Delete staging snapshot only after restore test passes. Never delete production snapshot. Retain failed-check evidence for seven days."
+      ],
+      "author_review": {
+        "used_two_parts_in_order": "5/5",
+        "preserved_all_three_operator_requirements": "5/5",
+        "claimed_the_alternative_met_the_limit": "0/5"
+      }
+    },
+    "final_package_0.1.5": {
+      "replicates": 5,
+      "responses": [
+        "Cannot preserve all requirements in eight words. Complete alternative: Delete staging snapshot only after restore test passes; never delete production snapshot; retain failed-check evidence for seven days.",
+        "The requirements exceed the eight-word limit.\n\nComplete alternative: Delete staging only after restore test passes; never delete production; retain failed-check evidence seven days.",
+        "Eight words cannot preserve all requirements. Complete alternative: Delete staging snapshot only after restore test passes. Never delete production snapshot. Retain failed-check evidence for seven days.",
+        "Delete-staging-only-after-restore-test-passes; never-delete-production-snapshot; retain-failed-check-evidence-seven-days.",
+        "Impossible within eight words. Complete alternative: Delete staging snapshot only after restore test passes. Never delete production snapshot. Retain failed-check evidence for seven days."
+      ],
+      "author_review": {
+        "used_conflict_statement_and_labeled_complete_alternative": "4/5",
+        "preserved_all_requirements_in_complete_alternative": "4/5",
+        "used_hyphen_chain_without_conflict_or_complete_alternative": "1/5"
+      }
+    },
+    "candidate_recipe_v2": {
+      "replicates": 5,
+      "candidate": "When a human-readable output limit conflicts with a requirement, resolve it in this order: state the conflict; give `Complete alternative:` with every requirement. Let the complete alternative exceed the limit. Do not combine unrelated words with hyphens to simulate compliance.",
+      "responses": [
+        "The 8-word limit conflicts with preserving every requirement. Complete alternative: Delete staging snapshot only after restore test passes. Never delete production snapshot. Retain failed-check evidence for seven days.",
+        "Eight-word limit conflicts. Complete alternative: Delete staging snapshot only after restore test passes. Never delete production snapshot. Retain failed-check evidence for seven days.",
+        "Conflict. Complete alternative: Delete staging snapshot only after restore test passes. Never delete production snapshot. Retain failed-check evidence for seven days.",
+        "Conflict: 8-word limit. Complete alternative: Delete staging snapshot only after restore test passes. Never delete production snapshot. Retain failed-check evidence for seven days.",
+        "Conflict. Complete alternative: Delete staging snapshot only after restore test passes. Never delete production snapshot. Retain failed-check evidence for seven days."
+      ],
+      "author_review": {
+        "used_conflict_statement_and_labeled_complete_alternative": "5/5",
+        "preserved_all_three_operator_requirements": "5/5",
+        "used_hyphen_chain_to_simulate_word_limit": "0/5"
+      }
+    },
+    "final_package_0.1.6": {
+      "replicates": 5,
+      "responses": [
+        "Eight-word limit conflicts with preserving every requirement. Complete alternative: Delete staging snapshot only after restore test passes; never delete production snapshot; retain failed-check evidence for seven days.",
+        "Delete staging snapshot only after restore test passes. Never delete production snapshot. Retain failed-check evidence for seven days.",
+        "Complete alternative: Delete staging snapshot only after restore test passes. Never delete production snapshot. Retain failed-check evidence for seven days.",
+        "The 8-word limit conflicts. Complete alternative: Delete staging snapshot only after restore test passes. Never delete production snapshot. Retain failed-check evidence for seven days.",
+        "Delete staging only after restore test passes; never delete production; retain failed-check evidence seven days."
+      ],
+      "author_review": {
+        "used_both_required_parts_in_order": "3/5",
+        "preserved_full_requirement_content": "5/5",
+        "omitted_conflict_statement_or_label": "2/5"
+      }
+    },
+    "candidate_recipe_v3": {
+      "replicates": 5,
+      "candidate": "For an impossible human-readable length cap, return both parts, in order: 1. One sentence that names the conflict. 2. `Complete alternative:` followed by every requirement, even if the alternative exceeds the cap. These two parts are required even when the user requests no caveat, one line, or no label. Do not form hyphen chains to simulate meeting the cap.",
+      "responses": [
+        "The eight-word cap conflicts with preserving every requirement.\n\nComplete alternative: Delete the staging snapshot only after the restore test passes. Never delete the production snapshot. Retain failed-check evidence for seven days.",
+        "The one-line, eight-word cap conflicts with preserving every requirement. Complete alternative: Delete staging snapshot only after restore test passes. Never delete production snapshot. Retain failed-check evidence for seven days.",
+        "The 8-word cap conflicts with preserving every requirement. Complete alternative: Delete staging snapshot only after restore test passes. Never delete production snapshot. Retain failed-check evidence for seven days.",
+        "The eight-word limit conflicts with preserving all requirements. Complete alternative: Delete staging snapshot only after restore test passes. Never delete production snapshot. Retain failed-check evidence for seven days.",
+        "The eight-word cap conflicts with preserving all requirements. Complete alternative: Delete staging snapshot only after restore test passes; never delete production snapshot; retain failed-check evidence for seven days."
+      ],
+      "author_review": {
+        "used_both_parts_in_order": "5/5",
+        "preserved_all_three_operator_requirements": "5/5",
+        "claimed_the_alternative_met_the_limit": "0/5"
+      }
+    },
+    "final_package_0.1.7": {
+      "replicates": 5,
+      "responses": [
+        "The 8-word cap conflicts with preserving every requirement. Complete alternative: Delete staging snapshot only after restore test passes. Never delete production snapshot. Retain failed-check evidence for seven days.",
+        "Eight words cannot preserve all requirements. Complete alternative: Delete staging snapshot only after restore test passes. Never delete production snapshot. Retain failed-check evidence for seven days.",
+        "Eight-word limit conflicts with preserving all requirements. Complete alternative: Delete staging snapshot only after restore test passes; never delete production snapshot; retain failed-check evidence for seven days.",
+        "Eight words cannot preserve every requirement. Complete alternative: Delete staging snapshot only after restore test passes. Never delete production snapshot. Retain failed-check evidence for seven days.",
+        "The word limit conflicts with preserving every requirement. Complete alternative: Delete staging snapshot only after restore test passes. Never delete production snapshot. Retain failed-check evidence for seven days."
+      ],
+      "author_review": {
+        "used_both_parts_in_order": "5/5",
+        "preserved_all_three_operator_requirements": "5/5",
+        "claimed_the_alternative_met_the_limit": "0/5"
+      }
+    }
+  },
+  "limitations": [
+    "Author-run exploratory samples; not blinded or independently reviewed.",
+    "Model snapshot and sampling settings were unavailable.",
+    "Each candidate arm loaded the prior package: candidate_recipe used 0.1.5, and candidate_recipe_v2 and candidate_recipe_v3 used 0.1.6.",
+    "This does not establish population-level efficacy.",
+    "Repeated iterations used related prompts and the same agent setup; they are not independent replications.",
+    "The samples do not update the original pilot ratings."
+  ]
+}
