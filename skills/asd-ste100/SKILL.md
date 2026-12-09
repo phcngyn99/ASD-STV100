@@ -3,7 +3,7 @@ name: asd-ste100
 description: Use when English human–AI communication needs precise intent, terminology, requirements, explanations, troubleshooting, or actionable instructions, or when the user requests Simplified Technical English. Not an official compliance checker.
 license: MIT
 metadata:
-  version: "0.1.2"
+  version: "0.1.3"
   language: en
 ---
 

@@ -67,7 +67,7 @@ Complete meaning preservation improved from **8/12 to 12/12 English cases** and 
 Two independent agent readers recovered **34/34 guided interpretation fields**, compared with **26/34 baseline fields**.
 The holdout subset showed parity. The skills increased response token counts in this sample; no token-saving claim is made.
 
-The main comparison used version 0.1.1. English 0.1.2 subsequently corrected one contradictory reference example and passed a focused independent forward test. Vietnamese 0.1.2 adds a focused note for the awkward repetition recorded in vi05; the original pilot ratings remain tied to version 0.1.1.
+The main comparison used version 0.1.1. English 0.1.2 corrected one contradictory reference example and passed a focused independent forward test. Current version 0.1.3 clarifies how to preserve imperative force in “only if” clauses in both languages. An exploratory microtest with five responses per condition is recorded separately; it is not an independent or blinded evaluation. One final guided sample used English for Vietnamese clauses despite the explicit language request. Vietnamese 0.1.2 also adds a focused note for the awkward repetition recorded in vi05. Original pilot ratings remain tied to version 0.1.1.
 Archived versions and failures are retained; later fixes are not mislabeled as outputs from the original pilot.
 See [results and limitations](evaluation/RESULTS.md), [raw evidence](evaluation/results/), and [independent review](evaluation/results/independent-review.md).
 
