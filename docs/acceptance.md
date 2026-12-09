@@ -25,7 +25,7 @@ Audited 2026-12-03 against the original four-phase request. Evidence is local an
 
 ## Release scope
 
-Current packages: English 0.1.2 and Vietnamese 0.1.1.
-The main comparative generation is 0.1.1 for both; English 0.1.2 additionally has focused independent forward testing and review.
-Current structural and installation checks cover the actual current trees, with hashes in `verification.json` and `provenance.json`.
+Current packages: English 0.1.2 and Vietnamese 0.1.2.
+The main comparative generation is 0.1.1 for both. English 0.1.2 has focused independent forward testing and review. Vietnamese 0.1.2 adds the focused note for vi05's awkward repetition; it has structural validation but no new behavioral evaluation.
+The hashes in `verification.json` and `provenance.json` identify the 2026-12-03 package snapshots: English 0.1.2 and Vietnamese 0.1.1. Vietnamese 0.1.2 passed local structural validation and the 17-test suite; the update has no new official-validator, installation, or behavioral evaluation.
 No unresolved critical defect is established by the completed checks. Small-sample, model, human-reader, token, and compliance limits remain explicit in `evaluation/RESULTS.md`.
