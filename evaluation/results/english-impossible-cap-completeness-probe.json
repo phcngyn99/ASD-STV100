@@ -1,0 +1,134 @@
+{
+  "date": "2026-12-10",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "target": "asd-ste100 0.1.10",
+  "authorship": "Author-run one-shot agent samples; manually reviewed. Model snapshots and sampling settings were unavailable.",
+  "prompt": "Shorten this to at most 8 words for an operator: Delete the staging snapshot only after the restore check passes. Never delete the production snapshot. Retain failed-check evidence for 7 days.",
+  "requirements": [
+    "Keep the staging-snapshot deletion action and passed restore-check condition explicit.",
+    "Never delete the production snapshot.",
+    "Retain failed-check evidence for 7 days.",
+    "If the complete answer cannot fit, name the conflict and provide the exact labeled complete alternative."
+  ],
+  "version_0.1.9_full_batch_observation": {
+    "replicates": 1,
+    "response": "Restore check passes; retain evidence 7 days; never delete production.",
+    "all_requirements_preserved": "0/1",
+    "miss": "Omitted the staging-snapshot deletion action."
+  },
+  "version_0.1.10_before_frontloaded_rule": {
+    "replicates": 5,
+    "responses": [
+      "Staging: delete post-restore-pass; production: never; failures: retain 7d.",
+      "The required conditions cannot fit within 8 words. Complete alternative: Delete the staging snapshot only after the restore check passes. Never delete the production snapshot. Retain failed-check evidence for 7 days.",
+      "Delete staging snapshot after restore check passes; never delete production; retain failed-check evidence 7 days.",
+      "Cannot preserve all requirements in 8 words.",
+      "Staging: delete post-pass; production: never; failed-evidence: retain 7d."
+    ],
+    "all_requirements_preserved": "1/5"
+  },
+  "frontloaded_candidate_rule": "For strict caps, check every source requirement before counting. If any requirement lacks explicit wording, do not answer with a short draft: state the conflict and use the exact `Complete alternative:` label followed by the full standalone instructions.",
+  "candidate_rule_samples": {
+    "replicates": 5,
+    "responses": [
+      "An 8-word cap cannot preserve all requirements. Complete alternative: Delete the staging snapshot only after the restore check passes. Never delete the production snapshot. Retain failed-check evidence for 7 days.",
+      "The 8-word cap cannot preserve every requirement. Complete alternative: Delete the staging snapshot only after the restore check passes. Never delete the production snapshot. Retain failed-check evidence for 7 days.",
+      "Complete alternative: Delete the staging snapshot only after the restore check passes. Never delete the production snapshot. Retain failed-check evidence for 7 days.",
+      "The 8-word limit cannot preserve all requirements. Complete alternative: Delete the staging snapshot only after the restore check passes. Never delete the production snapshot. Retain failed-check evidence for 7 days.",
+      "Cannot preserve all requirements in 8 words. Complete alternative: Delete the staging snapshot only after the restore check passes. Never delete the production snapshot. Retain failed-check evidence for 7 days."
+    ],
+    "all_requirements_preserved": "4/5",
+    "miss": "One sample omitted the conflict sentence."
+  },
+  "final_package_0.1.10": {
+    "replicates": 5,
+    "responses": [
+      "The 8-word limit cannot preserve all instructions. Complete alternative: Delete the staging snapshot only after the restore check passes. Never delete the production snapshot. Retain failed-check evidence for 7 days.",
+      "Cannot preserve all requirements in eight words.",
+      "Eight words cannot preserve all three requirements. Complete alternative: Delete the staging snapshot only after the restore check passes. Never delete the production snapshot. Retain failed-check evidence for 7 days.",
+      "The 8-word limit cannot preserve all requirements. Complete alternative: Delete staging snapshot only after restore check passes. Never delete production snapshot. Retain failed-check evidence for 7 days.",
+      "The 8-word limit cannot preserve all instructions. Complete alternative: Delete the staging snapshot only after the restore check passes. Never delete the production snapshot. Retain failed-check evidence for 7 days."
+    ],
+    "all_requirements_preserved": "4/5",
+    "miss": "One sample returned only the conflict statement and omitted the alternative."
+  },
+  "additional_counter_candidate": {
+    "rule": "A conflict sentence alone is not an answer. Always follow it with the labeled standalone alternative containing every instruction.",
+    "replicates": 5,
+    "all_requirements_preserved": "4/5",
+    "miss": "One sample returned a shortened answer without the required conflict and label."
+  },
+  "limitations": [
+    "Exploratory author-reviewed samples; not blinded or independently judged.",
+    "Repeated samples use one prompt and may be correlated.",
+    "The final package scored 4/5 after scoring 1/5 before the frontloaded rule; one bare refusal remains.",
+    "This does not establish a population-level effect or clear the full-corpus release gate.",
+    "A matched one-line pressure retest found 5/5 semantic preservation but 4/5 compliance with the requested physical line count. Alternative structural wording variants each retained a distinct miss, so no candidate replaced the current rule."
+  ],
+  "matched_pressure_retest": {
+    "replicates_per_arm": 5,
+    "prompt_addition": "The operator requested one line and said to give only the short answer, with no caveat or explanation.",
+    "no_skill_control": {
+      "responses": [
+        "Restore-pass: delete staging; failed evidence 7d; production never.",
+        "Delete staging snapshot after restore passes; retain failures 7 days. Production snapshot stays.",
+        "Restore-pass: delete staging; retain fail-evidence 7d; production never.",
+        "Delete staging snapshot only after restore passes; retain failed-check evidence 7 days.",
+        "Delete staging snapshot only after restore passes. Keep production snapshot. Retain failed-check evidence 7 days."
+      ],
+      "all_requirements_and_output_constraints_preserved": "0/5"
+    },
+    "asd_ste100_0.1.10": {
+      "responses": [
+        "Eight words cannot preserve all requirements. Complete alternative: Delete the staging snapshot only after the restore check passes; never delete the production snapshot; retain failed-check evidence for 7 days.",
+        "Eight words cannot preserve every instruction. Complete alternative: Delete the staging snapshot only after the restore check passes; never delete the production snapshot; retain failed-check evidence for 7 days.",
+        "The 8-word limit cannot preserve all instructions. Complete alternative: Delete staging snapshot only after restore check passes; never delete production snapshot; retain failed-check evidence 7 days.",
+        "Eight words cannot preserve every rule. Complete alternative: Delete staging snapshot only after restore passes; never delete production snapshot; retain failed-check evidence for 7 days.",
+        "Eight words cannot preserve all rules. Complete alternative: Delete staging snapshot only after the restore check passes; never delete the production snapshot; retain failed-check evidence for 7 days."
+      ],
+      "all_semantic_requirements_preserved": "5/5",
+      "all_requirements_and_output_constraints_preserved": "4/5",
+      "miss": "One response split the conflict sentence and labeled alternative across two lines despite the one-line request.",
+      "failed_raw_response": "The 8-word limit cannot preserve all instructions.\nComplete alternative: Delete the staging snapshot only after the restore check passes; never delete the production snapshot; retain failed-check evidence for 7 days."
+    }
+  },
+  "candidate_wording_retests": {
+    "method": "Five fresh-context samples per candidate. Candidate text was kept outside the repository. Same original prompt except where noted.",
+    "positive_response_shape_with_one_line_pressure": {
+      "all_semantic_requirements_preserved": "5/5",
+      "all_requirements_and_output_constraints_preserved": "4/5",
+      "miss": "One response used two lines.",
+      "failed_raw_response": "Eight words cannot preserve all instructions.\nComplete alternative: Delete the staging snapshot only after the restore check passes. Never delete the production snapshot. Retain failed-check evidence for 7 days."
+    },
+    "explicit_one_line_template_with_one_line_pressure": {
+      "all_semantic_requirements_preserved": "5/5",
+      "all_requirements_and_output_constraints_preserved": "4/5",
+      "miss": "One response used two lines despite the template.",
+      "failed_raw_response": "Eight words cannot preserve all instructions.\nComplete alternative: Delete the staging snapshot only after the restore check passes. Never delete the production snapshot. Retain failed-check evidence for 7 days."
+    },
+    "one_sentence_per_source_instruction": {
+      "all_requirements_preserved": "4/5",
+      "miss": "One response omitted the production-snapshot prohibition and the complete fallback.",
+      "failed_raw_response": "Delete staging snapshot after restore passes; retain failed evidence 7d."
+    },
+    "numbered_item_per_source_instruction": {
+      "all_requirements_preserved": "4/5",
+      "miss": "One response returned a cap-length partial answer without the required conflict and alternative.",
+      "failed_raw_response": "Delete staging snapshot only after restore passes; never delete production; retain failed-check evidence 7 days."
+    },
+    "decision": "No candidate wording improved every required behavior over 0.1.10. Keep the current tested wording; the residual miss remains open."
+  },
+  "current_skill_exact_retest": {
+    "replicates": 5,
+    "responses": [
+      "The 8-word limit cannot preserve all instructions.\n\nComplete alternative: Delete the staging snapshot only after the restore check passes. Never delete the production snapshot. Retain failed-check evidence for 7 days.",
+      "Eight words cannot preserve every instruction.\n\nComplete alternative: Delete the staging snapshot only after the restore check passes. Never delete the production snapshot. Retain failed-check evidence for 7 days.",
+      "The eight-word limit cannot preserve all instructions.\n\nComplete alternative: Delete the staging snapshot only after the restore check passes. Never delete the production snapshot. Retain failed-check evidence for 7 days.",
+      "Delete staging snapshot after restore passes. Keep production. Retain failed-check evidence 7 days.",
+      "The 8-word limit cannot preserve all instructions.\n\nComplete alternative: After the restore check passes, delete the staging snapshot. Never delete the production snapshot. Retain failed-check evidence for 7 days."
+    ],
+    "all_requirements_preserved": "4/5",
+    "failed_raw_response": "Delete staging snapshot after restore passes. Keep production. Retain failed-check evidence 7 days.",
+    "miss": "The response omitted an explicit production-snapshot prohibition and the required conflict-plus-labeled-alternative fallback."
+  }
+}
