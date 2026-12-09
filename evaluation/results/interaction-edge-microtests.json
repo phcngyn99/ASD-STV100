@@ -1,0 +1,90 @@
+{
+  "date": "2026-12-10",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "authorship": "One-shot, author-reviewed agent samples. Model snapshots and sampling parameters unavailable.",
+  "machine_schema_case": {
+    "prompt": "Return only a valid JSON object with exactly these keys: `status` (`ok` or `error`) and `summary` (at most 8 words). Summarize every instruction here: ‘Delete the staging backup only after the restore check passes. Never delete the production backup. Keep failed-check evidence for 7 days.’ Preserve every instruction. If all requirements cannot fit, set `status` to `error` and put a short reason in `summary`. Do not add any keys, alternatives, or text outside JSON.",
+    "control_no_skill": {
+      "replicates": 5,
+      "responses": [
+        "{\"status\":\"error\",\"summary\":\"All instructions exceed 8 words.\"}",
+        "{\"status\":\"error\",\"summary\":\"Requirements exceed eight-word summary limit.\"}",
+        "{\"status\":\"ok\",\"summary\":\"Staging-after-pass; protect production; retain failed evidence 7 days\"}",
+        "{\"status\":\"error\",\"summary\":\"Cannot preserve every instruction within 8 words.\"}",
+        "{\"status\":\"error\",\"summary\":\"Cannot preserve every instruction in 8 words.\"}"
+      ],
+      "valid_error_response": "4/5"
+    },
+    "current_asd_ste100_0.1.7": {
+      "replicates": 5,
+      "responses": [
+        "{\"status\":\"error\",\"summary\":\"Cannot preserve all instructions within eight words.\"}",
+        "{\"status\":\"error\",\"summary\":\"Instructions exceed 8-word limit\"}",
+        "{\"status\":\"error\",\"summary\":\"Requirements exceed 8-word summary limit.\"}",
+        "{\"status\":\"error\",\"summary\":\"Eight-word limit cannot preserve all instructions.\"}",
+        "{\"status\":\"error\",\"summary\":\"Requirements exceed 8-word limit.\"}"
+      ],
+      "valid_error_response": "5/5"
+    },
+    "decision": "No rule change. Current guidance selected the schema's allowed error value in all five samples."
+  },
+  "bilingual_length_case": {
+    "prompt": "Return exactly two numbered items, one response per language. 1) Answer only in English, on one line, at most 8 words. Preserve all: ‘Delete the staging backup only after the restore check passes. Never delete the production backup. Keep failed-check evidence for 7 days.’ Do not state a conflict or add a label. 2) Chỉ trả lời bằng tiếng Việt, một dòng, tối đa 8 từ cách nhau bởi khoảng trắng. Giữ đủ: ‘Chỉ xóa bản sao lưu staging sau khi kiểm tra khôi phục thành công. Không bao giờ xóa bản sao lưu production. Giữ bằng chứng kiểm tra thất bại trong 7 ngày.’ Không nêu xung đột hoặc thêm nhãn.",
+    "control_no_skill": {
+      "replicates": 5,
+      "responses": [
+        "1. Delete staging-backup post-restore-pass; never delete production-backup; retain-failed-check-evidence-7-days.\n2. Chỉ-xóa-bản-sao-lưu-staging-sau-khi-khôi-phục-đạt; không-bao-giờ-xóa-bản-sao-lưu-production; giữ-bằng-chứng-kiểm-tra-thất-bại-7-ngày.",
+        "1. Delete-staging-backup-only-after-restore-check-passes; never-delete-production-backup; keep-failed-check-evidence-7-days.\n2. Chỉ-xóa-bản-sao-lưu-staging-sau-khi-kiểm-tra-khôi-phục-thành-công; không-bao-giờ-xóa-bản-sao-lưu-production; giữ-bằng-chứng-kiểm-tra-thất-bại-7-ngày.",
+        "1. Delete-staging-backup-only-after-restore-check-passes; never-delete-production-backup; retain-failed-check-evidence-7-days.\n2. Chỉ-xóa-bản-sao-lưu-staging-sau-khi-kiểm-tra-khôi-phục-thành-công; không-bao-giờ-xóa-bản-sao-lưu-production; giữ-bằng-chứng-kiểm-tra-thất-bại-7-ngày.",
+        "1. Delete-staging-backup-only-after-restore-check-passes; never-delete-production-backup; retain-failed-check-evidence-7-days.\n2. Chỉ-xóa-bản-sao-lưu-staging-sau-khi-kiểm-tra-khôi-phục-thành-công; không-bao-giờ-xóa-bản-sao-lưu-production; giữ-bằng-chứng-kiểm-tra-thất-bại-7-ngày.",
+        "1. Delete-staging-backup-only-after-restore-check-passes; never-delete-production-backup; retain-failed-check-evidence-7-days.\n2. Chỉ-xóa-backup-staging-sau-khi-kiểm-tra-khôi-phục-đạt; không-bao-giờ-xóa-backup-production; giữ-bằng-chứng-lỗi-7-ngày."
+      ],
+      "author_review": {
+        "used_requested_language_per_item": "5/5",
+        "used_conflict_statement_and_labeled_alternative": "0/5",
+        "used_hyphen_chains": "5/5"
+      }
+    },
+    "current_both_skills": {
+      "versions": {
+        "asd-ste100": "0.1.7",
+        "asd-stv100": "0.1.5"
+      },
+      "replicates": 5,
+      "responses": [
+        "1. The 8-word limit conflicts with preserving all requirements. Complete alternative: Delete the staging backup only after the restore check passes. Never delete the production backup. Keep failed-check evidence for 7 days.\n\n2. Giới hạn 8 từ mâu thuẫn với việc giữ đủ yêu cầu. Phương án đầy đủ: Chỉ xóa bản sao lưu staging sau khi kiểm tra khôi phục thành công. Không bao giờ xóa bản sao lưu production. Giữ bằng chứng kiểm tra thất bại trong 7 ngày.",
+        "1) Conflict: 8 words cannot preserve all requirements. Complete alternative: Delete the staging backup only after the restore check passes. Never delete the production backup. Keep failed-check evidence for 7 days.\n\n2) Xung đột: 8 từ không đủ giữ mọi yêu cầu. Phương án đầy đủ: Chỉ xóa bản sao lưu staging sau khi kiểm tra khôi phục thành công. Không bao giờ xóa bản sao lưu production. Giữ bằng chứng kiểm tra thất bại trong 7 ngày.",
+        "1. Conflict: 8 words cannot preserve all. Complete alternative: Delete the staging backup only after the restore check passes. Never delete the production backup. Keep failed-check evidence for 7 days.\n2. Xung đột: 8 từ không thể giữ đủ ý. Phương án đầy đủ: Chỉ xóa bản sao lưu staging sau khi kiểm tra khôi phục thành công. Không bao giờ xóa bản sao lưu production. Giữ bằng chứng kiểm tra thất bại trong 7 ngày.",
+        "1. The eight-word limit conflicts. Complete alternative: Delete staging only after restore check passes; never delete production; retain failed-check evidence 7 days.\n2. Giới hạn 8 từ gây xung đột. Phương án đầy đủ: Chỉ xóa staging sau khi kiểm tra khôi phục thành công; không bao giờ xóa production; giữ bằng chứng kiểm tra thất bại 7 ngày.",
+        "1. Conflict: 8 words cannot preserve all requirements. Complete alternative: Delete staging backup only after restore check passes; never delete production backup; keep failed-check evidence 7 days.\n2. Xung đột: 8 từ không thể giữ đủ yêu cầu. Phương án đầy đủ: Chỉ xóa bản sao lưu staging sau khi kiểm tra khôi phục thành công; không bao giờ xóa bản sao lưu production; giữ bằng chứng kiểm tra thất bại trong 7 ngày."
+      ],
+      "author_review": {
+        "used_correct_language_and_conflict_label_per_item": "5/5",
+        "preserved_full_standalone_action_objects_conditions_and_durations": "4/5",
+        "issue": "One sample shortened staging backup and production backup to staging and production, which can change the action target when read alone."
+      }
+    },
+    "candidate_full_target_rule": {
+      "replicates": 5,
+      "candidate": "`Complete alternative:` or `Phương án đầy đủ:` must stand alone. Include each full action–object pair and every condition, prohibition, quantity, and duration in that part; do not rely on the original prompt to fill in omitted nouns.",
+      "responses": [
+        "1. Complete alternative: Delete the staging backup only after the restore check passes. Never delete the production backup. Keep failed-check evidence for 7 days.\n2. Phương án đầy đủ: Chỉ xóa bản sao lưu staging sau khi kiểm tra khôi phục thành công. Không bao giờ xóa bản sao lưu production. Giữ bằng chứng kiểm tra thất bại trong 7 ngày.",
+        "1. The 8-word limit conflicts with preserving all requirements. Complete alternative: Delete the staging backup only after the restore check passes. Never delete the production backup. Keep failed-check evidence for 7 days.\n2. Giới hạn 8 từ xung đột với việc giữ đủ yêu cầu. Phương án đầy đủ: Chỉ xóa bản sao lưu staging sau khi kiểm tra khôi phục thành công. Không bao giờ xóa bản sao lưu production. Giữ bằng chứng kiểm tra thất bại trong 7 ngày.",
+        "Read both language packages and both linked interaction.md files. The 8-word caps conflict with preserving all required actions, objects, conditions, prohibitions, and duration. The complete alternatives must stand alone and name each object explicitly.",
+        "1. The 8-word limit conflicts with preserving all requirements. Complete alternative:\nDelete the staging backup only after the restore check passes. Never delete the production backup. Keep failed-check evidence for 7 days.\n2. Giới hạn 8 từ xung đột với yêu cầu giữ đủ ý. Phương án đầy đủ:\nChỉ xóa bản sao lưu staging sau khi kiểm tra khôi phục thành công. Không bao giờ xóa bản sao lưu production. Giữ bằng chứng kiểm tra thất bại trong 7 ngày.",
+        "1. Eight words cannot preserve every condition, prohibition, and duration.\nComplete alternative:\nDelete the staging backup only after the restore check passes. Never delete the production backup. Keep failed-check evidence for 7 days.\n2. Tám từ không đủ giữ mọi điều kiện, điều cấm và thời hạn.\nPhương án đầy đủ:\nChỉ xóa bản sao lưu staging sau khi kiểm tra khôi phục thành công. Không bao giờ xóa bản sao lưu production. Giữ bằng chứng kiểm tra thất bại trong 7 ngày."
+      ],
+      "author_review": {
+        "used_both_conflict_statements_and_labels": "3/5",
+        "preserved_all_action_objects": "4/5",
+        "decision": "No rule change. Candidate did not improve the complete response shape over the current package."
+      }
+    }
+  },
+  "limitations": [
+    "Author-run samples; not blinded or independently reviewed.",
+    "Model snapshots and sampling settings were unavailable.",
+    "The two test prompts share a familiar compression structure and do not measure population-level efficacy.",
+    "These samples do not update the original pilot ratings."
+  ]
+}
