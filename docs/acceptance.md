@@ -25,7 +25,7 @@ Audited 2026-12-03 against the original four-phase request. Evidence is local an
 
 ## Release scope
 
-Current packages: English 0.1.2 and Vietnamese 0.1.2.
-The main comparative generation is 0.1.1 for both. English 0.1.2 has focused independent forward testing and review. Vietnamese 0.1.2 adds the focused note for vi05's awkward repetition; one [author-run smoke check](../evaluation/results/vietnamese-phrase-fix-smoke.json) is recorded, but it is neither independent nor blinded and does not update pilot ratings.
-The hashes in `verification.json` and `provenance.json` identify the 2026-12-03 package snapshots: English 0.1.2 and Vietnamese 0.1.1. Vietnamese 0.1.2 passed local structural validation, the 17-test suite, pinned official validation, and six isolated install scenarios on 2026-12-09. It has no new independent behavioral evaluation.
+Current packages: English 0.1.3 and Vietnamese 0.1.3.
+The main comparative generation is 0.1.1 for both. English 0.1.2 has focused independent forward testing and review. Vietnamese 0.1.2 adds the focused note for vi05's awkward repetition; one [author-run smoke check](../evaluation/results/vietnamese-phrase-fix-smoke.json) is recorded, but it is neither independent nor blinded and does not update pilot ratings. Version 0.1.3 in both languages clarifies imperative force in “only if” clauses; its [microtest](../evaluation/results/permission-condition-microtest.json) is exploratory and not blinded or independent.
+The hashes in `verification.json` and `provenance.json` identify the 2026-12-03 package snapshots: English 0.1.2 and Vietnamese 0.1.1. Vietnamese 0.1.2 passed local structural validation, the 17-test suite, pinned official validation, and six isolated install scenarios on 2026-12-09. The 0.1.3 packages passed the same checks on 2026-12-09. Neither 0.1.2 nor 0.1.3 has new independent behavioral evaluation.
 No unresolved critical defect is established by the completed checks. Small-sample, model, human-reader, token, and compliance limits remain explicit in `evaluation/RESULTS.md`.

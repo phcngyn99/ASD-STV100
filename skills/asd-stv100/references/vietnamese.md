@@ -32,7 +32,7 @@ Có thể lược chủ ngữ trong một chuỗi bước khi chủ thể không
 - “Đang gửi” không phải “đã gửi thành công”.
 - “Đã chạy” không tự chứng minh “đã chạy thành công”.
 - “Chỉ A mới được B” giới hạn chủ thể; “A chỉ được B” giới hạn hành động.
-- “Chỉ thực hiện A nếu B” làm B thành điều kiện cần. Không suy ra B là điều kiện đủ, cho phép A, hay bắt buộc tự động thực hiện A. Viết “Muốn thực hiện A thì phải có B”, không viết “Có B thì được phép A” nếu chưa xác lập quyền hoặc điều kiện đủ.
+- “Chỉ thực hiện A nếu B” làm B thành điều kiện cần, không phải điều kiện đủ. Với câu mệnh lệnh này, giữ chỉ dẫn gắn với hành động A. Không đổi thành “Nếu B thì thực hiện A” hoặc chỉ viết “Cần có B trước khi thực hiện A”; hai cách này có thể đổi lực của câu. Không suy ra chỉ từ B rằng A được phép hoặc bắt buộc.
 - “Không phải mọi bản ghi đều hợp lệ” không có nghĩa là mọi bản ghi đều không hợp lệ.
 - “Có thể” có thể nói về khả năng xảy ra, năng lực hoặc sự cho phép. Khi nghĩa này ảnh hưởng hành động, nói rõ nghĩa dự kiến.
 

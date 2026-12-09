@@ -7,9 +7,10 @@ It is evidence of specific improvements on these cases, not a population estimat
 
 The main comparison contains 24 prompts and 48 responses: baseline and guided arms for 12 English and 12 Vietnamese cases.
 Guided generation used **asd-ste100 0.1.1** and **asd-stv100 0.1.1**. Exact skill trees and raw artifacts are archived in [results/v0.1.1](results/v0.1.1/).
-Current English **0.1.2** corrects one contradictory necessity/permission example. Its core entrypoint rules are unchanged apart from version metadata.
-Three focused fresh-context outputs and independent review support that correction; the full pilot is not relabeled as 0.1.2 generation.
-Current Vietnamese is **0.1.2**. It adds a focused wording note; the original comparison and ratings remain 0.1.1 evidence.
+Current English **0.1.3** includes the 0.1.2 correction to one contradictory necessity/permission example and clarifies imperative force in “only if” clauses.
+Three focused fresh-context outputs and independent review support the 0.1.2 correction. Five no-guidance controls and five pre-edit guided samples exposed the 0.1.3 gap; five post-edit guided samples retested the wording. All five final guided samples preserved the permission and condition distinction, but one used English for the Vietnamese clauses despite the explicit language request. All five controls used the requested languages. The full pilot is not relabeled as later-version generation.
+Current Vietnamese is **0.1.3**. It retains the focused wording note from 0.1.2 and clarifies imperative force in “only if” clauses. The original comparison and ratings remain 0.1.1 evidence.
+The 0.1.3 microtest is [recorded separately](results/permission-condition-microtest.json). It is author-reviewed, not blinded, and does not update pilot scores.
 
 See [provenance.json](results/provenance.json) for dispatch instructions, loaded references, raw artifact hashes, version scope, and unavailable runtime settings.
 Exact provider model snapshots, sampling parameters, and billed token usage were not exposed in the collection artifacts.
@@ -33,7 +34,7 @@ Baseline competence on logic, payloads, and many technical concepts was already 
 Judges recorded zero critical guided cases in the 0.1.1 main comparison. They recorded two critical English baseline cases and one Vietnamese baseline case.
 These labels include missing operational constraints; a bare refusal is not equivalent to affirmative unsafe execution advice.
 The original eight-case holdout subset showed parity: 4/4 complete cases in every language/arm cell.
-It has since been inspected and is now regression evidence. No untouched-holdout claim is made for English 0.1.2.
+It has since been inspected and is now regression evidence. No untouched-holdout claim is made for English 0.1.2 or 0.1.3.
 
 Quality dimensions use 0–2 ordinal ratings. Means are descriptive summaries, not validated psychometric measurements.
 
@@ -48,7 +49,8 @@ Quality dimensions use 0–2 ordinal ratings. Means are descriptive summaries, n
 | Conciseness | 2.000 | 2.000 | 2.000 | 1.917 |
 
 Vietnamese vi05 retained meaning but had awkward repetition and extra explanation. This minor naturalness/conciseness regression remains visible in the raw response and scores.
-Version 0.1.2 adds a focused Vietnamese wording note for the observed repetition. One author-run vi05 smoke check is recorded in [vietnamese-phrase-fix-smoke.json](results/vietnamese-phrase-fix-smoke.json); it is neither independent nor blinded and is excluded from pilot ratings and aggregate scores. Original pilot ratings remain tied to version 0.1.1 and do not measure this revision. Broader language changes still need stronger evidence, such as native-speaker review.
+Version 0.1.2 adds a focused Vietnamese wording note for the observed repetition. One author-run vi05 smoke check is recorded in [vietnamese-phrase-fix-smoke.json](results/vietnamese-phrase-fix-smoke.json); it is neither independent nor blinded and is excluded from pilot ratings and aggregate scores.
+Version 0.1.3 clarifies imperative force in “only if” clauses. The [permission-condition microtest](results/permission-condition-microtest.json) records five post-edit samples after the core rule change, five final samples after the example wording change, and five pre-edit control and guided samples. One final sample used English for Vietnamese clauses despite the explicit language request. This is an exploratory, author-reviewed check, not a blinded or independent evaluation. Original pilot ratings remain tied to version 0.1.1 and do not measure versions 0.1.2 or 0.1.3. Broader Vietnamese language changes still need stronger evidence, such as native-speaker review.
 
 ## Independent recipient reconstruction
 
@@ -114,7 +116,8 @@ The English 0.1.2 and Vietnamese 0.1.1 packages passed these checks at the recor
 - Official `skills-ref` 0.1.0 from commit `83021e2be457a9b6679148719c1f6074f0ad975e`.
 - The full 17-test suite, including missing references, escaping dependencies, changed inputs, stale ratings, and incomplete reader answers.
 
-After the Vietnamese 0.1.2 wording update, both current packages passed local validation, the 17-test suite, and pinned official `skills-ref` 0.1.0 validation on 2026-12-09. Six isolated `skills@1.10.0` install scenarios also passed that day. No independent behavioral evaluation was run; one non-independent author smoke check is recorded separately.
+After the Vietnamese 0.1.2 wording update, both 0.1.2 packages passed local validation, the 17-test suite, pinned official `skills-ref` 0.1.0 validation, and six isolated `skills@1.10.0` install scenarios on 2026-12-09.
+The 0.1.3 packages passed local validation, the 17-test suite, pinned official `skills-ref` 0.1.0 validation, and six isolated `skills@1.10.0` install scenarios on 2026-12-09. Their exploratory behavioral microtest is not independent or blinded.
 
 Six isolated `npx skills@1.10.0` checks passed under Node v24.21.0: discovery, English-only, Vietnamese-only, direct-folder, both agent targets, and default mode.
 Every installed package file matched its source. All projects were temporary; CLI telemetry was disabled.
@@ -127,7 +130,7 @@ See [installation.json](results/installation.json) and [verification.json](resul
 - One blinded judge per language. A previous judge missed a semantic defect; human and multi-judge audits remain valuable.
 - Agent readers answered structured choices. No native-speaker human comprehension, accessibility, regional Vietnamese, or domain-expertise study was run.
 - The original holdouts are now known. Novel future claims require new held-out cases.
-- English 0.1.2 has focused correction evidence plus unchanged-rule evidence from 0.1.1, not a fresh full-corpus or novel-holdout run.
+- English 0.1.3 has focused correction evidence plus unchanged-rule evidence from 0.1.1, not a fresh full-corpus or novel-holdout run. Its exploratory microtest has five samples per condition and was author-reviewed.
 - Long-session state, complex real deployments, and live host auto-selection remain untested.
 - No official approved vocabulary or full compliance checker is included. Neither skill certifies ASD-STE100 compliance.
 - Vietnamese is an independent project adaptation, not a recognized standard or an official translation.

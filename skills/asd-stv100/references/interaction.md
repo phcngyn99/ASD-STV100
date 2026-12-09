@@ -11,7 +11,7 @@ A user may speak informally, omit articles, or use mixed languages. Do not deman
 
 ## I2 — Preserve logical force (MUST)
 
-- “A only if B” means B is necessary for A. It does not say that B is sufficient, grants permission for A, or requires A. State “B is required before A”; avoid “B allows A” unless sufficiency or authorization is independently established.
+- “A only if B” means B is necessary for A, not sufficient. In an imperative such as “Do A only if B,” keep the directive attached to A. Do not change it to “If B, do A” or reduce it to “B is required before A”; either change can alter the directive's force. Do not infer from B alone that A is permitted or required.
 - “If B, do A” directs A when B holds. Do not weaken it to mere permission.
 - Keep AND, inclusive OR, exclusive OR, NOT, comparisons, and parentheses distinct. Ask when the original distinction is unresolved and consequential.
 - “Not all items pass” does not mean “all items fail.” It also does not establish that any item passes.
