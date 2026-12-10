@@ -3,6 +3,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import plugin, { buildBootstrap } from '../.opencode/plugins/asdstv100.js';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 
 const BOOT = buildBootstrap();
 
@@ -207,4 +210,71 @@ test('one rejecting registration does not stop the other shapes', async () => {
     },
   });
   assert.deepEqual(registered.sort(), ['compaction', 'generate']);
+});
+
+// --- skill registration ---
+
+function fixtureSkill(dir, id, body) {
+  const skillDir = path.join(dir, id);
+  fs.mkdirSync(skillDir, { recursive: true });
+  fs.writeFileSync(path.join(skillDir, 'SKILL.md'), body);
+  return skillDir;
+}
+
+test('collectSkills reads id, name, description and content from frontmatter', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'asd-skills-'));
+  fixtureSkill(dir, 'demo-skill', '---\nname: Demo Skill\ndescription: Use when demonstrating.\n---\n\nBody text here.\n');
+  const skills = collectSkills(dir);
+  assert.equal(skills.length, 1);
+  assert.equal(skills[0].id, 'demo-skill');
+  assert.equal(skills[0].name, 'Demo Skill');
+  assert.equal(skills[0].description, 'Use when demonstrating.');
+  assert.match(skills[0].content, /Body text here\./);
+  assert.ok(!skills[0].content.includes('name: Demo Skill'), 'frontmatter stripped from content');
+  assert.ok(skills[0].path.endsWith(path.join('demo-skill', 'SKILL.md')));
+});
+
+test('collectSkills skips a malformed skill without throwing', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'asd-skills-'));
+  fixtureSkill(dir, 'good', '---\nname: Good\ndescription: Fine.\n---\nBody.\n');
+  fixtureSkill(dir, 'bad', 'no frontmatter at all\n');
+  const skills = collectSkills(dir);
+  assert.deepEqual(skills.map((s) => s.id), ['good']);
+});
+
+test('the plugin registers the four repo skills with the host', async () => {
+  const added = [];
+  await plugin.setup({
+    skill: { transform: async (fn) => fn({ add: (s) => added.push(s) }) },
+    session: { hook: () => {} },
+  });
+  const ids = added.map((s) => s.id).sort();
+  assert.deepEqual(ids, ['asd-ste100', 'asd-stv100', 'tldr', 'vfc']);
+  for (const s of added) {
+    assert.ok(s.description && s.description.length > 20, `${s.id} carries a description`);
+    assert.ok(s.content.length > 50, `${s.id} carries content`);
+  }
+});
+
+test('one rejected skill does not stop the others', async () => {
+  const added = [];
+  await plugin.setup({
+    skill: {
+      transform: async (fn) =>
+        fn({
+          add: (s) => {
+            if (s.id === 'tldr') throw new Error('host exploded');
+            added.push(s.id);
+          },
+        }),
+    },
+    session: { hook: () => {} },
+  });
+  assert.deepEqual(added.sort(), ['asd-ste100', 'asd-stv100', 'vfc']);
+});
+
+test('a missing skill domain does not disable the nudge hooks', async () => {
+  const hooks = [];
+  await plugin.setup({ session: { hook: (name, fn) => hooks.push(name) } });
+  assert.deepEqual(hooks.sort(), ['compaction', 'context', 'generate']);
 });
