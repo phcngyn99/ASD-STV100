@@ -61,6 +61,7 @@ function cacheChildSession(sessionID, isChild) {
 
 async function isChildSession(client, sessionID) {
   if (!sessionID) return false;
+  if (!client || typeof client.session?.get !== 'function') return false;
   const known = isChildSessionCached(sessionID);
   if (known !== null) return known;
   let isChild = false;
@@ -80,20 +81,25 @@ async function isChildSession(client, sessionID) {
 export const plugin = {
   id: 'asd-skills',
   async setup(ctx) {
-    const client = ctx?.client;
-    await ctx.session.hook('context', async (input, output) => {
-      try {
-        const system = output?.system ?? input?.system;
-        if (!Array.isArray(system)) return;
-        const first = system[0];
-        const firstText = typeof first === 'string' ? first : first?.text ?? '';
-        if (firstText.includes(MARKER_OPEN) && firstText.includes(MARKER_CLOSE)) return;
-        if (await isChildSession(client, input?.sessionID)) return;
-        system.push({ type: 'text', text: buildBootstrap() });
-      } catch (error) {
-        console.error('[asd-skills] injection failed, skipping:', error?.message ?? error);
-      }
-    });
+    if (!ctx || !ctx.session || typeof ctx.session.hook !== 'function') return;
+    const client = ctx.client;
+    try {
+      await ctx.session.hook('context', async (input, output) => {
+        try {
+          const system = output?.system ?? input?.system;
+          if (!Array.isArray(system)) return;
+          const first = system[0];
+          const firstText = typeof first === 'string' ? first : first?.text ?? '';
+          if (firstText.includes(MARKER_OPEN) && firstText.includes(MARKER_CLOSE)) return;
+          if (await isChildSession(client, input?.sessionID)) return;
+          system.push({ type: 'text', text: buildBootstrap() });
+        } catch (error) {
+          console.error('[asd-skills] injection failed, skipping:', error?.message ?? error);
+        }
+      });
+    } catch (error) {
+      console.error('[asd-skills] hook registration failed, plugin stays inert:', error?.message ?? error);
+    }
   },
 };
 
