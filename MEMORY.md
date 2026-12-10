@@ -4,7 +4,8 @@
   - [x] 1. Content test, TDD
   - [x] 2. Nudge text
   - [x] 3. Version 0.2.1 + docs
-  - [ ] 4. Battery + harness + release + install
+  - [x] 4. Battery + harness
+  - [ ] 5. Release v0.2.1 + install (global pin update) — after merge and gate
 
 - 2026-12-10: Started CI + GitHub releases workflow — design at `docs/superpowers/design/2026-12-10-ci-release.md`, plan at `docs/superpowers/plans/2026-12-10-ci-release.md`, branch `feature/ci-release` in worktree `.worktrees/ci-release` (from synced `develop`).
   - [x] 1. Privacy gate script, TDD (`scripts/check_privacy.py`)
