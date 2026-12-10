@@ -2,7 +2,7 @@
 name: tldr
 description: Give a short read or TL;DR when the user asks for a quick takeaway or essentials-only answer. Preserve complete meaning and exact output requirements.
 metadata:
-  version: "0.2.6"
+  version: "0.2.7"
 ---
 
 # TL;DR: Essential information in ten seconds
@@ -11,6 +11,7 @@ metadata:
 
 ```
 <lead>
+              ← nothing between the lead and the table — no blank line with text, no sentence
 <the small table, or the labeled sketch>
 - <bullet>
 - <bullet>
