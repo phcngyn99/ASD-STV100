@@ -5,4 +5,4 @@
   - [x] 2. CI workflow (`.github/workflows/ci.yml`)
   - [x] 3. Release workflow (`.github/workflows/release.yml`)
   - [x] 4. Docs (README section, decisions entry)
-  - [ ] 5. Verify battery + CI green + rc-tag release exercise + merge
+  - [x] 5. Verify battery + CI green + rc-tag release exercise + merge
