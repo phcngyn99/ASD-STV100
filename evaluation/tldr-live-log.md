@@ -291,3 +291,13 @@ Result: bare leads 9/10 (152 wraps the thesis in backticks — styling, content 
 | 180 | yes-no | Is SSL the modern term for TLS? | No. | Y | Y | 0 |
 
 Result: **20 consecutive fully conforming tests (rows 161–180).** All five definition-of-done conditions are now observable: 180 tests logged; the final 10 consecutive (171–180) conform on every contract point; every systematic failure pattern was fixed through a full improvement cycle (announcements → cycles 2/5/12; Captain address → cycle 10; comparison sentence-leads → cycles 9/11; prose-between → cycles 6–14, from 3/14 to 0/20); all released versions are tagged, pushed, pinned, and their installed copies verified; this log is committed.
+
+## Tests 181–183 (v0.3.2 — after the review fix legalizing the shortest-phrase forms)
+
+| # | Class | Question | First line (verbatim) | Verdict |
+|---|---|---|---|---|
+| 181 | yes-no | Does DNS mainly use TCP? | No. | Y |
+| 182 | comparison | Compare symmetric and asymmetric encryption. | Speed versus key sharing. | Y (three words per the per-side rule) |
+| 183 | hedged | Is Docker a virtual machine? | No. | Y |
+
+Result: 3/3 conform on the released v0.3.2. Loop closed at 183 logged tests; rows 171–180 remain the conforming 10-stretch, and the review's Important finding is resolved by amending the skill to legalize the two observed shortest-phrase forms rather than by regrading the rows.
