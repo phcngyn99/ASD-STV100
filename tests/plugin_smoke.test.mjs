@@ -222,7 +222,7 @@ function fixtureSkill(dir, id, body) {
 }
 
 test('collectSkills reads id, name, description and content from frontmatter', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'asd-skills-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'asdstv100-'));
   fixtureSkill(dir, 'demo-skill', '---\nname: Demo Skill\ndescription: Use when demonstrating.\n---\n\nBody text here.\n');
   const skills = collectSkills(dir);
   assert.equal(skills.length, 1);
@@ -235,7 +235,7 @@ test('collectSkills reads id, name, description and content from frontmatter', (
 });
 
 test('collectSkills skips a malformed skill without throwing', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'asd-skills-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'asdstv100-'));
   fixtureSkill(dir, 'good', '---\nname: Good\ndescription: Fine.\n---\nBody.\n');
   fixtureSkill(dir, 'bad', 'no frontmatter at all\n');
   const skills = collectSkills(dir);

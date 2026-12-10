@@ -4,7 +4,7 @@
   - [x] 1. Mechanical rename (package, file, id, imports, CI, README)
   - [x] 2. Skill registration tests, TDD
   - [x] 3. Implement registration (collectSkills + contained transform)
-  - [ ] 4. Docs
+  - [x] 4. Docs
   - [ ] 5. Battery + harness + release v0.2.0 + global install (config: asdstv100 pinned; ashleycode trio as directory)
 
 - 2026-12-10: Started CI + GitHub releases workflow — design at `docs/superpowers/design/2026-12-10-ci-release.md`, plan at `docs/superpowers/plans/2026-12-10-ci-release.md`, branch `feature/ci-release` in worktree `.worktrees/ci-release` (from synced `develop`).
