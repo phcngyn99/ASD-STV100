@@ -14,29 +14,38 @@ They do not require users to write controlled language.
 ## Install one or more
 
 Requires Node.js >=22.20.0 for the pinned installer. The installed skills themselves require no runtime dependencies or network access.
+Two install scopes are available:
+
+- **Project install** — the skills are available only in the project where you run the command, from that project's `.agents/skills/` directory.
+- **Global install** — add `-g` to install user-level into `~/.agents/skills/`, available to the chosen host in every project.
+
 Run these commands **from the project where you want the skills installed**, using this repository's absolute path as the source.
 
 ```sh
 source_dir=<project-root>
 
+# Option A — project install, all four skills, OpenCode.
+npx --yes --registry=https://registry.npmjs.org skills@1.10.0 add "$source_dir" --skill '*' --agent opencode --copy --yes
+
+# Option B — global install, all four skills, OpenCode (available in every project).
+npx --yes --registry=https://registry.npmjs.org skills@1.10.0 add "$source_dir" --skill '*' --agent opencode --copy -g --yes
+
 # List the four available skills.
 npx --yes --registry=https://registry.npmjs.org skills@1.10.0 add "$source_dir" --list
 
-# English only, for Codex in the current project.
+# Single skill, project install, for Codex.
 npx --yes --registry=https://registry.npmjs.org skills@1.10.0 add "$source_dir" --skill asd-ste100 --agent codex --copy --yes
 
-# Vietnamese only, for OpenCode in the current project.
-npx --yes --registry=https://registry.npmjs.org skills@1.10.0 add "$source_dir" --skill asd-stv100 --agent opencode --copy --yes
+# Single skill, project install, for Claude Code.
+npx --yes --registry=https://registry.npmjs.org skills@1.10.0 add "$source_dir" --skill asd-stv100 --agent claude-code --copy --yes
 
 # All four skills for Codex and Claude Code.
 npx --yes --registry=https://registry.npmjs.org skills@1.10.0 add "$source_dir" --skill asd-ste100 asd-stv100 in10s vfc --agent codex claude-code --copy --yes
-
-# All four skills for OpenCode. OpenCode reads the universal .agents/skills/ directory this installer writes.
-npx --yes --registry=https://registry.npmjs.org skills@1.10.0 add "$source_dir" --skill '*' --agent opencode --copy --yes
 ```
 
 Replace `source_dir` if you move the repository. The explicit registry avoids inheriting an unrelated private registry.
-These are project installs. No global installation or external publication has been performed.
+Copy installs are snapshots: rerun the appropriate install command after updating this source.
+No external publication to a package registry has been performed.
 Copy installs are snapshots: rerun the appropriate install command after updating this source.
 
 For another compatible host, copy just the desired folder from `skills/` into that host's documented skill directory.
@@ -87,6 +96,7 @@ See [results and limitations](evaluation/RESULTS.md), [raw evidence](evaluation/
 
 English 0.1.4 and Vietnamese 0.1.4 passed the pinned official `skills-ref` validator. English 0.1.9 and Vietnamese 0.1.8 passed local structural validation, the test suite, and six offline `npx skills@1.10.0` install scenarios at their release. On 2026-12-10 all four packages — English 0.1.11, Vietnamese 0.1.9, in10s 0.1.1, vfc 0.1.1 — passed the pinned official validator, local structural validation, the 26-test suite, and seven `npx skills@1.10.0` install scenarios with content equality; the new seventh scenario installs all four packages to OpenCode in copy mode.
 The scenarios checked discovery, separate installs, a direct-folder install, combined installs, and OpenCode installation.
+A global (`-g`) OpenCode install of all four packages was separately verified byte-identical to source on 2026-12-10.
 The tested default mode copied files; no symlink behavior is claimed.
 
 ## Reproduce checks
