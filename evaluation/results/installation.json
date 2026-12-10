@@ -5,7 +5,7 @@
   "source_skill_hashes": {
     "asd-ste100": "cd2a79d4ba369b422380d86d3ad10b1eb4447ec81566b4efb4f70edd0b18b6fb",
     "asd-stv100": "781794cd6a2a3cb59535bc17147aa0dcb168e70742aadb02e6d436892e3e5586",
-    "in10s": "722ca1cb838191e7a2b0ab7340a18f4980e66fb5a03a7a0b28c0fb3867450970",
+    "tldr": "7f1bcdf959768afba40938e82e632a1dcb9e94026d8649d019b5f844544b33c4",
     "vfc": "9c246e9ad95a5e273a56d499023bad969f098b4650cd81939dc1cb6496a8277e"
   },
   "checks": [
@@ -22,7 +22,7 @@
         "<project-root>",
         "--list"
       ],
-      "output": "\n│\n●  \u001b[46m\u001b[30m\u001b[1m opencode \u001b[22m\u001b[39m\u001b[49m Agent detected — installing non-interactively\n\u001b[?25l│\n◇  Source: <project-root>\n\u001b[?25h\u001b[?25l│\n◇  Local path validated\n\u001b[?25h\u001b[?25l│\n◇  Found \u001b[32m4\u001b[39m skills\n\u001b[?25h\n│\n◇  \u001b[1mAvailable Skills\u001b[22m\n│\n│    \u001b[36masd-ste100\u001b[39m\n│\n│      \u001b[2mUse when English human–AI communication needs precise intent, terminology, requirements, explanations, troubleshooting, or actionable instructions, or when the user requests Simplified Technical English. Not an official compliance checker.\u001b[22m\n│\n│    \u001b[36masd-stv100\u001b[39m\n│\n│      \u001b[2mUse when Vietnamese human–AI communication needs precise intent, terminology, requirements, explanations, troubleshooting, or actionable instructions, including mixed Vietnamese–English technical discussion. Unofficial Vietnamese adaptation, not an ASD standard.\u001b[22m\n│\n│    \u001b[36min10s\u001b[39m\n│\n│      \u001b[2mGive a short read or TL;DR when the user asks for a quick takeaway or essentials-only answer. Preserve complete meaning and exact output requirements.\u001b[22m\n│\n│    \u001b[36mvfc\u001b[39m\n│\n│      \u001b[2mUse when a substantive explanation, comparison, or troubleshooting request benefits from visual structure or stepwise progression. Preserve simple answers and exact output formats.\u001b[22m\n\n│\n└  Use --skill <name> to install specific skills\n\n",
+      "output": "\n│\n●  \u001b[46m\u001b[30m\u001b[1m opencode \u001b[22m\u001b[39m\u001b[49m Agent detected — installing non-interactively\n\u001b[?25l│\n◇  Source: <project-root>\n\u001b[?25h\u001b[?25l│\n◇  Local path validated\n\u001b[?25h\u001b[?25l│\n◇  Found \u001b[32m4\u001b[39m skills\n\u001b[?25h\n│\n◇  \u001b[1mAvailable Skills\u001b[22m\n│\n│    \u001b[36masd-ste100\u001b[39m\n│\n│      \u001b[2mUse when English human–AI communication needs precise intent, terminology, requirements, explanations, troubleshooting, or actionable instructions, or when the user requests Simplified Technical English. Not an official compliance checker.\u001b[22m\n│\n│    \u001b[36masd-stv100\u001b[39m\n│\n│      \u001b[2mUse when Vietnamese human–AI communication needs precise intent, terminology, requirements, explanations, troubleshooting, or actionable instructions, including mixed Vietnamese–English technical discussion. Unofficial Vietnamese adaptation, not an ASD standard.\u001b[22m\n│\n│    \u001b[36mtldr\u001b[39m\n│\n│      \u001b[2mGive a short read or TL;DR when the user asks for a quick takeaway or essentials-only answer. Preserve complete meaning and exact output requirements.\u001b[22m\n│\n│    \u001b[36mvfc\u001b[39m\n│\n│      \u001b[2mUse when a substantive explanation, comparison, or troubleshooting request benefits from visual structure or stepwise progression. Preserve simple answers and exact output formats.\u001b[22m\n\n│\n└  Use --skill <name> to install specific skills\n\n",
       "passed": true
     },
     {
@@ -121,7 +121,7 @@
         "--skill",
         "asd-ste100",
         "asd-stv100",
-        "in10s",
+        "tldr",
         "vfc",
         "--agent",
         "codex",
@@ -129,22 +129,22 @@
         "--copy",
         "--yes"
       ],
-      "output": "\n│\n●  \u001b[46m\u001b[30m\u001b[1m opencode \u001b[22m\u001b[39m\u001b[49m Agent detected — installing non-interactively\n\u001b[?25l│\n◇  Source: <project-root>\n\u001b[?25h\u001b[?25l│\n◇  Local path validated\n\u001b[?25h\u001b[?25l│\n◇  Found \u001b[32m4\u001b[39m skills\n\u001b[?25h│\n●  Selected 4 skills: \u001b[36masd-ste100\u001b[39m, \u001b[36masd-stv100\u001b[39m, \u001b[36min10s\u001b[39m, \u001b[36mvfc\u001b[39m\n\n│\n◇  Installation Summary ────────╮\n│                               │\n│  \u001b[36m./.agents/skills/asd-ste100\u001b[39m  │\n│    \u001b[32muniversal:\u001b[39m Codex           │\n│    \u001b[2mcopy →\u001b[22m Claude Code         │\n│                               │\n│  \u001b[36m./.agents/skills/asd-stv100\u001b[39m  │\n│    \u001b[32muniversal:\u001b[39m Codex           │\n│    \u001b[2mcopy →\u001b[22m Claude Code         │\n│                               │\n│  \u001b[36m./.agents/skills/in10s\u001b[39m       │\n│    \u001b[32muniversal:\u001b[39m Codex           │\n│    \u001b[2mcopy →\u001b[22m Claude Code         │\n│                               │\n│  \u001b[36m./.agents/skills/vfc\u001b[39m         │\n│    \u001b[32muniversal:\u001b[39m Codex           │\n│    \u001b[2mcopy →\u001b[22m Claude Code         │\n│                               │\n├───────────────────────────────╯\n\u001b[?25l│\n◇  Installation complete\n\u001b[?25h\n│\n◇  \u001b[32mInstalled 4 skills\u001b[39m ──────────────╮\n│                                   │\n│  \u001b[32m✓\u001b[39m asd-ste100 \u001b[2m(copied)\u001b[22m            │\n│    \u001b[2m→\u001b[22m ./.agents/skills/asd-ste100  │\n│    \u001b[2m→\u001b[22m ./.claude/skills/asd-ste100  │\n│  \u001b[32m✓\u001b[39m asd-stv100 \u001b[2m(copied)\u001b[22m            │\n│    \u001b[2m→\u001b[22m ./.agents/skills/asd-stv100  │\n│    \u001b[2m→\u001b[22m ./.claude/skills/asd-stv100  │\n│  \u001b[32m✓\u001b[39m in10s \u001b[2m(copied)\u001b[22m                 │\n│    \u001b[2m→\u001b[22m ./.agents/skills/in10s       │\n│    \u001b[2m→\u001b[22m ./.claude/skills/in10s       │\n│  \u001b[32m✓\u001b[39m vfc \u001b[2m(copied)\u001b[22m                   │\n│    \u001b[2m→\u001b[22m ./.agents/skills/vfc         │\n│    \u001b[2m→\u001b[22m ./.claude/skills/vfc         │\n│                                   │\n├───────────────────────────────────╯\n\n│\n└  \u001b[32mDone!\u001b[39m\u001b[2m  Review skills before use; they run with full agent permissions.\u001b[22m\n\n",
+      "output": "\n│\n●  \u001b[46m\u001b[30m\u001b[1m opencode \u001b[22m\u001b[39m\u001b[49m Agent detected — installing non-interactively\n\u001b[?25l│\n◇  Source: <project-root>\n\u001b[?25h\u001b[?25l│\n◇  Local path validated\n\u001b[?25h\u001b[?25l│\n◇  Found \u001b[32m4\u001b[39m skills\n\u001b[?25h│\n●  Selected 4 skills: \u001b[36masd-ste100\u001b[39m, \u001b[36masd-stv100\u001b[39m, \u001b[36mtldr\u001b[39m, \u001b[36mvfc\u001b[39m\n\n│\n◇  Installation Summary ────────╮\n│                               │\n│  \u001b[36m./.agents/skills/asd-ste100\u001b[39m  │\n│    \u001b[32muniversal:\u001b[39m Codex           │\n│    \u001b[2mcopy →\u001b[22m Claude Code         │\n│                               │\n│  \u001b[36m./.agents/skills/asd-stv100\u001b[39m  │\n│    \u001b[32muniversal:\u001b[39m Codex           │\n│    \u001b[2mcopy →\u001b[22m Claude Code         │\n│                               │\n│  \u001b[36m./.agents/skills/tldr\u001b[39m        │\n│    \u001b[32muniversal:\u001b[39m Codex           │\n│    \u001b[2mcopy →\u001b[22m Claude Code         │\n│                               │\n│  \u001b[36m./.agents/skills/vfc\u001b[39m         │\n│    \u001b[32muniversal:\u001b[39m Codex           │\n│    \u001b[2mcopy →\u001b[22m Claude Code         │\n│                               │\n├───────────────────────────────╯\n\u001b[?25l│\n◇  Installation complete\n\u001b[?25h\n│\n◇  \u001b[32mInstalled 4 skills\u001b[39m ──────────────╮\n│                                   │\n│  \u001b[32m✓\u001b[39m asd-ste100 \u001b[2m(copied)\u001b[22m            │\n│    \u001b[2m→\u001b[22m ./.agents/skills/asd-ste100  │\n│    \u001b[2m→\u001b[22m ./.claude/skills/asd-ste100  │\n│  \u001b[32m✓\u001b[39m asd-stv100 \u001b[2m(copied)\u001b[22m            │\n│    \u001b[2m→\u001b[22m ./.agents/skills/asd-stv100  │\n│    \u001b[2m→\u001b[22m ./.claude/skills/asd-stv100  │\n│  \u001b[32m✓\u001b[39m tldr \u001b[2m(copied)\u001b[22m                  │\n│    \u001b[2m→\u001b[22m ./.agents/skills/tldr        │\n│    \u001b[2m→\u001b[22m ./.claude/skills/tldr        │\n│  \u001b[32m✓\u001b[39m vfc \u001b[2m(copied)\u001b[22m                   │\n│    \u001b[2m→\u001b[22m ./.agents/skills/vfc         │\n│    \u001b[2m→\u001b[22m ./.claude/skills/vfc         │\n│                                   │\n├───────────────────────────────────╯\n\n│\n└  \u001b[32mDone!\u001b[39m\u001b[2m  Review skills before use; they run with full agent permissions.\u001b[22m\n\n",
       "installed_paths": [
         ".claude/skills/asd-ste100",
         ".claude/skills/asd-stv100",
         ".claude/skills/vfc",
-        ".claude/skills/in10s",
+        ".claude/skills/tldr",
         ".agents/skills/asd-ste100",
         ".agents/skills/asd-stv100",
         ".agents/skills/vfc",
-        ".agents/skills/in10s"
+        ".agents/skills/tldr"
       ],
       "installed_skill_hashes": {
         "asd-ste100": "cd2a79d4ba369b422380d86d3ad10b1eb4447ec81566b4efb4f70edd0b18b6fb",
         "asd-stv100": "781794cd6a2a3cb59535bc17147aa0dcb168e70742aadb02e6d436892e3e5586",
         "vfc": "9c246e9ad95a5e273a56d499023bad969f098b4650cd81939dc1cb6496a8277e",
-        "in10s": "722ca1cb838191e7a2b0ab7340a18f4980e66fb5a03a7a0b28c0fb3867450970"
+        "tldr": "7f1bcdf959768afba40938e82e632a1dcb9e94026d8649d019b5f844544b33c4"
       },
       "passed": true,
       "symlink_paths": []
@@ -163,24 +163,24 @@
         "--skill",
         "asd-ste100",
         "asd-stv100",
-        "in10s",
+        "tldr",
         "vfc",
         "--agent",
         "claude-code",
         "--yes"
       ],
-      "output": "\n│\n●  \u001b[46m\u001b[30m\u001b[1m opencode \u001b[22m\u001b[39m\u001b[49m Agent detected — installing non-interactively\n\u001b[?25l│\n◇  Source: <project-root>\n\u001b[?25h\u001b[?25l│\n◇  Local path validated\n\u001b[?25h\u001b[?25l│\n◇  Found \u001b[32m4\u001b[39m skills\n\u001b[?25h│\n●  Selected 4 skills: \u001b[36masd-ste100\u001b[39m, \u001b[36masd-stv100\u001b[39m, \u001b[36min10s\u001b[39m, \u001b[36mvfc\u001b[39m\n\n│\n◇  Installation Summary ────────╮\n│                               │\n│  \u001b[36m./.agents/skills/asd-ste100\u001b[39m  │\n│    \u001b[2mcopy →\u001b[22m Claude Code         │\n│                               │\n│  \u001b[36m./.agents/skills/asd-stv100\u001b[39m  │\n│    \u001b[2mcopy →\u001b[22m Claude Code         │\n│                               │\n│  \u001b[36m./.agents/skills/in10s\u001b[39m       │\n│    \u001b[2mcopy →\u001b[22m Claude Code         │\n│                               │\n│  \u001b[36m./.agents/skills/vfc\u001b[39m         │\n│    \u001b[2mcopy →\u001b[22m Claude Code         │\n│                               │\n├───────────────────────────────╯\n\u001b[?25l│\n◇  Installation complete\n\u001b[?25h\n│\n◇  \u001b[32mInstalled 4 skills\u001b[39m ──────────────╮\n│                                   │\n│  \u001b[32m✓\u001b[39m asd-ste100 \u001b[2m(copied)\u001b[22m            │\n│    \u001b[2m→\u001b[22m ./.claude/skills/asd-ste100  │\n│  \u001b[32m✓\u001b[39m asd-stv100 \u001b[2m(copied)\u001b[22m            │\n│    \u001b[2m→\u001b[22m ./.claude/skills/asd-stv100  │\n│  \u001b[32m✓\u001b[39m in10s \u001b[2m(copied)\u001b[22m                 │\n│    \u001b[2m→\u001b[22m ./.claude/skills/in10s       │\n│  \u001b[32m✓\u001b[39m vfc \u001b[2m(copied)\u001b[22m                   │\n│    \u001b[2m→\u001b[22m ./.claude/skills/vfc         │\n│                                   │\n├───────────────────────────────────╯\n\n│\n└  \u001b[32mDone!\u001b[39m\u001b[2m  Review skills before use; they run with full agent permissions.\u001b[22m\n\n",
+      "output": "\n│\n●  \u001b[46m\u001b[30m\u001b[1m opencode \u001b[22m\u001b[39m\u001b[49m Agent detected — installing non-interactively\n\u001b[?25l│\n◇  Source: <project-root>\n\u001b[?25h\u001b[?25l│\n◇  Local path validated\n\u001b[?25h\u001b[?25l│\n◇  Found \u001b[32m4\u001b[39m skills\n\u001b[?25h│\n●  Selected 4 skills: \u001b[36masd-ste100\u001b[39m, \u001b[36masd-stv100\u001b[39m, \u001b[36mtldr\u001b[39m, \u001b[36mvfc\u001b[39m\n\n│\n◇  Installation Summary ────────╮\n│                               │\n│  \u001b[36m./.agents/skills/asd-ste100\u001b[39m  │\n│    \u001b[2mcopy →\u001b[22m Claude Code         │\n│                               │\n│  \u001b[36m./.agents/skills/asd-stv100\u001b[39m  │\n│    \u001b[2mcopy →\u001b[22m Claude Code         │\n│                               │\n│  \u001b[36m./.agents/skills/tldr\u001b[39m        │\n│    \u001b[2mcopy →\u001b[22m Claude Code         │\n│                               │\n│  \u001b[36m./.agents/skills/vfc\u001b[39m         │\n│    \u001b[2mcopy →\u001b[22m Claude Code         │\n│                               │\n├───────────────────────────────╯\n\u001b[?25l│\n◇  Installation complete\n\u001b[?25h\n│\n◇  \u001b[32mInstalled 4 skills\u001b[39m ──────────────╮\n│                                   │\n│  \u001b[32m✓\u001b[39m asd-ste100 \u001b[2m(copied)\u001b[22m            │\n│    \u001b[2m→\u001b[22m ./.claude/skills/asd-ste100  │\n│  \u001b[32m✓\u001b[39m asd-stv100 \u001b[2m(copied)\u001b[22m            │\n│    \u001b[2m→\u001b[22m ./.claude/skills/asd-stv100  │\n│  \u001b[32m✓\u001b[39m tldr \u001b[2m(copied)\u001b[22m                  │\n│    \u001b[2m→\u001b[22m ./.claude/skills/tldr        │\n│  \u001b[32m✓\u001b[39m vfc \u001b[2m(copied)\u001b[22m                   │\n│    \u001b[2m→\u001b[22m ./.claude/skills/vfc         │\n│                                   │\n├───────────────────────────────────╯\n\n│\n└  \u001b[32mDone!\u001b[39m\u001b[2m  Review skills before use; they run with full agent permissions.\u001b[22m\n\n",
       "installed_paths": [
         ".claude/skills/asd-ste100",
         ".claude/skills/asd-stv100",
         ".claude/skills/vfc",
-        ".claude/skills/in10s"
+        ".claude/skills/tldr"
       ],
       "installed_skill_hashes": {
         "asd-ste100": "cd2a79d4ba369b422380d86d3ad10b1eb4447ec81566b4efb4f70edd0b18b6fb",
         "asd-stv100": "781794cd6a2a3cb59535bc17147aa0dcb168e70742aadb02e6d436892e3e5586",
         "vfc": "9c246e9ad95a5e273a56d499023bad969f098b4650cd81939dc1cb6496a8277e",
-        "in10s": "722ca1cb838191e7a2b0ab7340a18f4980e66fb5a03a7a0b28c0fb3867450970"
+        "tldr": "7f1bcdf959768afba40938e82e632a1dcb9e94026d8649d019b5f844544b33c4"
       },
       "passed": true,
       "symlink_paths": []
@@ -199,25 +199,25 @@
         "--skill",
         "asd-ste100",
         "asd-stv100",
-        "in10s",
+        "tldr",
         "vfc",
         "--agent",
         "opencode",
         "--copy",
         "--yes"
       ],
-      "output": "\n│\n●  \u001b[46m\u001b[30m\u001b[1m opencode \u001b[22m\u001b[39m\u001b[49m Agent detected — installing non-interactively\n\u001b[?25l│\n◇  Source: <project-root>\n\u001b[?25h\u001b[?25l│\n◇  Local path validated\n\u001b[?25h\u001b[?25l│\n◇  Found \u001b[32m4\u001b[39m skills\n\u001b[?25h│\n●  Selected 4 skills: \u001b[36masd-ste100\u001b[39m, \u001b[36masd-stv100\u001b[39m, \u001b[36min10s\u001b[39m, \u001b[36mvfc\u001b[39m\n\n│\n◇  Installation Summary ────────╮\n│                               │\n│  \u001b[36m./.agents/skills/asd-ste100\u001b[39m  │\n│    \u001b[32muniversal:\u001b[39m OpenCode        │\n│                               │\n│  \u001b[36m./.agents/skills/asd-stv100\u001b[39m  │\n│    \u001b[32muniversal:\u001b[39m OpenCode        │\n│                               │\n│  \u001b[36m./.agents/skills/in10s\u001b[39m       │\n│    \u001b[32muniversal:\u001b[39m OpenCode        │\n│                               │\n│  \u001b[36m./.agents/skills/vfc\u001b[39m         │\n│    \u001b[32muniversal:\u001b[39m OpenCode        │\n│                               │\n├───────────────────────────────╯\n\u001b[?25l│\n◇  Installation complete\n\u001b[?25h\n│\n◇  \u001b[32mInstalled 4 skills\u001b[39m ──────────────╮\n│                                   │\n│  \u001b[32m✓\u001b[39m asd-ste100 \u001b[2m(copied)\u001b[22m            │\n│    \u001b[2m→\u001b[22m ./.agents/skills/asd-ste100  │\n│  \u001b[32m✓\u001b[39m asd-stv100 \u001b[2m(copied)\u001b[22m            │\n│    \u001b[2m→\u001b[22m ./.agents/skills/asd-stv100  │\n│  \u001b[32m✓\u001b[39m in10s \u001b[2m(copied)\u001b[22m                 │\n│    \u001b[2m→\u001b[22m ./.agents/skills/in10s       │\n│  \u001b[32m✓\u001b[39m vfc \u001b[2m(copied)\u001b[22m                   │\n│    \u001b[2m→\u001b[22m ./.agents/skills/vfc         │\n│                                   │\n├───────────────────────────────────╯\n\n│\n└  \u001b[32mDone!\u001b[39m\u001b[2m  Review skills before use; they run with full agent permissions.\u001b[22m\n\n",
+      "output": "\n│\n●  \u001b[46m\u001b[30m\u001b[1m opencode \u001b[22m\u001b[39m\u001b[49m Agent detected — installing non-interactively\n\u001b[?25l│\n◇  Source: <project-root>\n\u001b[?25h\u001b[?25l│\n◇  Local path validated\n\u001b[?25h\u001b[?25l│\n◇  Found \u001b[32m4\u001b[39m skills\n\u001b[?25h│\n●  Selected 4 skills: \u001b[36masd-ste100\u001b[39m, \u001b[36masd-stv100\u001b[39m, \u001b[36mtldr\u001b[39m, \u001b[36mvfc\u001b[39m\n\n│\n◇  Installation Summary ────────╮\n│                               │\n│  \u001b[36m./.agents/skills/asd-ste100\u001b[39m  │\n│    \u001b[32muniversal:\u001b[39m OpenCode        │\n│                               │\n│  \u001b[36m./.agents/skills/asd-stv100\u001b[39m  │\n│    \u001b[32muniversal:\u001b[39m OpenCode        │\n│                               │\n│  \u001b[36m./.agents/skills/tldr\u001b[39m        │\n│    \u001b[32muniversal:\u001b[39m OpenCode        │\n│                               │\n│  \u001b[36m./.agents/skills/vfc\u001b[39m         │\n│    \u001b[32muniversal:\u001b[39m OpenCode        │\n│                               │\n├───────────────────────────────╯\n\u001b[?25l│\n◇  Installation complete\n\u001b[?25h\n│\n◇  \u001b[32mInstalled 4 skills\u001b[39m ──────────────╮\n│                                   │\n│  \u001b[32m✓\u001b[39m asd-ste100 \u001b[2m(copied)\u001b[22m            │\n│    \u001b[2m→\u001b[22m ./.agents/skills/asd-ste100  │\n│  \u001b[32m✓\u001b[39m asd-stv100 \u001b[2m(copied)\u001b[22m            │\n│    \u001b[2m→\u001b[22m ./.agents/skills/asd-stv100  │\n│  \u001b[32m✓\u001b[39m tldr \u001b[2m(copied)\u001b[22m                  │\n│    \u001b[2m→\u001b[22m ./.agents/skills/tldr        │\n│  \u001b[32m✓\u001b[39m vfc \u001b[2m(copied)\u001b[22m                   │\n│    \u001b[2m→\u001b[22m ./.agents/skills/vfc         │\n│                                   │\n├───────────────────────────────────╯\n\n│\n└  \u001b[32mDone!\u001b[39m\u001b[2m  Review skills before use; they run with full agent permissions.\u001b[22m\n\n",
       "installed_paths": [
         ".agents/skills/asd-ste100",
         ".agents/skills/asd-stv100",
         ".agents/skills/vfc",
-        ".agents/skills/in10s"
+        ".agents/skills/tldr"
       ],
       "installed_skill_hashes": {
         "asd-ste100": "cd2a79d4ba369b422380d86d3ad10b1eb4447ec81566b4efb4f70edd0b18b6fb",
         "asd-stv100": "781794cd6a2a3cb59535bc17147aa0dcb168e70742aadb02e6d436892e3e5586",
         "vfc": "9c246e9ad95a5e273a56d499023bad969f098b4650cd81939dc1cb6496a8277e",
-        "in10s": "722ca1cb838191e7a2b0ab7340a18f4980e66fb5a03a7a0b28c0fb3867450970"
+        "tldr": "7f1bcdf959768afba40938e82e632a1dcb9e94026d8649d019b5f844544b33c4"
       },
       "passed": true,
       "symlink_paths": []
