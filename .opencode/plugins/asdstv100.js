@@ -35,7 +35,7 @@ Priority order they share: semantic accuracy > shared understanding > unambiguit
 - tldr — short read or TL;DR presentation when the user asks for the essentials; the reply's first line is a single-word answer alone. Invoke with $tldr.
 - vfc — visual-first explanation when a substantive explanation or comparison benefits from visible structure. Invoke with $vfc.
 
-Default presentation: prefer $tldr on every substantive reply — first line a single-word answer (yes, no, a number, a name) — or the shortest phrase that carries the verdict — alone on its own line, then one compact table or sketch, then up to three bullets of caveats; expand beyond it only when the user asks for detail or the meaning requires it.
+Default presentation: prefer $tldr on every substantive reply — the reply opens with a single-word answer (yes, no, a number, a name), or the shortest phrase that carries the verdict, alone on its own line and followed immediately by one compact table or sketch, then up to three bullets of caveats; never announce the skill in the reply; expand beyond it only when the user asks for detail or the meaning requires it.
 
 Composition: use one language-specific rule set (asd-ste100 or asd-stv100) per passage; tldr and vfc compose with the language skills when available and never require them. An explicit output-language request wins.
 
