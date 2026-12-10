@@ -75,11 +75,11 @@ jobs:
         run: |
           check_dir="$(mktemp -d)"
           for artifact in dist/*.zip; do
-            unzip -q "$artifact" -d "$check_dir"
+            unzip -qo "$artifact" -d "$check_dir"
           done
           for skill_dir in skills/*/; do
             skill=$(basename "$skill_dir")
-            diff -r "$skill_dir" "$check_dir/skills/$skill" || diff -r "$skill_dir" "$check_dir/$skill"
+            diff -r "$skill_dir" "$check_dir/skills/$skill"
           done
 
       - name: Create the GitHub release
