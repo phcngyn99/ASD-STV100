@@ -44,3 +44,18 @@ Result: cycle 1 FAILED to fix pattern A — 0/4 lead-alone. A prose supremacy ru
 | 20 | hedged | Is Docker a virtual machine? | Using tldr for the presentation; loading asd-ste100 for English precision as tldr directs. | N (lead `No` on line 2) | Y | — |
 
 Result: the nudge hypothesis was correct for the lead itself — bare leads now appear (3/6 fully conforming on line 1). Two remaining patterns: (B') skill-announcement preamble still takes line 1 in 3/6; (C) a prose paragraph is inserted between the lead and the visual in 2/6. Cycle 3: forbid preamble sentences outright and require the visual to come directly after the lead line.
+
+## Confirmation tests after cycle 3 (skill 0.2.2, plugin v0.2.7)
+
+| # | Class | Question | First line (verbatim) | Lead-alone | Table | Bullets |
+|---|---|---|---|---|---|---|
+| 21 | yes-no | Is Python interpreted or compiled? | Both. | Y (prose between lead and table) | Y | — |
+| 22 | yes-no | Is a byte always 8 bits? | No. | Y | Y | — |
+| 23 | yes-no | Is localhost traffic encrypted by default? | No. | Y | Y | — |
+| 24 | yes-no | Can Git work without a remote? | Using `tldr` (with `asd-ste100` for English) to answer briefly. | N (lead `Yes` line 2) | Y | — |
+| 25 | numeric | How many bits are in an IPv4 address? | Using tldr to give the essentials-only answer. | N (lead `**32**` line 2, prose line 3) | Y | — |
+| 26 | hedged | Is Docker a virtual machine? | Using tldr to give the essentials. | N (lead `No.` line 2, prose line 3) | Y | — |
+| 27 | single-fact | What does HTTP 404 mean? | Not Found | Y (prose between lead and table) | Y | — |
+| 28 | yes-no | Does SSH use port 22 by default? | Yes | Y | Y | — |
+
+Result: lead-alone 5/8 (up from 3/6). Announcements on line 1: 3/8 (rows 24, 25, 26) — suspected competitor: the superpowers plugin's standing "announce 'Using [skill] to [purpose]'" instruction. Prose between lead and table: 4/8 (rows 21, 25, 26, 27). Cycle 4: add a closing reply-layout recap at the end of the skill (recency position) restating: bare lead line, blank line, visual, blank line, bullets; nothing precedes the lead.
