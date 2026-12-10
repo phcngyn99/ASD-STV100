@@ -8,7 +8,7 @@
   - [x] 5. Verify battery + CI green + rc-tag release exercise + merge
 
 - 2026-12-10: Started ASD skills plugin for OpenCode — design `docs/superpowers/design/2026-12-10-asd-plugin.md`, plan `docs/superpowers/plans/2026-12-10-asd-plugin.md`, branch `feature/asd-plugin` in `.worktrees/asd-plugin`.
-  - [ ] 1. Plugin file + package, TDD smoke test
+  - [x] 1. Plugin file + package, TDD smoke test
   - [ ] 2. Install in opencode.jsonc, push, CI green, live verify
   - [ ] 3. Docs (README, design.md, decisions.md)
   - [ ] 4. Merge and push
