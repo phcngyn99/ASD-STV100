@@ -13,7 +13,7 @@ This repository ships four communication skill packages plus the `asdstv100` Ope
 | Verification | 27 node tests, Python battery, CI, standalone harness |
 | Other hosts | Codex / Claude Code install copies from `skills/` (see below) |
 
-Caveats: the plugin is encouragement, not enforcement; `tldr` fires when you ask for a short read or the essentials, and every substantive reply defaults to it (tldr shape rule 0.2.5 in v0.2.10). Full detail below.
+Caveats: the plugin is encouragement, not enforcement; `tldr` fires when you ask for a short read or the essentials, and every substantive reply defaults to it (tldr shape rule 0.2.6 in v0.2.11). Full detail below.
 
 Four independently installable Agent Skills help agents interpret requests and communicate precise, usable answers:
 
