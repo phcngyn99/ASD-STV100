@@ -1,7 +1,7 @@
 # MEMORY
 
 - 2026-12-10: Started tldr 0.1.8 bare-word lead — design `docs/superpowers/design/2026-12-10-tldr-lead.md`, plan `docs/superpowers/plans/2026-12-10-tldr-lead.md`, branch `feature/tldr-lead` in worktree `.worktrees/tldr-lead` (from synced `develop`). Owner directive after the live test: the tldr first line must be the single word alone; released as skill 0.1.8 and plugin v0.2.3.
-  - [ ] 1. SKILL.md edit (0.1.8)
+  - [x] 1. SKILL.md edit (0.1.8, owner amendment: longer answer is bullets)
   - [ ] 2. Plugin release carrier v0.2.3
   - [ ] 3. Review, merge, release, install, live re-test
 
