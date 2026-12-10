@@ -8,7 +8,7 @@ import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-NAMES = ('asd-ste100', 'asd-stv100')
+NAMES = ('asd-ste100', 'asd-stv100', 'in10s', 'vfc')
 VERSION = '1.10.0'
 
 
@@ -50,6 +50,7 @@ def main():
             ('direct-folder', ROOT / 'skills' / NAMES[1], ['--agent', 'codex', '--copy', '--yes'], {NAMES[1]}),
             ('both-agents', ROOT, ['--skill', *NAMES, '--agent', 'codex', 'claude-code', '--copy', '--yes'], set(NAMES)),
             ('default-mode', ROOT, ['--skill', *NAMES, '--agent', 'claude-code', '--yes'], set(NAMES)),
+            ('opencode-copy', ROOT, ['--skill', *NAMES, '--agent', 'opencode', '--copy', '--yes'], set(NAMES)),
         ]
         for label, source, flags, expected in scenarios:
             project = base / label

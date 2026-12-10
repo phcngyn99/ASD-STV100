@@ -48,3 +48,7 @@ Initial holdouts become regression cases after inspection; future revisions need
 6. Run structural checks, comparative evaluation, recipient reconstruction, and isolated installation checks.
 7. Record failures, token overhead, sampling limits, and source-version changes.
 8. Publish only when the owner authorizes it. Keep any later published version immutable.
+
+## Package completeness
+
+Every package in `skills/` must ship `SKILL.md`, its references, `LICENSE`, and `NOTICE.md`; `agents/openai.yaml` is optional host metadata. Structural validation rejects packages that omit the rights files, and installation checks compare every package file, including them. New agents are added to the install scenarios only after their target directory and invocation are verified in a real host session.

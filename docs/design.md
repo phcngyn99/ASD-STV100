@@ -39,3 +39,9 @@ Blind response labels during judgment. Treat semantic errors as release blockers
 Measure tokens with a named tokenizer when available; do not confuse estimates with provider billing.
 Validate metadata and references, then install each package separately and together using a pinned skills CLI in temporary projects.
 No external publishing, global installation, or repository upload is authorized.
+
+## Scope extension: in10s and vfc (2026-12-10)
+
+Two further independent packages joined the repository under the same architecture: `skills/in10s` (essentials-first selection and length when the user asks for a short read) and `skills/vfc` (visual-first representation and stepwise progression for substantive explanations).
+
+Each folder is self-contained with its own entrypoint, references, `LICENSE`, and `NOTICE.md`; neither depends on the language skills or on root files. `in10s` controls selection and length, `vfc` controls representation and progression; both compose with `asd-ste100` or `asd-stv100` per passage and never replace them. The shared priority order and meaning-preservation rules apply unchanged. Both packages entered with missing rights files; local structural validation caught the gap, and `LICENSE` plus scoped `NOTICE.md` files were added before the packages were committed.

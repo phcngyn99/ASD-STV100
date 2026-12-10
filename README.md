@@ -1,15 +1,17 @@
 # Controlled technical communication for human–AI work
 
-Two independently installable Agent Skills help agents interpret requests and communicate precise, usable answers:
+Four independently installable Agent Skills help agents interpret requests and communicate precise, usable answers:
 
 - **asd-ste100**: English, informed by ASD-STE100, with explicit boundaries between official-source principles, adaptations, and agent-specific rules.
 - **asd-stv100**: an independent, unofficial Vietnamese adaptation grounded in Vietnamese reference, grammar, classifiers, temporal state, and mixed technical terminology.
+- **in10s**: essentials-first presentation — a short read or TL;DR when the user asks for a quick takeaway, without dropping conditions or required output.
+- **vfc**: visual-first communication — makes key relationships visible and reveals changes step by step when a substantive explanation benefits from visual structure.
 
 Meaning comes first: semantic accuracy, shared understanding, unambiguity, terminology consistency, readability, conciseness, then token efficiency.
 The skills preserve conditions, negation, quantities, exact technical payloads, and uncertainty. They clarify material ambiguities and answer clear requests directly.
 They do not require users to write controlled language.
 
-## Install one or both
+## Install one or more
 
 Requires Node.js >=22.20.0 for the pinned installer. The installed skills themselves require no runtime dependencies or network access.
 Run these commands **from the project where you want the skills installed**, using this repository's absolute path as the source.
@@ -17,17 +19,20 @@ Run these commands **from the project where you want the skills installed**, usi
 ```sh
 source_dir=<project-root>
 
-# List the two available skills.
+# List the four available skills.
 npx --yes --registry=https://registry.npmjs.org skills@1.10.0 add "$source_dir" --list
 
 # English only, for Codex in the current project.
 npx --yes --registry=https://registry.npmjs.org skills@1.10.0 add "$source_dir" --skill asd-ste100 --agent codex --copy --yes
 
-# Vietnamese only.
-npx --yes --registry=https://registry.npmjs.org skills@1.10.0 add "$source_dir" --skill asd-stv100 --agent codex --copy --yes
+# Vietnamese only, for OpenCode in the current project.
+npx --yes --registry=https://registry.npmjs.org skills@1.10.0 add "$source_dir" --skill asd-stv100 --agent opencode --copy --yes
 
-# Both skills for Codex and Claude Code.
-npx --yes --registry=https://registry.npmjs.org skills@1.10.0 add "$source_dir" --skill asd-ste100 asd-stv100 --agent codex claude-code --copy --yes
+# All four skills for Codex and Claude Code.
+npx --yes --registry=https://registry.npmjs.org skills@1.10.0 add "$source_dir" --skill asd-ste100 asd-stv100 in10s vfc --agent codex claude-code --copy --yes
+
+# All four skills for OpenCode. OpenCode reads the universal .agents/skills/ directory this installer writes.
+npx --yes --registry=https://registry.npmjs.org skills@1.10.0 add "$source_dir" --skill '*' --agent opencode --copy --yes
 ```
 
 Replace `source_dir` if you move the repository. The explicit registry avoids inheriting an unrelated private registry.
@@ -50,12 +55,21 @@ Dùng $asd-stv100 để làm rõ yêu cầu này, giữ nguyên thuật ngữ ca
 Cache phải cập nhật nhanh và thường giữ dữ liệu cũ khi origin không hoạt động.
 ```
 
+```text
+$in10s Ten-second read of the deployment section.
+```
+
+```text
+$vfc Show this migration as an annotated before/after, then explain the rollback path.
+```
+
 The second request lacks measurable timing and retention definitions. The agent should identify those gaps without inventing thresholds.
 
 Explicit output-language requests take precedence. Otherwise, use the established conversation language, then the current substantive request.
 English identifiers and quoted logs do not switch a Vietnamese conversation to English.
-When both skills are installed, use one language-specific rule set per passage. Neither package depends on the other.
+When both language skills are installed, use one language-specific rule set per passage. Neither package depends on the other.
 An explicit language change switches the corresponding rule set without repeating shared checks or already answered questions.
+`in10s` controls selection and length; `vfc` controls representation and progression. Each composes with the language skills when installed; neither replaces them.
 
 The skills guide interpretation and expression. They do not authorize execution, grant permissions, certify facts, or override higher-priority instructions.
 Exact translations, quotations, creative writing, code changes, and machine-readable formats retain their requested scope and constraints.
@@ -71,8 +85,8 @@ The main comparison used version 0.1.1. English 0.1.2 corrected one contradictor
 Archived versions and failures are retained; later fixes are not mislabeled as outputs from the original pilot.
 See [results and limitations](evaluation/RESULTS.md), [raw evidence](evaluation/results/), and [independent review](evaluation/results/independent-review.md).
 
-English 0.1.4 and Vietnamese 0.1.4 passed the pinned official `skills-ref` validator. English 0.1.9 and Vietnamese 0.1.8 passed local structural validation, the 18-test suite, and six offline `npx skills@1.10.0` install scenarios. The pinned validator was unavailable in the current worktree and was not rerun for these versions.
-The scenarios checked discovery, separate installs, a direct-folder install, and combined installs with content equality.
+English 0.1.4 and Vietnamese 0.1.4 passed the pinned official `skills-ref` validator. English 0.1.9 and Vietnamese 0.1.8 passed local structural validation, the test suite, and six offline `npx skills@1.10.0` install scenarios at their release. On 2026-12-10 all four packages — English 0.1.11, Vietnamese 0.1.9, in10s 0.1.1, vfc 0.1.1 — passed the pinned official validator, local structural validation, the 26-test suite, and seven `npx skills@1.10.0` install scenarios with content equality; the new seventh scenario installs all four packages to OpenCode in copy mode.
+The scenarios checked discovery, separate installs, a direct-folder install, combined installs, and OpenCode installation.
 The tested default mode copied files; no symlink behavior is claimed.
 
 ## Reproduce checks
@@ -99,6 +113,8 @@ For official structural validation at the tested source revision:
 .venv/bin/python -m pip install 'git+https://github.com/agentskills/agentskills.git@83021e2be457a9b6679148719c1f6074f0ad975e#subdirectory=skills-ref'
 .venv/bin/skills-ref validate skills/asd-ste100
 .venv/bin/skills-ref validate skills/asd-stv100
+.venv/bin/skills-ref validate skills/in10s
+.venv/bin/skills-ref validate skills/vfc
 ```
 
 To collect a new behavioral run, follow [the protocol](evaluation/rubric.md), use a **new results directory**, and retain raw outputs.
@@ -111,6 +127,8 @@ The tooling refuses to replace a judged packet with changed inputs. Fresh runs n
 | --- | --- |
 | `skills/asd-ste100/` | Self-contained English package |
 | `skills/asd-stv100/` | Self-contained Vietnamese package |
+| `skills/in10s/` | Self-contained essentials-first package |
+| `skills/vfc/` | Self-contained visual-first package |
 | [Research](docs/research.md) | Primary sources, versions, licensing, access limits, and design inferences |
 | [Design](docs/design.md) | Shared communication framework and scope |
 | [Decisions](docs/decisions.md) | Trade-offs, rejected alternatives, and maintenance |
