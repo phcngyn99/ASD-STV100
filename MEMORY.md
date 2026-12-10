@@ -4,7 +4,7 @@
   - [x] 1. README quick-facts lead
   - [x] 2. design.md + decisions.md leads
   - [x] 3. acceptance.md + research.md + vfc.md leads + plugin field guide
-  - [ ] 4. Seven dated records + chain table
+  - [x] 4. Seven dated records + chain table
   - [ ] 5. Battery + pattern check
   - [ ] 6. Review, merge, archive
 
