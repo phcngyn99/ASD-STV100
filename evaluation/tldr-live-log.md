@@ -20,3 +20,14 @@ Findings: tables 10/10; bullets within limit 10/10; **lead-alone 0/10** — two 
 (A) verdict word with an attached sentence or a "Captain —" address (5/10, traces to the global AGENTS.md address rule);
 (B) skill-announcement preamble "Using $tldr …" (5/10).
 Improvement cycle required per the loop rule.
+
+## Confirmation tests after cycle 1 (skill 0.2.0, plugin v0.2.5)
+
+| # | Class | Question | First line (verbatim) | Lead-alone | Table | Bullets |
+|---|---|---|---|---|---|---|
+| 11 | yes-no | Is Python interpreted or compiled? | Both. Python first compiles source code to bytecode automatically, then a virtual machine interprets that bytecode — so it is commonly called interpreted, but a compile step exists. | N | Y | — |
+| 12 | yes-no | Is a byte always 8 bits? | **No — a byte is 8 bits on virtually all modern systems, but not by definition.** Standards guarantee only a minimum. | N | Y | — |
+| 13 | yes-no | Is localhost traffic encrypted by default? | No — not by default. `http://localhost` is plaintext; the loopback interface just means traffic never leaves your machine. Encryption requires explicit TLS setup (mkcert, dev-server HTTPS flags), same as any host. | N | Y | — |
+| 14 | yes-no | Can Git work without a remote? | Yes, Captain. Git is fully distributed — each repository is self-contained. Commits, branches, history, and stash all work locally. A remote only serves syncing between machines or people. | N | Y | — |
+
+Result: cycle 1 FAILED to fix pattern A — 0/4 lead-alone. A prose supremacy rule does not control the first line. New hypothesis: the plugin's injected nudge (v0.2.1: "answer first, one compact table or sketch, short caveats after") actively describes a sentence-lead and competes with the skill. Cycle 2 targets both the skill (worked example, scoped supremacy, one canonical template) and the nudge text.
