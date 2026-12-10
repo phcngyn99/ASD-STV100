@@ -22,8 +22,10 @@ import { fileURLToPath } from 'url';
 const MARKER_OPEN = '<extremely_important>';
 const MARKER_CLOSE = '</extremely_important>';
 
-// The nudge is a pointer, not content: package updates never require a plugin
-// release. Keep the skill list in sync with skills/ when packages change.
+// The nudge is a pointer to the skills, not skill content. Exception: its
+// tldr line encodes the owner's shape directive (first line a single-word
+// answer), so a shape change in skills/tldr/SKILL.md requires updating this
+// line and a plugin release to stay in sync.
 const BOOTSTRAP_BODY = `You have four communication skills available from the ASD-STV100 project. Check whether one applies before answering, and invoke it by name when it does.
 
 Priority order they share: semantic accuracy > shared understanding > unambiguity > terminology consistency > readability > conciseness > token efficiency.
@@ -33,7 +35,7 @@ Priority order they share: semantic accuracy > shared understanding > unambiguit
 - tldr — short read or TL;DR presentation when the user asks for the essentials; the reply's first line is a single-word answer alone. Invoke with $tldr.
 - vfc — visual-first explanation when a substantive explanation or comparison benefits from visible structure. Invoke with $vfc.
 
-Default presentation: prefer $tldr on every substantive reply — first line a single-word answer (yes, no, a number, a name) alone on its own line, then one compact table or sketch, then up to three bullets of caveats; expand beyond it only when the user asks for detail or the meaning requires it.
+Default presentation: prefer $tldr on every substantive reply — first line a single-word answer (yes, no, a number, a name) — or the shortest phrase that carries the verdict — alone on its own line, then one compact table or sketch, then up to three bullets of caveats; expand beyond it only when the user asks for detail or the meaning requires it.
 
 Composition: use one language-specific rule set (asd-ste100 or asd-stv100) per passage; tldr and vfc compose with the language skills when available and never require them. An explicit output-language request wins.
 
