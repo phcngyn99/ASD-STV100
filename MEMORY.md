@@ -1,8 +1,8 @@
 # MEMORY
 
 - 2026-12-10: Started asdstv100 tldr-default nudge — design `docs/superpowers/design/2026-12-10-asdstv100-tldr-default.md`, plan `docs/superpowers/plans/2026-12-10-asdstv100-tldr-default.md`, branch `feature/asdstv100-tldr-default` in worktree `.worktrees/asdstv100-tldr-default` (from synced `develop`). Owner directive: every substantive reply defaults to the tldr presentation, delivered through the nudge; release v0.2.1 and update the global pin.
-  - [ ] 1. Content test, TDD
-  - [ ] 2. Nudge text
+  - [x] 1. Content test, TDD
+  - [x] 2. Nudge text
   - [ ] 3. Version 0.2.1 + docs
   - [ ] 4. Battery + harness + release + install
 
