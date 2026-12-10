@@ -63,4 +63,10 @@ Rejected: publishing to a package registry (no current need), auto-releases on v
 
 Adopted 2026-12-10; design at `docs/superpowers/design/2026-12-10-asd-plugin.md`.
 An OpenCode git plugin injects a compact per-request nudge naming the four packages and their composition rules; skill discovery remains with `.agents/skills/`, so codex and Claude Code copies are unaffected.
-Rejected: plugin-side skill registration (duplicates the `.agents/skills/` discovery this repo relies on for other hosts), embedding skill bodies in the nudge (couples package updates to plugin releases and bloats every request prefix), and a mandatory-invocation contract (the owner asked for encouragement, not enforcement).
+Rejected at adoption: plugin-side skill registration (duplicates the `.agents/skills/` discovery this repo relies on for other hosts), embedding skill bodies in the nudge (couples package updates to plugin releases and bloats every request prefix), and a mandatory-invocation contract (the owner asked for encouragement, not enforcement).
+
+## asdstv100 plugin (supersedes the ASD skills plugin decision)
+
+Adopted 2026-12-10; design at `docs/superpowers/design/2026-12-10-asdstv100-plugin.md`.
+The plugin is renamed `asdstv100` (v0.2.0) and now registers the four skills with the host through `ctx.skill.transform` — reversing this log's earlier rejection after the owner set the target that the skills exist in every project, not only where copies were installed. The host registry keeps one entry per id (duplicate ids overwrite silently, verified in the host source), so the `.agents/skills/` copies for codex and Claude Code are unaffected and the two sources coexist. The nudge remains a pointer, embedding no skill bodies, and invocation stays encouragement, not enforcement — those two rejections stand. The global install is pinned (`#v0.2.0`), and the three ashleycode local plugins are configured through their directory instead of file paths, clearing the plugin-path warnings.
+Rejected: changing the nudge to request tldr-first replies (the `tldr` skill's own contract says it does not fire uninvited; the owner chose to keep the check-first behavior), and a hard version check against `.agents/skills/` before registration (the host's overwrite makes it unnecessary).
