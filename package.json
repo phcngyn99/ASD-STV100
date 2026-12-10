@@ -1,6 +1,6 @@
 {
   "name": "asdstv100",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "private": true,
   "type": "module",
   "main": ".opencode/plugins/asdstv100.js",

@@ -2,7 +2,7 @@
 name: tldr
 description: Give a short read or TL;DR when the user asks for a quick takeaway or essentials-only answer. Preserve complete meaning and exact output requirements.
 metadata:
-  version: "0.1.8"
+  version: "0.1.9"
 ---
 
 # TL;DR: Essential information in ten seconds
@@ -27,10 +27,20 @@ If the matching skill is unavailable, continue with the safeguards below. Do not
 
 ## Select and present
 
-1. Identify the one thing the reader needs to understand or decide. Lead with a one-word answer — yes, no, a number, a name — whenever one word can carry the verdict; when no single word can answer, use the shortest phrase that does. The lead — word or phrase — sits alone on its own line: no em-dash clause, no sentence attached to it.
+1. Identify the one thing the reader needs to understand or decide. The first line of the reply is the lead and nothing else — no punctuation after it, no em-dash clause, no sentence on that line. The lead is one word (yes, no, a number, a name) when one word carries the verdict; otherwise the shortest phrase that does. When the verdict needs qualification, keep the qualification in the bullets — do not attach it to the lead.
 2. Keep only facts that change that understanding, decision, or next action. Include a next action only when useful or requested.
 3. Aim for about 30 words in English, preferably up to three short bullets. Treat this as an editorial budget for prose, not a measured reading rate. For Vietnamese and other languages, prefer equally brief, natural phrasing rather than forcing an English word count.
-4. Include exactly one compact table or one small ASCII diagram in every answer — no exceptions. The order is fixed: the one-word lead alone on its own line, then a small two- or three-column table for parallel facts, options, states, or steps (or a minimal labeled ASCII sketch when a relationship or sequence matters more than the facts themselves), then the longer answer — up to three bullets that stay within the ten-second read and carry conditions, exceptions, caveats, or the next action; do not fold those into table cells to avoid the list. A single-fact answer still gets a table: one row, the fact and its state or timestamp. Keep the visual small; it presents the facts already stated, it never replaces the answer. Omit greetings, recaps, background, repeated conclusions, optional examples, and offers to expand. Explain an essential unfamiliar term in place.
+4. Include exactly one compact table or one small ASCII diagram in every answer — no exceptions. Follow this shape exactly (except when the user requests plain text, prose, or a machine-readable format):
+
+```
+<lead>
+<the small table, or the labeled sketch>
+- <bullet>
+- <bullet>
+- <bullet>
+```
+
+The first line of the reply is the lead and nothing else. The table is small, two or three columns, for parallel facts, options, states, or steps — or use a minimal labeled ASCII sketch when a relationship or sequence matters more than the facts. The longer answer is up to three bullets that stay within the ten-second read and carry conditions, exceptions, caveats, or the next action; do not fold them into table cells to avoid the list. A single-fact answer still gets a table: one row, the fact and its state or timestamp. Keep the visual small; it presents the facts already stated, it never replaces the answer. Omit greetings, recaps, background, repeated conclusions, optional examples, and offers to expand. Explain an essential unfamiliar term in place.
 
 ## Preserve meaning
 
