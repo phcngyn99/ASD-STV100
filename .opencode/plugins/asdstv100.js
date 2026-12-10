@@ -1,16 +1,23 @@
 /**
- * ASD skills plugin for OpenCode.
+ * asdstv100 plugin for OpenCode.
  *
- * Encouragement only: injects a compact pointer to the four skill packages
- * shipped in this repository into every top-level request. It registers no
- * skills itself — OpenCode discovers them from `.agents/skills/`, which also
- * serves other hosts. Zero dependencies, pure JavaScript.
+ * Encouragement plus registration: injects a compact pointer to the four
+ * skill packages shipped in this repository into every top-level request, and
+ * registers those skills with the host (the superpowers pattern) so they exist
+ * in every project. `.agents/skills/` copies remain the install path for other
+ * hosts; duplicate ids overwrite silently in the host registry. Zero
+ * dependencies, pure JavaScript.
  *
  * Mechanics verified against the superpowers plugin (see
  * docs/superpowers/design/2026-12-10-asd-plugin.md): marker-guarded injection
  * so a prompt quoting the marker is not mistaken for the bootstrap, cached
- * bootstrap content, child-session skip via parentID, fail-open on errors.
+ * bootstrap content, child-session skip via parentID, fail-open on errors,
+ * per-skill and per-hook containment.
  */
+
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
 
 const MARKER_OPEN = '<extremely_important>';
 const MARKER_CLOSE = '</extremely_important>';
@@ -34,6 +41,46 @@ This injection is encouragement, not enforcement: it grants no authority, and hi
 // document quoting the generic markers must not be mistaken for the nudge
 // (mirrors the superpowers #2197 fix).
 const BOOTSTRAP_SIGNATURE = `${MARKER_OPEN}\n${BOOTSTRAP_BODY.split('\n')[0]}`;
+
+// The skills shipped in this repository, resolved from the plugin's own
+// location so the repo checkout and the git-installed cache copy both work.
+const SKILLS_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../skills');
+
+// Reads every <dir>/SKILL.md under skillsDir into the host's Skill.Info shape.
+// A skill without usable frontmatter is skipped; one unreadable file never
+// hides the others.
+export function collectSkills(skillsDir) {
+  const skills = [];
+  if (!fs.existsSync(skillsDir)) return skills;
+  for (const entry of fs.readdirSync(skillsDir, { withFileTypes: true })) {
+    if (!entry.isDirectory() || entry.name.startsWith('.')) continue;
+    const skillPath = path.join(skillsDir, entry.name, 'SKILL.md');
+    if (!fs.existsSync(skillPath)) continue;
+    try {
+      const raw = fs.readFileSync(skillPath, 'utf8');
+      const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
+      if (!match) continue;
+      const frontmatter = {};
+      for (const line of match[1].split('\n')) {
+        const idx = line.indexOf(':');
+        if (idx > 0 && !/^\s/.test(line)) {
+          frontmatter[line.slice(0, idx).trim()] = line.slice(idx + 1).trim().replace(/^["']([\s\S]*)["']$/, '$1');
+        }
+      }
+      if (!frontmatter.name || !frontmatter.description) continue;
+      skills.push({
+        id: entry.name,
+        name: frontmatter.name,
+        description: frontmatter.description,
+        path: skillPath,
+        content: match[2],
+      });
+    } catch {
+      continue;
+    }
+  }
+  return skills;
+}
 
 let cached = null;
 
@@ -88,6 +135,22 @@ export const plugin = {
   async setup(ctx) {
     if (!ctx || !ctx.session || typeof ctx.session.hook !== 'function') return;
     const client = ctx.client;
+    if (ctx.skill && typeof ctx.skill.transform === 'function') {
+      try {
+        const skills = collectSkills(SKILLS_DIR);
+        await ctx.skill.transform((draft) => {
+          for (const skill of skills) {
+            try {
+              draft.add(skill);
+            } catch (error) {
+              console.error(`[asdstv100] skill "${skill.id}" rejected by host, skipping:`, error?.message ?? error);
+            }
+          }
+        });
+      } catch (error) {
+        console.error('[asdstv100] skill registration failed:', error?.message ?? error);
+      }
+    }
     const inject = async (input, output) => {
       try {
         const system = output?.system ?? input?.system;

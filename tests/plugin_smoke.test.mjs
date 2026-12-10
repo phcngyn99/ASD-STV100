@@ -2,7 +2,7 @@
 // Run: node --test tests/plugin_smoke.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import plugin, { buildBootstrap } from '../.opencode/plugins/asdstv100.js';
+import plugin, { buildBootstrap, collectSkills } from '../.opencode/plugins/asdstv100.js';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
