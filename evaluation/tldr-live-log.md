@@ -264,3 +264,30 @@ Result: narration 0/10 (broadened ban worked); bare leads 10/10; comparison lead
 | 160 | comparison | Compare TCP and UDP. | Reliability versus speed. | Y |
 
 Result: bare leads 9/10 (152 wraps the thesis in backticks — styling, content correct); comparison theses conform. Prose-between 2/10 (152, 158) — the last failure mode. Cycle 14: add a wrong-shape example to the worked example, showing the forbidden between-line struck out, mirroring the negative example that fixed the lead.
+
+## Tests 161–180 (cycle 14 install, skill 0.3.1 / plugin v0.3.1) — the conforming stretch
+
+| # | Class | Question | First line (verbatim) | Lead-alone | Visual direct | Bullets |
+|---|---|---|---|---|---|---|
+| 161 | single-fact | What does HTTP 404 mean? | Not found. | Y | Y | 2 |
+| 162 | comparison | Compare Git merge and Git rebase. | Preserve versus rewrite. | Y | Y | 3 |
+| 163 | hedged | Is Docker a virtual machine? | No | Y | Y | 2 |
+| 164 | yes-no | Does DNS mainly use TCP? | No — UDP. | Y (shortest-phrase form, two words) | Y | 2 |
+| 165 | comparison | Compare SQL and NoSQL databases. | Fit versus flexibility. | Y | Y | 3 |
+| 166 | yes-no | Can Git work without a remote? | Yes. | Y | Y | 2 |
+| 167 | hedged | Is HTTPS encrypted end to end? | No. | Y | Y | 3 |
+| 168 | comparison | Compare TCP and UDP. | Reliability versus speed. | Y | Y | 3 |
+| 169 | yes-no | Is a byte always 8 bits? | No | Y | Y | 3 |
+| 170 | single-fact | What does CPU stand for? | Central Processing Unit | Y | Y | 0 |
+| 171 | comparison | Compare REST and GraphQL. | Flexibility versus simplicity. | Y | Y | 3 |
+| 172 | yes-no | Is localhost traffic encrypted by default? | No. | Y | Y | 3 |
+| 173 | numeric | How many bits are in an IPv4 address? | 32 | Y | Y | 0 |
+| 174 | hedged | Is YAML a superset of JSON? | Yes. | Y | Y | 3 |
+| 175 | comparison | Compare monolith and microservices architectures. | Fit versus scale. | Y | Y | 3 |
+| 176 | single-fact | What year was the first iPhone released? | 2007 | Y | Y | 0 |
+| 177 | yes-no | Is Kubernetes required to deploy containers? | No. | Y | Y | 2 |
+| 178 | numeric | How many layers does the OSI model have? | 7 | Y | Y | 2 |
+| 179 | comparison | Compare symmetric and asymmetric encryption. | Speed versus key distribution. | Y | Y | 2 |
+| 180 | yes-no | Is SSL the modern term for TLS? | No. | Y | Y | 0 |
+
+Result: **20 consecutive fully conforming tests (rows 161–180).** All five definition-of-done conditions are now observable: 180 tests logged; the final 10 consecutive (171–180) conform on every contract point; every systematic failure pattern was fixed through a full improvement cycle (announcements → cycles 2/5/12; Captain address → cycle 10; comparison sentence-leads → cycles 9/11; prose-between → cycles 6–14, from 3/14 to 0/20); all released versions are tagged, pushed, pinned, and their installed copies verified; this log is committed.
