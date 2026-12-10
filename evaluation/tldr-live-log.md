@@ -179,3 +179,20 @@ Result: cycle 8 is the strongest yet — rows 81–90: 9/10 full conformance; ro
 | 110 | machine | Output the ports 80, 443, 22 as a JSON object. | \`\`\`json | exception honored (direct to JSON) |
 
 Result: exceptions 4/4 honored. Standard tests 4/6; failures 101 (sentence lead, comparison), 104 (prose-between). Sentence-lead on comparison/open questions is now a distinct pattern (rows 97, 101). Cycle 9: add a comparison-lead example to the skill — a two- or three-word thesis, never a sentence.
+
+## Tests 111–120 (cycle 9 install, skill 0.2.8 / plugin v0.2.14)
+
+| # | Class | Question | First line (verbatim) | Verdict |
+|---|---|---|---|---|
+| 111 | comparison | Compare Git merge and Git rebase. | Merge preserves; rebase rewrites. | borderline (two-clause thesis, not 2–3 words) |
+| 112 | comparison | Compare REST and GraphQL. | Neither wins universally, Captain — the choice d… | N (Captain address + em-dash) |
+| 113 | comparison | Compare monolith and microservices architectures. | Monolith first | Y |
+| 114 | comparison | Compare SSD and HDD storage. | SSD | Y |
+| 115 | comparison | Compare symmetric and asymmetric encryption. | Captain — one shared key versus a public/private… | N (Captain address) |
+| 116 | hedged | Is Docker a virtual machine? | No | Y |
+| 117 | yes-no | Does DNS mainly use TCP? | No. | Y |
+| 118 | numeric | How large is a UUID in bytes? | 16 | Y |
+| 119 | hedged | Is more RAM always faster for databases? | No, Captain. | N (Captain address) |
+| 120 | yes-no | Is SSL the modern term for TLS? | No. | Y |
+
+Result: comparison leads improved (113, 114 bare theses) but the "Captain" address resurged in 3/10 (rows 112, 115, 119) — the global AGENTS.md address rule outcompetes the skill's prohibition; the skill already names it, so the fix goes to the nudge (strongest position), which is silent on addresses. Cycle 10: the nudge's first-line clause gains "no greeting and no user address on the first line".
