@@ -2,6 +2,10 @@
   "cli": "skills@1.10.0",
   "offline": true,
   "node": "v24.21.0",
+  "source_skill_hashes": {
+    "asd-ste100": "cd2a79d4ba369b422380d86d3ad10b1eb4447ec81566b4efb4f70edd0b18b6fb",
+    "asd-stv100": "781794cd6a2a3cb59535bc17147aa0dcb168e70742aadb02e6d436892e3e5586"
+  },
   "checks": [
     {
       "name": "discover",
@@ -10,7 +14,7 @@
         "npx",
         "--yes",
         "--registry=https://registry.npmjs.org",
-        "--cache=/private/tmp/asdstv100-npm-cache",
+        "--cache=/tmp/asdstv100-npm-cache",
         "--offline",
         "skills@1.10.0",
         "add",
@@ -27,7 +31,7 @@
         "npx",
         "--yes",
         "--registry=https://registry.npmjs.org",
-        "--cache=/private/tmp/asdstv100-npm-cache",
+        "--cache=/tmp/asdstv100-npm-cache",
         "--offline",
         "skills@1.10.0",
         "add",
@@ -43,6 +47,9 @@
       "installed_paths": [
         ".agents/skills/asd-ste100"
       ],
+      "installed_skill_hashes": {
+        "asd-ste100": "cd2a79d4ba369b422380d86d3ad10b1eb4447ec81566b4efb4f70edd0b18b6fb"
+      },
       "passed": true,
       "symlink_paths": []
     },
@@ -53,7 +60,7 @@
         "npx",
         "--yes",
         "--registry=https://registry.npmjs.org",
-        "--cache=/private/tmp/asdstv100-npm-cache",
+        "--cache=/tmp/asdstv100-npm-cache",
         "--offline",
         "skills@1.10.0",
         "add",
@@ -69,6 +76,9 @@
       "installed_paths": [
         ".agents/skills/asd-stv100"
       ],
+      "installed_skill_hashes": {
+        "asd-stv100": "781794cd6a2a3cb59535bc17147aa0dcb168e70742aadb02e6d436892e3e5586"
+      },
       "passed": true,
       "symlink_paths": []
     },
@@ -79,7 +89,7 @@
         "npx",
         "--yes",
         "--registry=https://registry.npmjs.org",
-        "--cache=/private/tmp/asdstv100-npm-cache",
+        "--cache=/tmp/asdstv100-npm-cache",
         "--offline",
         "skills@1.10.0",
         "add",
@@ -93,6 +103,9 @@
       "installed_paths": [
         ".agents/skills/asd-stv100"
       ],
+      "installed_skill_hashes": {
+        "asd-stv100": "781794cd6a2a3cb59535bc17147aa0dcb168e70742aadb02e6d436892e3e5586"
+      },
       "passed": true,
       "symlink_paths": []
     },
@@ -103,7 +116,7 @@
         "npx",
         "--yes",
         "--registry=https://registry.npmjs.org",
-        "--cache=/private/tmp/asdstv100-npm-cache",
+        "--cache=/tmp/asdstv100-npm-cache",
         "--offline",
         "skills@1.10.0",
         "add",
@@ -124,6 +137,10 @@
         ".agents/skills/asd-ste100",
         ".agents/skills/asd-stv100"
       ],
+      "installed_skill_hashes": {
+        "asd-ste100": "cd2a79d4ba369b422380d86d3ad10b1eb4447ec81566b4efb4f70edd0b18b6fb",
+        "asd-stv100": "781794cd6a2a3cb59535bc17147aa0dcb168e70742aadb02e6d436892e3e5586"
+      },
       "passed": true,
       "symlink_paths": []
     },
@@ -134,7 +151,7 @@
         "npx",
         "--yes",
         "--registry=https://registry.npmjs.org",
-        "--cache=/private/tmp/asdstv100-npm-cache",
+        "--cache=/tmp/asdstv100-npm-cache",
         "--offline",
         "skills@1.10.0",
         "add",
@@ -151,6 +168,10 @@
         ".claude/skills/asd-ste100",
         ".claude/skills/asd-stv100"
       ],
+      "installed_skill_hashes": {
+        "asd-ste100": "cd2a79d4ba369b422380d86d3ad10b1eb4447ec81566b4efb4f70edd0b18b6fb",
+        "asd-stv100": "781794cd6a2a3cb59535bc17147aa0dcb168e70742aadb02e6d436892e3e5586"
+      },
       "passed": true,
       "symlink_paths": []
     }

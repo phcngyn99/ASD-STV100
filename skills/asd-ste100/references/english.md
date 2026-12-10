@@ -32,9 +32,9 @@ Use “must” for a requirement, “may” for permission, and “can” for ca
 
 Input: “Archive a run only if every check passed and no hold is active.”
 
-Clear: “A run must not be archived unless every check has passed and no hold is active.”
+Clear: “Archive a run only when every check has passed and no hold is active.”
 
-This states necessary conditions. It neither grants permission nor requires automatic archival. Do not substitute “Archive whenever the checks pass.”
+This keeps the imperative and its necessary conditions. These conditions do not grant separate permission or require automatic archival. Do not substitute “Archive whenever the checks pass.”
 
 ### Reference ambiguity
 

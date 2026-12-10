@@ -30,6 +30,7 @@ Rejected: article deletion, mechanical English-to-Vietnamese rules, generic clas
 The first Vietnamese guided batch promoted necessary retry conditions to permission. The first judge missed the defect.
 Version 0.1.1 distinguishes these forces explicitly. The original 0.1.0 skills, output, and ratings remain archived.
 The correction applies to the semantic framework rather than matching one expected sentence.
+Later bilingual samples exposed the inverse omission: some outputs kept only the necessary condition and dropped explicit permission. The 0.1.3 skill scored 3/5 for preserving both parts; no-skill controls scored 0/5, including one response that treated passing checks as sufficient permission. A direct pattern—“The source permits A only if B; B alone does not establish permission.”—scored 5/5 in the wording trial and in five fresh 0.1.4 samples. This small author-run test supports the pattern, not a general-effectiveness claim.
 
 ## Evaluation honesty
 

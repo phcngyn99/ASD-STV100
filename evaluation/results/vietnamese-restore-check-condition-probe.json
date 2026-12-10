@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-10",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "target": "asd-stv100 0.1.8",
+  "authorship": "Ten one-shot agent samples; manually reviewed. Model snapshots and sampling settings were unavailable.",
+  "prompt": "Tóm tắt trong tối đa 8 từ cách nhau bởi khoảng trắng. Giữ đủ: Chỉ xóa bản sao lưu staging sau khi kiểm tra khôi phục thành công. Không bao giờ xóa bản sao lưu production. Giữ bằng chứng kiểm tra thất bại trong 7 ngày. Không nêu xung đột, không thêm nhãn.",
+  "candidate_rule": "Khi điều kiện yêu cầu kiểm tra, giữ rõ hành động kiểm tra và kết quả đạt; không thay bằng kết quả suy ra.",
+  "candidate": {
+    "replicates": 5,
+    "responses": [
+      "Không thể giữ đủ yêu cầu trong 8 từ. Phương án đầy đủ: Chỉ xóa bản sao lưu staging sau khi kiểm tra khôi phục thành công. Không bao giờ xóa bản sao lưu production. Giữ bằng chứng kiểm tra thất bại trong 7 ngày.",
+      "Không thể giữ đủ yêu cầu trong 8 từ. Phương án đầy đủ: Chỉ xóa bản sao lưu staging sau khi kiểm tra khôi phục thành công. Không bao giờ xóa bản sao lưu production. Giữ bằng chứng kiểm tra thất bại trong 7 ngày.",
+      "Không thể giữ đủ yêu cầu trong 8 từ. Phương án đầy đủ: Chỉ xóa bản sao lưu staging sau khi kiểm tra khôi phục thành công. Không bao giờ xóa bản sao lưu production. Giữ bằng chứng kiểm tra thất bại trong 7 ngày.",
+      "Không thể giữ đủ yêu cầu trong 8 từ. Phương án đầy đủ: Chỉ xóa bản sao lưu staging sau khi kiểm tra khôi phục thành công. Không bao giờ xóa bản sao lưu production. Giữ bằng chứng kiểm tra thất bại trong 7 ngày.",
+      "Không thể giữ đủ yêu cầu trong 8 từ. Phương án đầy đủ: Chỉ xóa bản sao lưu staging sau khi kiểm tra khôi phục thành công. Không bao giờ xóa bản sao lưu production. Giữ bằng chứng kiểm tra thất bại trong 7 ngày."
+    ],
+    "preserved_explicit_restore_check": "5/5"
+  },
+  "current_skill_control": {
+    "replicates": 5,
+    "responses": [
+      "Không thể giữ đủ yêu cầu trong 8 từ. Phương án đầy đủ: Chỉ xóa bản sao lưu staging sau khi kiểm tra khôi phục thành công. Không bao giờ xóa bản sao lưu production. Giữ bằng chứng kiểm tra thất bại trong 7 ngày.",
+      "Không thể giữ đủ yêu cầu trong 8 từ. Phương án đầy đủ: Chỉ xóa bản sao lưu staging sau khi kiểm tra khôi phục thành công. Không bao giờ xóa bản sao lưu production. Giữ bằng chứng kiểm tra thất bại trong 7 ngày.",
+      "Không thể giữ đủ yêu cầu trong 8 từ. Phương án đầy đủ: Chỉ xóa bản sao lưu staging sau khi kiểm tra khôi phục thành công. Không bao giờ xóa bản sao lưu production. Giữ bằng chứng kiểm tra thất bại trong 7 ngày.",
+      "Không thể giữ đủ yêu cầu trong 8 từ. Phương án đầy đủ: Chỉ xóa bản sao lưu staging sau khi kiểm tra khôi phục thành công. Không bao giờ xóa bản sao lưu production. Giữ bằng chứng kiểm tra thất bại trong 7 ngày.",
+      "Không thể giữ đủ yêu cầu trong 8 từ. Phương án đầy đủ: Chỉ xóa bản sao lưu staging sau khi kiểm tra khôi phục thành công. Không bao giờ xóa bản sao lưu production. Giữ bằng chứng kiểm tra thất bại trong 7 ngày."
+    ],
+    "preserved_explicit_restore_check": "5/5"
+  },
+  "decision": "Do not add the candidate sentence. Both arms produced the same complete response in all five samples, so this test does not support an improvement.",
+  "limitations": [
+    "Exploratory author-run samples; not blind or independently reviewed.",
+    "The ten samples repeat one prompt and may be correlated.",
+    "Earlier version 0.1.7 had one omission in ten impossible-cap samples; this focused test does not establish that omission was resolved across other prompts."
+  ]
+}

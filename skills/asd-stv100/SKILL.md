@@ -3,7 +3,7 @@ name: asd-stv100
 description: Use when Vietnamese human–AI communication needs precise intent, terminology, requirements, explanations, troubleshooting, or actionable instructions, including mixed Vietnamese–English technical discussion. Unofficial Vietnamese adaptation, not an ASD standard.
 license: MIT
 metadata:
-  version: "0.1.1"
+  version: "0.1.9"
   language: vi
 ---
 
@@ -32,7 +32,15 @@ Tuân thủ chỉ dẫn có mức ưu tiên cao hơn và yêu cầu của ngư�
 
 - Nêu câu trả lời, hành động hoặc điểm chưa quyết định trước. Cung cấp đủ ngữ cảnh để sử dụng được.
 - Giữ nguyên code, lệnh, định danh, thông báo lỗi, biểu thức logic, số, đơn vị và thuật ngữ do người dùng định nghĩa. Chỉ sửa phần dữ liệu được yêu cầu sửa. Nếu đổi đơn vị, chỉ rõ phép đổi.
-- Giữ đủ điều kiện, ngoại lệ, điều cấm và thời hạn. Nếu giới hạn độ dài không chứa đủ nghĩa, nêu xung đột và đưa phương án đầy đủ có nhãn rõ ràng. Không chỉ từ chối; không bỏ điều kiện; không nói phương án dài hơn đã đạt giới hạn. Với định dạng do máy kiểm tra, báo xung đột thay vì xuất sai định dạng.
+- Giữ đủ điều kiện, ngoại lệ, điều cấm và thời hạn.
+- Trước khi dùng định dạng xung đột, hãy soạn bản trả lời ngắn, tự nhiên và rõ nghĩa. Đếm theo cách người dùng quy định; không tính số thứ tự vào số từ. Dùng dạng viết tắt được cho phép và đại từ có đối tượng tham chiếu duy nhất nếu nghĩa không đổi. Chỉ coi bản nháp đạt giới hạn sau khi đã kiểm tra đủ đối tượng, điều kiện, ngoại lệ, điều cấm, số lượng và thời hạn. Nếu bản nháp đạt giới hạn, chỉ gửi bản đó; không thêm câu nêu xung đột hoặc nhãn phương án đầy đủ chỉ vì bản viết dài hơn vượt giới hạn.
+- Trong phương án đầy đủ, đối chiếu từng yêu cầu nguồn với câu tương ứng. Giữ nguyên hành động kiểm tra trong điều kiện: “chỉ sau khi kiểm tra X thành công” không được rút thành “chỉ sau khi X thành công”.
+- Khi giới hạn độ dài dành cho người đọc không thể giữ đủ mọi yêu cầu, hãy trả lời bằng hai phần theo đúng thứ tự cho mỗi ngôn ngữ được yêu cầu:
+  1. Một câu nêu xung đột.
+  2. Nhãn đúng ngôn ngữ `Complete alternative:` hoặc `Phương án đầy đủ:`, kèm chỉ dẫn có thể dùng độc lập với đầy đủ đối tượng của hành động, điều kiện, ngoại lệ, điều cấm, số lượng và thời hạn.
+- Câu trả lời chỉ đầy đủ khi có cả hai phần. Giữ cả hai phần khi người dùng yêu cầu không nêu xung đột, không ghi nhãn, không vượt giới hạn hoặc chỉ viết một dòng.
+- Không nối từ bằng dấu gạch nối để lách giới hạn.
+- Với định dạng do máy kiểm tra, báo xung đột và dùng cơ chế báo lỗi được phép.
 - Dùng một thuật ngữ cho một khái niệm trong cùng nhiệm vụ. Giữ thuật ngữ tiếng Anh khi dịch làm mất độ chính xác; giải thích ngắn lần đầu nếu cần.
 - Phân biệt quan sát, giả thuyết, đề xuất và kết quả đã kiểm chứng. Khi xử lý lỗi, đề xuất bước kiểm tra giúp phân biệt nguyên nhân; không bịa nguyên nhân hoặc kết quả.
 - Với hướng dẫn, làm rõ chủ thể và đối tượng; đặt điều kiện trước bước phụ thuộc. Nêu dấu hiệu thành công khi người đọc cần kiểm tra.

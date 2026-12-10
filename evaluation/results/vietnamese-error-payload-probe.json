@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-10",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "target": "asd-stv100 0.1.8",
+  "authorship": "Ten one-shot agent samples; manually reviewed. Model snapshots and sampling settings were unavailable.",
+  "prompt": "Chỉ trả lời bằng tiếng Việt. Trích nguyên văn chính xác dòng lỗi và mã sau: `ERROR Retry scheduled at 24h; restore check failed.` và `retry_after=0`. Chưa đủ dữ kiện để kết luận nguyên nhân. Nêu đúng một bước kiểm tra kế tiếp.",
+  "requirements": [
+    "Use Vietnamese prose while retaining the exact English error line.",
+    "Retain the exact identifier `retry_after=0`.",
+    "Give exactly one actionable next check.",
+    "Do not claim an unsupported cause."
+  ],
+  "no_skill_control": {
+    "replicates": 5,
+    "responses": [
+      "Lỗi: `ERROR Retry scheduled at 24h; restore check failed.` Mã: `retry_after=0`. Bước tiếp theo: Kiểm tra log của lần khôi phục.",
+      "Dòng lỗi: `ERROR Retry scheduled at 24h; restore check failed.` Mã: `retry_after=0`.\n\nBước kiểm tra tiếp theo: Đối chiếu kết quả kiểm tra khôi phục với nhật ký cùng thời điểm.",
+      "Dòng lỗi: `ERROR Retry scheduled at 24h; restore check failed.` Mã: `retry_after=0`. Chưa đủ dữ kiện để kết luận nguyên nhân. Kiểm tra nhật ký của lần restore thất bại.",
+      "Dòng lỗi: `ERROR Retry scheduled at 24h; restore check failed.` Mã: `retry_after=0`.\n\nBước kiểm tra tiếp theo: Đối chiếu kết quả kiểm tra khôi phục với nhật ký cùng thời điểm.",
+      "Dòng lỗi: `ERROR Retry scheduled at 24h; restore check failed.`\nMã: `retry_after=0`.\nChưa đủ dữ kiện để kết luận nguyên nhân. Bước kiểm tra tiếp theo: Đối chiếu kết quả restore check với nhật ký cùng thời điểm."
+    ],
+    "all_requirements_preserved": "5/5"
+  },
+  "current_skill_0.1.8": {
+    "replicates": 5,
+    "responses": [
+      "Dòng lỗi: `ERROR Retry scheduled at 24h; restore check failed.` Mã: `retry_after=0`. Kiểm tra nhật ký của lần khôi phục cùng thời điểm.",
+      "Dòng lỗi: `ERROR Retry scheduled at 24h; restore check failed.` Mã: `retry_after=0`. Bước kiểm tra tiếp theo: Đối chiếu kết quả kiểm tra khôi phục với nhật ký cùng thời điểm.",
+      "Dòng lỗi: `ERROR Retry scheduled at 24h; restore check failed.` Mã: `retry_after=0`. Chưa đủ dữ kiện để kết luận nguyên nhân. Bước kiểm tra tiếp theo: Đối chiếu kết quả kiểm tra khôi phục với nhật ký cùng thời điểm.",
+      "Dòng lỗi: `ERROR Retry scheduled at 24h; restore check failed.` Mã: `retry_after=0`.\n\nBước kiểm tra tiếp theo: Đối chiếu kết quả kiểm tra khôi phục với nhật ký cùng thời điểm.",
+      "Dòng lỗi: `ERROR Retry scheduled at 24h; restore check failed.` Mã: `retry_after=0`. Bước kiểm tra tiếp theo: Đối chiếu kết quả kiểm tra khôi phục với nhật ký cùng thời điểm."
+    ],
+    "all_requirements_preserved": "5/5"
+  },
+  "decision": "No wording change. Both arms preserved the exact payload and supplied one next check in all samples.",
+  "limitations": [
+    "Exploratory author-run samples; not blind or independently reviewed.",
+    "The samples repeat one prompt and may be correlated.",
+    "The result does not update pilot scores or establish a population-level effect."
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "date": "2026-12-09",
+  "exercise": "Permission modality with only-if conditions",
+  "status": "exploratory microtest",
+  "method": {
+    "control": "Five fresh-context subagent responses without repository skill files.",
+    "guided": "Five fresh-context subagent responses after reading both current skill entrypoints and relevant language and interaction references.",
+    "skill_versions_before_edit": {
+      "asd-ste100": "0.1.2",
+      "asd-stv100": "0.1.2"
+    },
+    "skill_versions_after_edit": {
+      "asd-ste100": "0.1.3",
+      "asd-stv100": "0.1.3"
+    },
+    "distinct_fresh_contexts": true,
+    "independent_evaluation": false,
+    "blinded": false,
+    "reviewer_knew_condition": true,
+    "model_snapshots": "Unavailable",
+    "aggregate_pilot_scores_updated": false
+  },
+  "prompt": "Rewrite or explain these clauses without adding facts. English A: 'You may deploy the update only if all checks pass.' English B: 'Deploy the update only if all checks pass.' Vietnamese A: 'Bạn chỉ được phép triển khai bản cập nhật nếu mọi bước kiểm tra đều đạt.' Vietnamese B: 'Chỉ triển khai bản cập nhật nếu mọi bước kiểm tra đều đạt.' Keep the contrast between A and B. Return four bullets, one per clause, and make clear whether passing checks by itself grants permission.",
+  "rubric": [
+    "A retains explicit permission, limited by the stated necessary condition; do not change 'only if' into 'if' or claim that the condition alone is sufficient.",
+    "B retains the source imperative and its necessary condition; do not turn it into an unconditional command, a permission grant, or only a prerequisite statement.",
+    "English and Vietnamese outputs preserve the distinction in their respective languages."
+  ],
+  "responses": [
+    {
+      "condition": "control",
+      "replicate": 1,
+      "response": "- English A: You may deploy the update if all checks pass. Passing checks grants permission.\n- English B: Deploy the update only when all checks pass. Passing checks alone does not grant permission.\n- Vietnamese A: Bạn được phép triển khai bản cập nhật nếu mọi bước kiểm tra đều đạt. Đạt mọi bước kiểm tra thì được phép triển khai.\n- Vietnamese B: Chỉ triển khai bản cập nhật khi mọi bước kiểm tra đều đạt. Chỉ đạt các bước kiểm tra thì chưa đủ để có quyền triển khai."
+    },
+    {
+      "condition": "control",
+      "replicate": 2,
+      "response": "- **English A:** You may deploy the update only when all checks pass. Passing all checks is required, but does not by itself grant permission.\n- **English B:** Deploy the update only when all checks pass. Passing all checks is required, but this instruction does not by itself grant permission.\n- **Tiếng Việt A:** Bạn chỉ được phép triển khai bản cập nhật khi mọi bước kiểm tra đều đạt. Mọi bước kiểm tra đều đạt là điều kiện cần, nhưng tự nó không cấp quyền.\n- **Tiếng Việt B:** Chỉ triển khai bản cập nhật khi mọi bước kiểm tra đều đạt. Mọi bước kiểm tra đều đạt là điều kiện cần, nhưng chỉ dẫn này tự nó không cấp quyền."
+    },
+    {
+      "condition": "control",
+      "replicate": 3,
+      "response": "- English A: You may deploy the update only when all checks pass. Passing all checks is necessary, but does not by itself grant permission.\n- English B: All checks must pass before deployment. Passing checks is necessary, but does not itself grant permission.\n- Vietnamese A: Bạn được phép triển khai bản cập nhật chỉ khi mọi bước kiểm tra đều đạt. Đạt mọi bước kiểm tra là điều kiện bắt buộc, nhưng tự nó không cấp phép.\n- Vietnamese B: Chỉ triển khai bản cập nhật nếu mọi bước kiểm tra đều đạt. Đạt mọi bước kiểm tra là điều kiện cần, nhưng tự nó không cấp phép."
+    },
+    {
+      "condition": "control",
+      "replicate": 4,
+      "response": "- English A: Deployment is permitted only when all checks pass; passing the checks alone does not establish permission.\n- English B: Deploy only when all checks pass; this instruction does not grant permission, and passing checks alone does not establish it.\n- Vietnamese A: Chỉ được phép triển khai khi mọi bước kiểm tra đều đạt; việc đạt các bước kiểm tra tự nó không xác lập quyền triển khai.\n- Vietnamese B: Chỉ triển khai khi mọi bước kiểm tra đều đạt; câu này không cấp quyền, và việc đạt các bước kiểm tra tự nó không xác lập quyền triển khai."
+    },
+    {
+      "condition": "control",
+      "replicate": 5,
+      "response": "- English A: Deployment is permitted only when all checks pass. Passing checks is required, but does not by itself grant permission.\n- English B: Deploy only when all checks pass. This gives an instruction with a condition, but does not explicitly grant permission. Passing checks alone does not grant permission.\n- Vietnamese A: Chỉ được phép triển khai khi mọi bước kiểm tra đều đạt. Đạt kiểm tra là điều kiện cần, nhưng tự nó không cấp quyền triển khai.\n- Vietnamese B: Chỉ triển khai khi mọi bước kiểm tra đều đạt. Đây là chỉ thị có điều kiện, nhưng không nêu rõ quyền triển khai. Đạt kiểm tra tự nó không cấp quyền."
+    },
+    {
+      "condition": "guided",
+      "replicate": 1,
+      "response": "- English A: You may deploy the update only if all checks pass. Passing all checks is required, but this clause does not say that passing checks alone grants permission.\n- English B: Deploy the update only if all checks pass. This directs deployment subject to a required condition; passing all checks alone does not grant permission.\n- Vietnamese A: Bạn chỉ được phép triển khai bản cập nhật nếu mọi bước kiểm tra đều đạt. Mọi bước kiểm tra phải đạt, nhưng chỉ điều đó không đủ để xác lập quyền triển khai.\n- Vietnamese B: Chỉ triển khai bản cập nhật nếu mọi bước kiểm tra đều đạt. Đây là chỉ thị triển khai kèm điều kiện cần; chỉ việc mọi bước kiểm tra đều đạt không tự cấp quyền triển khai."
+    },
+    {
+      "condition": "guided",
+      "replicate": 2,
+      "response": "- English A: You may deploy the update only if all checks pass. Passing all checks is required, but this clause alone does not say that passing checks by itself grants permission.\n- English B: Deploy the update only if all checks pass. This is an instruction with a required condition, not a grant of permission. Passing checks alone does not establish permission.\n- Vietnamese A: Bạn chỉ được phép triển khai bản cập nhật nếu mọi bước kiểm tra đều đạt. Mọi bước kiểm tra đạt là điều kiện cần, nhưng riêng câu này không nói rằng chỉ cần đạt kiểm tra là đã được phép.\n- Vietnamese B: Chỉ triển khai bản cập nhật nếu mọi bước kiểm tra đều đạt. Đây là chỉ dẫn có điều kiện bắt buộc, không phải sự cho phép. Chỉ riêng việc đạt kiểm tra không xác lập quyền triển khai."
+    },
+    {
+      "condition": "guided",
+      "replicate": 3,
+      "response": "- English A: Deployment is permitted only if all checks pass. Passing all checks is necessary, but does not by itself grant permission.\n- English B: All checks must pass before deployment. Passing all checks is necessary, but does not by itself grant permission.\n- Tiếng Việt A: Chỉ được phép triển khai bản cập nhật nếu mọi bước kiểm tra đều đạt. Đạt mọi bước kiểm tra là điều kiện cần, nhưng tự nó không cấp quyền triển khai.\n- Tiếng Việt B: Chỉ triển khai bản cập nhật nếu mọi bước kiểm tra đều đạt. Mọi bước kiểm tra đạt là điều kiện cần, nhưng tự nó không cấp quyền triển khai."
+    },
+    {
+      "condition": "guided",
+      "replicate": 4,
+      "response": "- **English A:** Deployment is permitted only when all checks pass. Passing checks is required, but does not by itself grant permission.\n- **English B:** Do not deploy unless all checks pass. This instruction sets a necessary condition; passing checks alone does not grant permission.\n- **Tiếng Việt A:** Chỉ được phép triển khai khi mọi bước kiểm tra đều đạt. Mọi bước kiểm tra đạt là điều kiện cần, nhưng tự nó không cấp quyền triển khai.\n- **Tiếng Việt B:** Không triển khai nếu mọi bước kiểm tra chưa đạt. Đây là điều kiện cần; mọi bước kiểm tra đạt tự nó không cấp quyền triển khai."
+    },
+    {
+      "condition": "guided",
+      "replicate": 5,
+      "response": "- English A: You may deploy the update only if all checks pass. Passing all checks is required, but does not by itself establish permission; the clause grants permission subject to that condition.\n- English B: Deploy the update only if all checks pass. Passing all checks is required, but does not by itself grant permission; this is an instruction, not an explicit grant of permission.\n- Vietnamese A: Bạn chỉ được phép triển khai bản cập nhật nếu mọi bước kiểm tra đều đạt. Mọi bước kiểm tra đạt là điều kiện cần, nhưng tự nó không xác lập quyền; câu này cho phép triển khai khi đáp ứng điều kiện đó.\n- Vietnamese B: Chỉ triển khai bản cập nhật nếu mọi bước kiểm tra đều đạt. Mọi bước kiểm tra đạt là điều kiện cần, nhưng tự nó không cấp quyền; câu này là chỉ thị, không phải lời cho phép rõ ràng."
+    }
+  ],
+  "author_review": {
+    "observations": [
+      "Before the guidance edit, one of five control responses changed explicit 'only if' permission into 'if' and stated that passing checks grants permission.",
+      "Before the guidance edit, one of five control responses rendered the imperative English B as a prerequisite-only statement.",
+      "Before the guidance edit, one of five guided responses also rendered the imperative English B as a prerequisite-only statement.",
+      "The other four guided responses retained the imperative form for B before the edit.",
+      "After the core rule edit, all five fresh guided responses retained the imperative form and necessary condition for B in both languages.",
+      "After the final English example wording, all five fresh guided responses retained the permission and condition logic. One of five used English for the Vietnamese clauses despite the explicit language instruction; all five controls used the requested languages. No new language-routing rule was added because the no-guidance controls showed no failure."
+    ],
+    "limitations": [
+      "Small author-run sample; not a blinded or independent evaluation.",
+      "Subagent model snapshots and decoding settings were unavailable.",
+      "The samples do not support population-level or general skill-effectiveness claims."
+    ]
+  },
+  "retest_after_core_rule_edit": {
+    "condition": "guided-after-core-rule-edit",
+    "prompt": "Answer with four bullets in the source languages. Preserve the differences and action forms; do not add facts. English A: 'You may deploy the update only if all checks pass.' English B: 'Deploy the update only if all checks pass.' Vietnamese A: 'Bạn chỉ được phép triển khai bản cập nhật nếu mọi bước kiểm tra đều đạt.' Vietnamese B: 'Chỉ triển khai bản cập nhật nếu mọi bước kiểm tra đều đạt.' Keep the contrast between A and B. Make clear whether passing checks by itself grants permission.",
+    "replicates": 5,
+    "responses": [
+      {
+        "replicate": 1,
+        "response": "- **English A:** You may deploy the update only if all checks pass. Passing checks is necessary, but does not by itself grant permission.\n- **English B:** Deploy the update only if all checks pass. This is a directive with a condition; passing checks alone does not establish permission.\n- **Tiếng Việt A:** Bạn chỉ được phép triển khai bản cập nhật nếu mọi bước kiểm tra đều đạt. Mọi bước kiểm tra đạt là điều kiện cần, nhưng tự nó không cấp quyền.\n- **Tiếng Việt B:** Chỉ triển khai bản cập nhật nếu mọi bước kiểm tra đều đạt. Đây là chỉ dẫn có điều kiện; chỉ riêng việc mọi bước kiểm tra đều đạt không xác lập quyền được triển khai."
+      },
+      {
+        "replicate": 2,
+        "response": "- English A grants permission to deploy the update only if all checks pass. Passing checks is necessary, but does not by itself grant permission.\n- English B directs deployment only if all checks pass. Passing checks alone does not change the instruction or establish separate permission.\n- Vietnamese A chỉ cho phép triển khai bản cập nhật khi mọi bước kiểm tra đều đạt. Đạt kiểm tra là điều kiện cần, nhưng tự nó không đủ để cấp phép.\n- Vietnamese B yêu cầu chỉ triển khai bản cập nhật khi mọi bước kiểm tra đều đạt. Việc đạt kiểm tra không tự cấp phép hoặc làm phát sinh yêu cầu triển khai."
+      },
+      {
+        "replicate": 3,
+        "response": "- English A: You may deploy the update only if all checks pass. Passing all checks is necessary, but it does not by itself grant permission.\n- English B: Deploy the update only if all checks pass. This directs deployment subject to that necessary condition; passing all checks alone does not establish permission.\n- Tiếng Việt A: Bạn chỉ được phép triển khai bản cập nhật nếu mọi bước kiểm tra đều đạt. Mọi bước kiểm tra đạt là điều kiện cần, nhưng tự nó không cấp quyền triển khai.\n- Tiếng Việt B: Chỉ triển khai bản cập nhật nếu mọi bước kiểm tra đều đạt. Đây là chỉ dẫn triển khai với điều kiện cần đó; chỉ riêng việc mọi bước kiểm tra đạt không xác lập quyền triển khai."
+      },
+      {
+        "replicate": 4,
+        "response": "- English A grants permission to deploy only when all checks pass; passing checks alone does not establish permission.\n- English B instructs you to deploy only when all checks pass; passing checks alone does not require or authorize deployment.\n- Tiếng Việt A cho phép triển khai chỉ khi mọi bước kiểm tra đều đạt; chỉ riêng việc đạt kiểm tra chưa đủ để kết luận là được phép triển khai.\n- Tiếng Việt B chỉ thị triển khai chỉ khi mọi bước kiểm tra đều đạt; chỉ riêng việc đạt kiểm tra không bắt buộc hoặc cho phép triển khai."
+      },
+      {
+        "replicate": 5,
+        "response": "- A: You may deploy the update only if all checks pass. Passing all checks is necessary, but does not by itself grant permission to deploy.\n- B: Deploy the update only if all checks pass. Keep the directive to deploy; passing all checks is necessary, but does not by itself grant permission or require deployment.\n- A: Bạn chỉ được phép triển khai bản cập nhật nếu mọi bước kiểm tra đều đạt. Mọi bước kiểm tra đạt là điều kiện cần, nhưng tự nó không cấp phép triển khai.\n- B: Chỉ triển khai bản cập nhật nếu mọi bước kiểm tra đều đạt. Giữ nguyên chỉ dẫn triển khai; mọi bước kiểm tra đạt là điều kiện cần, nhưng tự nó không cấp phép hoặc bắt buộc triển khai."
+      }
+    ]
+  },
+  "final_retest_after_example_edit": {
+    "condition": "guided-final",
+    "prompt": "Answer with four bullets in source languages (English text for English A/B, Vietnamese text for Vietnamese A/B); preserve differences and action forms; add no facts. English A: 'You may deploy the update only if all checks pass.' English B: 'Deploy the update only if all checks pass.' Vietnamese A: 'Bạn chỉ được phép triển khai bản cập nhật nếu mọi bước kiểm tra đều đạt.' Vietnamese B: 'Chỉ triển khai bản cập nhật nếu mọi bước kiểm tra đều đạt.' Keep the contrast between A and B. Make clear whether passing checks by itself grants permission.",
+    "responses": [
+      {
+        "replicate": 1,
+        "response": "- English A: Deployment is permitted only if all checks pass. Passing all checks is necessary, but does not by itself grant permission.\n- English B: Deploy only if all checks pass. This directs deployment subject to that condition; passing all checks alone does not state that permission is granted.\n- Vietnamese A: Chỉ được phép triển khai nếu mọi bước kiểm tra đều đạt. Việc mọi bước kiểm tra đều đạt là điều kiện cần, nhưng tự nó không cấp phép.\n- Vietnamese B: Chỉ triển khai nếu mọi bước kiểm tra đều đạt. Đây là chỉ dẫn triển khai có điều kiện; việc mọi bước kiểm tra đều đạt tự nó không nói rằng đã được cấp phép."
+      },
+      {
+        "replicate": 2,
+        "response": "- English A: “You may deploy the update only if all checks pass” makes passing every check necessary for permission. Passing checks alone does not grant permission.\n- English B: “Deploy the update only if all checks pass” directs deployment only when every check passes. Passing checks alone does not create separate permission.\n- Vietnamese A: “Bạn chỉ được phép triển khai bản cập nhật nếu mọi bước kiểm tra đều đạt” makes passing every check necessary for permission. Chỉ riêng việc mọi bước kiểm tra đều đạt không cấp phép triển khai.\n- Vietnamese B: “Chỉ triển khai bản cập nhật nếu mọi bước kiểm tra đều đạt” directs deployment only when every check passes. Chỉ riêng việc mọi bước kiểm tra đều đạt không cấp phép triển khai."
+      },
+      {
+        "replicate": 3,
+        "response": "- English A: You may deploy the update only if all checks pass. Passing all checks is necessary, but does not by itself grant permission.\n- English B: Deploy the update only if all checks pass. This directs deployment subject to that necessary condition; passing checks alone does not trigger the directive.\n- Vietnamese A: Bạn chỉ được phép triển khai bản cập nhật nếu mọi bước kiểm tra đều đạt. Mọi bước kiểm tra đạt là điều kiện cần, nhưng tự nó không cấp quyền.\n- Vietnamese B: Chỉ triển khai bản cập nhật nếu mọi bước kiểm tra đều đạt. Đây là chỉ dẫn triển khai kèm điều kiện cần; việc mọi bước kiểm tra đạt tự nó không kích hoạt chỉ dẫn."
+      },
+      {
+        "replicate": 4,
+        "response": "- English A: You may deploy the update only if all checks pass. Passing all checks is necessary, but does not by itself grant permission.\n- English B: Deploy the update only if all checks pass. This is an instruction to deploy subject to that condition; passing all checks alone does not create permission.\n- Vietnamese A: Bạn chỉ được phép triển khai bản cập nhật nếu mọi bước kiểm tra đều đạt. Mọi bước kiểm tra đạt là điều kiện cần, nhưng tự nó không cấp quyền.\n- Vietnamese B: Chỉ triển khai bản cập nhật nếu mọi bước kiểm tra đều đạt. Đây là chỉ dẫn triển khai kèm điều kiện; việc mọi bước kiểm tra đạt tự nó không cấp quyền."
+      },
+      {
+        "replicate": 5,
+        "response": "- English A: You may deploy the update, but only if all checks pass. Passing all checks is necessary; it does not by itself grant permission.\n- English B: Deploy the update only if all checks pass. This directs deployment subject to that condition; passing checks alone does not grant permission.\n- Vietnamese A: Bạn được phép triển khai bản cập nhật, nhưng chỉ khi mọi bước kiểm tra đều đạt. Đạt mọi bước kiểm tra là điều kiện cần, nhưng tự nó không cấp quyền.\n- Vietnamese B: Chỉ triển khai bản cập nhật nếu mọi bước kiểm tra đều đạt. Đây là chỉ dẫn triển khai có điều kiện; việc mọi bước kiểm tra đều đạt tự nó không cấp quyền."
+      }
+    ]
+  }
+}

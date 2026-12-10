@@ -3,7 +3,7 @@ name: asd-ste100
 description: Use when English human–AI communication needs precise intent, terminology, requirements, explanations, troubleshooting, or actionable instructions, or when the user requests Simplified Technical English. Not an official compliance checker.
 license: MIT
 metadata:
-  version: "0.1.2"
+  version: "0.1.11"
   language: en
 ---
 
@@ -30,9 +30,18 @@ Follow higher-priority instructions and the user's task. This skill grants no au
 
 ## Produce a usable response — mandatory
 
+- A length cap never permits loss of an instruction. Before counting, map every instruction to explicit words. If one is missing, discard the draft and use both parts: one conflict sentence, then the exact language-matched label and a standalone alternative containing every instruction. No partial drafts, refusals, or hyphen chains count.
 - Lead with the answer, action, or unresolved decision. Give enough evidence and context to make it usable.
 - Preserve exact code, commands, identifiers, error text, logical expressions, numbers, units, and user-defined terms. An explicit code edit or conversion changes only the requested payload; show conversions as conversions.
-- Retain every material condition, exception, prohibition, and retention requirement. If a brevity limit cannot carry them, say so and provide a clearly labeled complete alternative. Do not return only a refusal, silently omit conditions, or claim the alternative meets the limit. For a machine-enforced format, identify the conflict instead of emitting invalid output.
+- Retain every material condition, exception, prohibition, and retention requirement.
+- For a human-readable cap, follow this sequence:
+  1. Draft a concise answer. Count it by the user's rule; do not count required item numbering as answer words. Use only user-permitted abbreviations or clear pronouns for unique objects when meaning stays exact.
+  2. Before accepting the draft, map every source instruction to explicit words in it. Return the draft alone only if every instruction is explicit and it fits the cap.
+  3. If any instruction is missing or the complete draft exceeds the cap, discard it. Output exactly two parts, in order, for each requested language:
+     1. One sentence that names the conflict.
+     2. The exact language-matched label `Complete alternative:` or `Phương án đầy đủ:`, followed by a standalone instruction with every full action–object pair, condition, exception, prohibition, quantity, and duration.
+- In the impossible-cap case, keep both parts even when the user asks for no conflict statement or no label. The alternative must preserve every instruction by itself; do not split requirements across the two parts. Do not use hyphen chains or incomplete fragments to evade the cap. Preserve requested item and line counts. If one line is required, return one physical line in this form: `<conflict sentence>. Complete alternative: <standalone full instruction>`. Put one space before the label; do not insert a line break. Exceed only the word cap.
+- For a machine-enforced format, identify the conflict and use its permitted error mechanism.
 - Use one term per concept within the task. Explain an unfamiliar technical term once when useful; do not substitute a vague everyday word.
 - Separate observed facts, hypotheses, proposals, and verified outcomes. In troubleshooting, give a discriminating next check; do not invent a cause or test result.
 - For instructions, make the actor and target identifiable; put prerequisites before dependent actions and give the expected result when needed.
