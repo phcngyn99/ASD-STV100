@@ -89,3 +89,14 @@ Result: lead-alone 4/8 — the end-of-skill recap did not reduce announcements (
 | 44 | hedged | Is Wi-Fi security guaranteed by WPA2? | No | Y | Y (directly after lead) | — |
 
 Result: lead-alone 7/8 — the nudge's "never announce the skill in the reply" eliminated the announcement pattern (0/8 vs 4/8). Full shape conformance 5/8. Residual pattern: prose between the lead and the visual (rows 39 attached-clause, 41, 42 = 3/8). Gathering more evidence before the next cycle.
+
+| 45 | yes-no | Does DNS mainly use TCP? | No. | Y | Y (directly after lead) | — |
+| 46 | yes-no | Is HTML a programming language? | No. | Y (prose line 2) | Y | — |
+| 47 | single-fact | What does CPU stand for? | Central Processing Unit | Y | Y (directly after lead) | — |
+| 48 | comparison | Compare TCP and UDP. | Reliability versus speed. | Y | Y (directly after lead) | — |
+| 49 | single-fact | What year was the first iPhone released? | 2007 | Y | Y (directly after lead) | — |
+| 50 | yes-no | Is SSL the modern term for TLS? | No. | Y | Y (directly after lead) | — |
+
+(These six rows run on the same cycle-5 install, skill 0.2.4 / plugin v0.2.9.)
+
+Milestone: 50 tests logged. Cycle-5 window (rows 37–50): lead-alone 13/14, full conformance 11/14, announcements 0/14 (fixed), prose-between 3/14 (rows 41, 42, 46) — meets the 3-shared-failure threshold. Cycle 6: extend the worked example's negative example to cover the prose-between ("no sentence sits between the lead and the table — that sentence belongs in a bullet").
