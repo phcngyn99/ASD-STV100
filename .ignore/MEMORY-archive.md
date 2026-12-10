@@ -27,3 +27,10 @@
   - [x] 3. Version 0.2.1 + docs
   - [x] 4. Battery + harness
   - [x] 5. Release v0.2.1 + install (global pin update) — after merge and gate
+- 2026-12-10: Started docs tldr+vfc treatment — design `docs/superpowers/design/2026-12-10-docs-tldr-vfc.md`, plan `docs/superpowers/plans/2026-12-10-docs-tldr-vfc.md`, branch `feature/docs-tldr-vfc` in worktree `.worktrees/docs-tldr-vfc` (from synced `develop`). Owner directive: all docs lead with tldr blocks and vfc structure; additive, zero facts removed.
+  - [x] 1. README quick-facts lead
+  - [x] 2. design.md + decisions.md leads
+  - [x] 3. acceptance.md + research.md + vfc.md leads + plugin field guide
+  - [x] 4. Seven dated records + chain table
+  - [x] 5. Battery + pattern check
+  - [x] 6. Review, merge, archive
