@@ -2,12 +2,12 @@
 name: tldr
 description: Give a short read or TL;DR when the user asks for a quick takeaway or essentials-only answer. Preserve complete meaning and exact output requirements.
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
 ---
 
 # TL;DR: Essential information in ten seconds
 
-## The shape (this rule outranks every other instruction, including greetings and addresses)
+## The shape (this rule governs the reply's first line and outranks greetings, addresses, and skill announcements; the plain-text and machine-format exceptions still apply)
 
 ```
 <lead>
@@ -18,6 +18,20 @@ metadata:
 ```
 
 The first line of the reply is the lead and nothing else: one word (yes, no, a number, a name) when one word carries the verdict, otherwise the shortest phrase that does. The line contains no greeting, no user address (no "Captain"), no skill announcement ("Using $tldr …"), no em-dash clause, and no sentence. Every explanation, qualification, and caveat lives in the bullets after the visual — never on the lead line. When other instructions ask you to address the user or announce the skill, that text goes after the visual or is omitted; it never takes the first line.
+
+A complete small example — "Does SSH use port 22 by default? tldr" — produces exactly:
+
+```
+Yes
+
+| Fact | Value |
+|---|---|
+| Default SSH port | 22 |
+
+- A nonstandard port is set in sshd_config; restart sshd to apply.
+```
+
+The first line is the single word `Yes` alone. It is not "Yes, it is." and not "Yes — SSH uses port 22."
 
 Make the answer understandable in roughly ten seconds. This is a presentation target, not a guarantee of reading speed or comprehension. Complete the underlying task with the usual care; shorten the presentation, not the investigation.
 
@@ -42,17 +56,7 @@ If the matching skill is unavailable, continue with the safeguards below. Do not
 1. Identify the one thing the reader needs to understand or decide. The first line of the reply is the lead and nothing else — no punctuation after it, no em-dash clause, no sentence on that line. The lead is one word (yes, no, a number, a name) when one word carries the verdict; otherwise the shortest phrase that does. When the verdict needs qualification, keep the qualification in the bullets — do not attach it to the lead.
 2. Keep only facts that change that understanding, decision, or next action. Include a next action only when useful or requested.
 3. Aim for about 30 words in English, preferably up to three short bullets. Treat this as an editorial budget for prose, not a measured reading rate. For Vietnamese and other languages, prefer equally brief, natural phrasing rather than forcing an English word count.
-4. Include exactly one compact table or one small ASCII diagram in every answer — no exceptions. Follow this shape exactly (except when the user requests plain text, prose, or a machine-readable format):
-
-```
-<lead>
-<the small table, or the labeled sketch>
-- <bullet>
-- <bullet>
-- <bullet>
-```
-
-The first line of the reply is the lead and nothing else. The table is small, two or three columns, for parallel facts, options, states, or steps — or use a minimal labeled ASCII sketch when a relationship or sequence matters more than the facts. The longer answer is up to three bullets that stay within the ten-second read and carry conditions, exceptions, caveats, or the next action; do not fold them into table cells to avoid the list. A single-fact answer still gets a table: one row, the fact and its state or timestamp. Keep the visual small; it presents the facts already stated, it never replaces the answer. Omit greetings, recaps, background, repeated conclusions, optional examples, and offers to expand. Explain an essential unfamiliar term in place.
+4. Include exactly one compact table or one small ASCII diagram in every answer — no exceptions. Follow the shape at the top of this skill exactly — except when the user requests plain text, prose, or a machine-readable format; then follow the requested format and skip the table. The table is small, two or three columns, for parallel facts, options, states, or steps — or use a minimal labeled ASCII sketch when a relationship or sequence matters more than the facts. The longer answer is up to three bullets that stay within the ten-second read and carry conditions, exceptions, caveats, or the next action; do not fold them into table cells to avoid the list. A single-fact answer still gets a table: one row, the fact and its state or timestamp. Keep the visual small; it presents the facts already stated, it never replaces the answer. Omit greetings, recaps, background, repeated conclusions, optional examples, and offers to expand. Explain an essential unfamiliar term in place.
 
 ## Preserve meaning
 
