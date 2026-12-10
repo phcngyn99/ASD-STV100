@@ -7,7 +7,7 @@ Date: 2026-12-10. Status: design validated in conversation; owner confirmed the 
 - What: a GitHub Actions CI workflow verifying every push/PR to `main` and `develop`, and a tag-driven release workflow publishing one zip per skill package plus a combined zip.
 - Why: every change gets the maintainer's verification battery automatically; releases become repeatable and byte-identical to their tag.
 - Who: the maintainer, and consumers installing the packages from GitHub releases.
-- Constraints: public repo (`phcngyn99/ASD-STV100`); no secrets beyond `GITHUB_TOKEN`; pinned tooling (`skills@1.10.0`, Python 3.12, Node 22, action SHAs).
+- Constraints: public repo (address as configured on the remote); no secrets beyond `GITHUB_TOKEN`; pinned tooling (`skills@1.10.0`, Python 3.12, Node 22, action SHAs).
 - Non-goals: no registry publication, no multi-OS matrix, no auto-releases, no global-install story changes.
 
 ## Assumptions
@@ -56,7 +56,7 @@ Trigger: push of `v*` tags. One job, permissions `contents: write`:
 
 ### Privacy gate (`scripts/check_privacy.py`)
 
-- Scans `git ls-files` tracked files only; named pattern constants (`FinNguyen`, `/root/`, `not-finn`, `phcngyn99`, home-path forms); exit 1 with `file:line` context on hits; `--allow-pattern` escape hatch versioned in the repo.
+- Scans `git ls-files` tracked files only; named pattern constants covering the same markers the scrub removes (personal home paths, host agent identifiers, personal name, working-directory name, GitHub handle); exit 1 with `file:line` context on hits; `--allow-pattern` escape hatch versioned in the repo. The script and its own test file are excluded from the scan because they must carry the pattern literals; pattern matches never fire on the public repository address form `handle/repo-name`.
 - Runs first in CI and again in the release job.
 - Grep-class matching only; no secret scanning (different threat model; repo holds no credentials).
 
