@@ -21,3 +21,9 @@
   - [x] 4. Docs
   - [x] 5. Battery + harness
   - [x] 6. Release v0.2.0 + global install (config: asdstv100 pinned; ashleycode trio as directory) — after merge and gate
+- 2026-12-10: Started asdstv100 tldr-default nudge — design `docs/superpowers/design/2026-12-10-asdstv100-tldr-default.md`, plan `docs/superpowers/plans/2026-12-10-asdstv100-tldr-default.md`, branch `feature/asdstv100-tldr-default` in worktree `.worktrees/asdstv100-tldr-default` (from synced `develop`). Owner directive: every substantive reply defaults to the tldr presentation, delivered through the nudge; release v0.2.1 and update the global pin.
+  - [x] 1. Content test, TDD
+  - [x] 2. Nudge text
+  - [x] 3. Version 0.2.1 + docs
+  - [x] 4. Battery + harness
+  - [x] 5. Release v0.2.1 + install (global pin update) — after merge and gate
