@@ -2,7 +2,7 @@
 name: in10s
 description: Give a short read or TL;DR when the user asks for a quick takeaway or essentials-only answer. Preserve complete meaning and exact output requirements.
 metadata:
-  version: "0.1.2"
+  version: "0.1.4"
 ---
 
 # In10s: Essential information in ten seconds
@@ -30,7 +30,7 @@ If the matching skill is unavailable, continue with the safeguards below. Do not
 1. Identify the one thing the reader needs to understand or decide. Lead with that answer or core concept.
 2. Keep only facts that change that understanding, decision, or next action. Include a next action only when useful or requested.
 3. Aim for about 30 words in English, preferably one short paragraph or up to three short bullets. Treat this as an editorial budget for prose, not a measured reading rate. For Vietnamese and other languages, prefer equally brief, natural phrasing rather than forcing an English word count.
-4. Include at least one compact table whenever the answer has more than one fact to present. Lead with one or two sentences of text, then a small two- or three-column table for parallel facts, options, states, or steps — whichever makes the comparison scannable. Skip the table only when the answer is a single fact that a table cannot sharpen; say nothing about the omission. Omit greetings, recaps, background, repeated conclusions, optional examples, and offers to expand. Explain an essential unfamiliar term in place.
+4. Include at least one compact table whenever the answer has more than one fact to present. Lead with one or two sentences of text, then a small two- or three-column table for parallel facts, options, states, or steps — whichever makes the comparison scannable. After the table, list anything that is not a plain fact row — conditions, exceptions, caveats, or the next action — as up to three short bullets; do not fold them into table cells to avoid the list. Skip the table only when the answer is a single fact that a table cannot sharpen; say nothing about the omission. Omit greetings, recaps, background, repeated conclusions, optional examples, and offers to expand. Explain an essential unfamiliar term in place.
 
 ## Preserve meaning
 
