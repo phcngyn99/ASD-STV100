@@ -27,7 +27,7 @@ A plugin is one JavaScript (or TypeScript) module — zero dependencies recommen
 }
 ```
 
-The module's default export is `{ id, setup }`. OpenCode calls `setup(ctx)` once per generation and passes the **hook context**:
+The module's default export is `{ id, setup }`. OpenCode calls `setup(ctx)` once, when the plugin loads, and passes the **hook context**:
 
 | Context member | What it gives you |
 | --- | --- |
