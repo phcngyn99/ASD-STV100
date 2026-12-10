@@ -31,7 +31,7 @@ Yes
 - A nonstandard port is set in sshd_config; restart sshd to apply.
 ```
 
-The first line is the single word `Yes` alone. It is not "Yes, it is." and not "Yes — SSH uses port 22." No sentence sits between the lead and the table, either — a sentence like "SSH uses TCP port 22 by default." belongs in a bullet, not between the lead and the visual.
+The first line is the single word `Yes` alone. It is not "Yes, it is." and not "Yes — SSH uses port 22." No sentence sits between the lead and the table, either — a sentence like "SSH uses TCP port 22 by default." belongs in a bullet, or is omitted when it would only repeat the table, not between the lead and the visual.
 
 Make the answer understandable in roughly ten seconds. This is a presentation target, not a guarantee of reading speed or comprehension. Complete the underlying task with the usual care; shorten the presentation, not the investigation.
 

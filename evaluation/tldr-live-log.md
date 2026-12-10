@@ -73,7 +73,7 @@ Result: lead-alone 5/8 (up from 3/6). Announcements on line 1: 3/8 (rows 24, 25,
 | 35 | numeric | How many DNS root servers are there? | Using tldr to answer in essentials-only form. | N (lead `13` line 2, prose line 3) | Y | — |
 | 36 | yes-no | Is YAML a superset of JSON? | Yes | Y (prose line 2) | Y | — |
 
-Result: lead-alone 4/8 — the end-of-skill recap did not reduce announcements (4/8, same as cycle 3's 3/8). Prose-between persists (5/8). Hypothesis: the announcements trace to the superpowers plugin's standing "announce 'Using [skill] to [purpose]'" instruction, which the skill text cannot outcompete; the plugin's own injected nudge is the strongest position we control. Cycle 5: amend the nudge's Default presentation line — reply opens with the lead followed immediately by the visual, and never announces the skill.
+Result: lead-alone 4/8 — the end-of-skill recap did not reduce announcements (4/8, same as cycle 3's 3/8). Prose-between persists (4/8; corrected count — the raw capture is no longer available for recheck, so the earlier 5/8 was restated from the table). Hypothesis: the announcements trace to the superpowers plugin's standing "announce 'Using [skill] to [purpose]'" instruction, which the skill text cannot outcompete; the plugin's own injected nudge is the strongest position we control. Cycle 5: amend the nudge's Default presentation line — reply opens with the lead followed immediately by the visual, and never announces the skill.
 
 ## Confirmation tests after cycle 5 (skill 0.2.4, plugin v0.2.9 — nudge: opens-with-lead, never announce)
 
@@ -88,7 +88,7 @@ Result: lead-alone 4/8 — the end-of-skill recap did not reduce announcements (
 | 43 | single-fact | Who created the Linux kernel? | Linus Torvalds. | Y | Y (directly after lead) | — |
 | 44 | hedged | Is Wi-Fi security guaranteed by WPA2? | No | Y | Y (directly after lead) | — |
 
-Result: lead-alone 7/8 — the nudge's "never announce the skill in the reply" eliminated the announcement pattern (0/8 vs 4/8). Full shape conformance 5/8. Residual pattern: prose between the lead and the visual (rows 39 attached-clause, 41, 42 = 3/8). Gathering more evidence before the next cycle.
+Result: lead-alone 7/8 — the nudge's "never announce the skill in the reply" eliminated the announcement pattern (0/8 vs 4/8). Full shape conformance 4/8. Residual pattern: prose between the lead and the visual (rows 39 attached-clause, 41, 42 = 3/8). Gathering more evidence before the next cycle.
 
 | 45 | yes-no | Does DNS mainly use TCP? | No. | Y | Y (directly after lead) | — |
 | 46 | yes-no | Is HTML a programming language? | No. | Y (prose line 2) | Y | — |
@@ -99,4 +99,4 @@ Result: lead-alone 7/8 — the nudge's "never announce the skill in the reply" e
 
 (These six rows run on the same cycle-5 install, skill 0.2.4 / plugin v0.2.9.)
 
-Milestone: 50 tests logged. Cycle-5 window (rows 37–50): lead-alone 13/14, full conformance 11/14, announcements 0/14 (fixed), prose-between 3/14 (rows 41, 42, 46) — meets the 3-shared-failure threshold. Cycle 6: extend the worked example's negative example to cover the prose-between ("no sentence sits between the lead and the table — that sentence belongs in a bullet").
+Milestone: 50 tests logged. Cycle-5 window (rows 37–50): lead-alone 13/14, full conformance 10/14 (corrected from an initial 11/14 miscount), announcements 0/14 (fixed), prose-between 3/14 (rows 41, 42, 46) — meets the 3-shared-failure threshold. Cycle 6: extend the worked example's negative example to cover the prose-between ("no sentence sits between the lead and the table — that sentence belongs in a bullet").
