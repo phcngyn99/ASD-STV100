@@ -1,5 +1,23 @@
 # ASD skills plugin — all request shapes — design
 
+## TL;DR
+
+Decided registering the nudge on all three request shapes, closing the prompt-cache divergence (superpowers #2391).
+
+### Plugin record chain
+
+| Record | Decision | Status |
+| --- | --- | --- |
+| `2026-12-10-asd-plugin` | `asd-skills`: nudge-only, `context` hook, no registration | Superseded by `asdstv100` |
+| `2026-12-10-asd-plugin-hardening` | `setup()` can never throw: entry guard, contained registration, client validation | Active |
+| `2026-12-10-asd-plugin-shapes` | Register the nudge on `context`, `compaction`, `generate` | Active |
+| `2026-12-10-asd-plugin-guard` | Signature-based re-injection guard scanning all of `system` | Active |
+| `2026-12-10-asdstv100-plugin` | Rename to `asdstv100` v0.2.0; register all four skills | Active |
+| `2026-12-10-asdstv100-tldr-default` | v0.2.1: every substantive reply defaults to the tldr presentation | Active |
+| `2026-12-10-docs-tldr-vfc` | All docs lead with tldr blocks and vfc structure | This record |
+
+Caveat: bodies below are preserved verbatim; this block only leads them.
+
 Date: 2026-12-10. Status: directed by the owner ("do our plugin the same as the superpowers one"), informed by the hardening session. Companion to `2026-12-10-asd-plugin-hardening.md`, whose guards this change keeps unchanged.
 
 ## Intent and why

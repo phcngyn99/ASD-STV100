@@ -1,5 +1,23 @@
 # ASD skills plugin — marker guard fix — design
 
+## TL;DR
+
+Decided the signature-based re-injection guard, after the parity audit found the `system[0]` guard could never fire.
+
+### Plugin record chain
+
+| Record | Decision | Status |
+| --- | --- | --- |
+| `2026-12-10-asd-plugin` | `asd-skills`: nudge-only, `context` hook, no registration | Superseded by `asdstv100` |
+| `2026-12-10-asd-plugin-hardening` | `setup()` can never throw: entry guard, contained registration, client validation | Active |
+| `2026-12-10-asd-plugin-shapes` | Register the nudge on `context`, `compaction`, `generate` | Active |
+| `2026-12-10-asd-plugin-guard` | Signature-based re-injection guard scanning all of `system` | Active |
+| `2026-12-10-asdstv100-plugin` | Rename to `asdstv100` v0.2.0; register all four skills | Active |
+| `2026-12-10-asdstv100-tldr-default` | v0.2.1: every substantive reply defaults to the tldr presentation | Active |
+| `2026-12-10-docs-tldr-vfc` | All docs lead with tldr blocks and vfc structure | This record |
+
+Caveat: bodies below are preserved verbatim; this block only leads them.
+
 Date: 2026-12-10. Status: directed by the owner after the superpowers parity audit ("yes"). Companion to `2026-12-10-asd-plugin-shapes.md`.
 
 ## Intent and why

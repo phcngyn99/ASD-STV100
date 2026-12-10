@@ -1,5 +1,23 @@
 # asdstv100 — tldr by default — design
 
+## TL;DR
+
+Decided the v0.2.1 nudge line: every substantive reply defaults to the tldr presentation, as the owner's standing instruction.
+
+### Plugin record chain
+
+| Record | Decision | Status |
+| --- | --- | --- |
+| `2026-12-10-asd-plugin` | `asd-skills`: nudge-only, `context` hook, no registration | Superseded by `asdstv100` |
+| `2026-12-10-asd-plugin-hardening` | `setup()` can never throw: entry guard, contained registration, client validation | Active |
+| `2026-12-10-asd-plugin-shapes` | Register the nudge on `context`, `compaction`, `generate` | Active |
+| `2026-12-10-asd-plugin-guard` | Signature-based re-injection guard scanning all of `system` | Active |
+| `2026-12-10-asdstv100-plugin` | Rename to `asdstv100` v0.2.0; register all four skills | Active |
+| `2026-12-10-asdstv100-tldr-default` | v0.2.1: every substantive reply defaults to the tldr presentation | Active |
+| `2026-12-10-docs-tldr-vfc` | All docs lead with tldr blocks and vfc structure | This record |
+
+Caveat: bodies below are preserved verbatim; this block only leads them.
+
 Date: 2026-12-10. Status: directed by the owner ("i want it always answer me in tldr by default, so we gonna do it with plugin"). Amends `2026-12-10-asdstv100-plugin.md` D4 ("nudge text unchanged") and the decision-log entry that rejected a tldr-first nudge.
 
 ## Intent and why
