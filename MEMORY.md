@@ -5,7 +5,7 @@
   - [x] 2. design.md + decisions.md leads
   - [x] 3. acceptance.md + research.md + vfc.md leads + plugin field guide
   - [x] 4. Seven dated records + chain table
-  - [ ] 5. Battery + pattern check
+  - [x] 5. Battery + pattern check
   - [ ] 6. Review, merge, archive
 
 - 2026-12-10: Started CI + GitHub releases workflow — design at `docs/superpowers/design/2026-12-10-ci-release.md`, plan at `docs/superpowers/plans/2026-12-10-ci-release.md`, branch `feature/ci-release` in worktree `.worktrees/ci-release` (from synced `develop`).
