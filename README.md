@@ -1,5 +1,20 @@
 # Controlled technical communication for human–AI work
 
+## TL;DR
+
+This repository ships four communication skill packages plus the `asdstv100` OpenCode plugin that installs them everywhere and nudges every reply. Answer first:
+
+| Fact | Value |
+|---|---|
+| Plugin | `asdstv100` v0.2.1 (OpenCode, git-installed, pinned) |
+| Skills | `asd-ste100`, `asd-stv100`, `tldr`, `vfc` — registered by the plugin |
+| Install | `plugins: ["asdstv100@git+https://github.com/phcngyn99/ASD-STV100.git#v0.2.1"]` |
+| Nudge | Every request carries a pointer; every substantive reply defaults to the tldr presentation |
+| Verification | 27 node tests, Python battery, CI, standalone harness |
+| Other hosts | Codex / Claude Code install copies from `skills/` (see below) |
+
+Caveats: the plugin is encouragement, not enforcement; `tldr` fires when you ask for a short read or the essentials, and every substantive reply defaults to it (v0.2.1). Full detail below.
+
 Four independently installable Agent Skills help agents interpret requests and communicate precise, usable answers:
 
 - **asd-ste100**: English, informed by ASD-STE100, with explicit boundaries between official-source principles, adaptations, and agent-specific rules.
