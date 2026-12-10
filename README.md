@@ -55,7 +55,7 @@ OpenCode can go further than copies: add this repository as a plugin and every r
 
 Always pin the spec to a tag or commit hash you have pushed, the same way the superpowers plugin is pinned; an unpinned spec re-resolves the repository HEAD on every reconciliation and can load an in-progress state.
 
-The plugin registers no skills itself; OpenCode keeps discovering them from `.agents/skills/`, so other hosts are unaffected and package updates need no plugin release.
+The plugin also registers the four skills with the host (the superpowers pattern), so they are available in every project — not only where `.agents/skills/` copies were installed. Those copies remain the install path for other hosts; where both exist, the host registry keeps one entry per id (a duplicate id overwrites silently), so the two sources coexist without conflicts. The registration is contained per skill: one rejected skill is skipped with a log line and the others still register.
 
 ### Safe iteration on the plugin
 
