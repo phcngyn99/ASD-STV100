@@ -1,5 +1,19 @@
 # Controlled technical communication design
 
+## TL;DR
+
+The repository is four self-contained skill packages plus the `asdstv100` OpenCode plugin; each component has one job and they compose per passage.
+
+| Component | Role |
+|---|---|
+| `asd-ste100` / `asd-stv100` | English / Vietnamese interpretation and communication rules (one rule set per passage) |
+| `tldr` | Essentials-first presentation when the user asks for a short read; v0.2.1 makes it the default for substantive replies |
+| `vfc` | Visual-first representation for explanations and comparisons |
+| `asdstv100` plugin | Registers the four skills in every OpenCode project; injects the per-request nudge; pinned install |
+| CI + releases | Same battery locally and in CI; tag-driven per-package artifacts |
+
+Caveat: design decisions and their dates live in the sections below; the plugin's decision history is chained in `docs/decisions.md`.
+
 Date: 2026-12-03. Status: implementation design chosen under the user's explicit autonomous execution instruction.
 
 ## Purpose and priorities

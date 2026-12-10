@@ -1,5 +1,19 @@
 # Design decisions and maintenance
 
+## TL;DR
+
+Five decisions on the log; two are superseded by the current plugin design. The live state in one table:
+
+| Decision | Status |
+|---|---|
+| Controlled-language skill packages (ste100, stv100, then tldr, vfc) | Active |
+| CI + tag-driven releases | Active |
+| `asd-skills` plugin (nudge only, no registration) | Superseded by `asdstv100` |
+| `asdstv100` plugin v0.2.0 (rename + registers all four skills) | Active |
+| tldr-default nudge line (v0.2.1) | Active |
+
+Caveat: the full entries below carry the reasoning, the rejected alternatives, and the amendment trail — nothing in the table replaces them.
+
 ## Meaning and brevity
 
 Preserve operational conditions when compression cannot retain them. Provide a labeled full alternative; a bare refusal fails the user's recoverable intent.
