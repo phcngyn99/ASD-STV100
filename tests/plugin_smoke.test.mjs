@@ -2,7 +2,7 @@
 // Run: node --test tests/plugin_smoke.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { buildBootstrap } from '../.opencode/plugins/asd-skills.js';
+import plugin, { buildBootstrap } from '../.opencode/plugins/asd-skills.js';
 
 const BOOT = buildBootstrap();
 
@@ -42,4 +42,114 @@ test('cache-stable across builds', () => {
 
 test('names the invocation syntax', () => {
   assert.match(BOOT, /\$asd-ste100|\$tldr|\$vfc/);
+});
+
+// --- host-shape helpers (pure Node; no OpenCode involved) ---
+
+// session IDs must be unique across this file: the plugin caches its
+// child-session decision per ID at module level.
+let uniqueId = 0;
+const nextSessionID = (tag) => `ses-${tag}-${++uniqueId}`;
+
+function captureHook(ctxSystem) {
+  let fn;
+  const ctx = {
+    client: { session: { get: async () => ({ id: 'irrelevant' }) } },
+    session: { hook: (name, registered) => { fn = registered; } },
+  };
+  return { ctx, run: (input, output) => fn(input, output ?? { system: ctxSystem }) };
+}
+
+test('plugin carries the V2 identity', () => {
+  assert.equal(plugin.id, 'asd-skills');
+  assert.equal(typeof plugin.setup, 'function');
+});
+
+test('setup survives a missing or empty context', async () => {
+  await assert.doesNotReject(() => plugin.setup());
+  await assert.doesNotReject(() => plugin.setup(undefined));
+  await assert.doesNotReject(() => plugin.setup(null));
+  await assert.doesNotReject(() => plugin.setup({}));
+  await assert.doesNotReject(() => plugin.setup({ session: {} }));
+});
+
+test('setup survives a session domain whose hook is not a function', async () => {
+  await assert.doesNotReject(() => plugin.setup({ session: { hook: 'not-a-function' } }));
+});
+
+test('setup contains a rejecting hook registration and logs it', async () => {
+  const lines = [];
+  const original = console.error;
+  console.error = (...parts) => lines.push(parts.join(' '));
+  try {
+    await plugin.setup({ session: { hook: async () => { throw new Error('host exploded'); } } });
+  } finally {
+    console.error = original;
+  }
+  assert.ok(lines.some((line) => line.includes('asd-skills')), 'the failure must be logged');
+});
+
+test('setup registers exactly one context hook on a healthy host', async () => {
+  const calls = [];
+  await plugin.setup({ session: { hook: (name, fn) => calls.push([name, fn]) } });
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0][0], 'context');
+  assert.equal(typeof calls[0][1], 'function');
+});
+
+test('hook callback appends the bootstrap once and is marker-idempotent', async () => {
+  const id = nextSessionID('inject');
+  const { ctx, run } = captureHook([]);
+  await plugin.setup(ctx);
+  await run({ sessionID: id });
+  const system = [];
+  await run({ sessionID: id }, { system });
+  assert.equal(system.length, 1);
+  assert.ok(system[0].text.startsWith('<extremely_important>'));
+  const guarded = [{ type: 'text', text: '<extremely_important>quoted marker</extremely_important>' }];
+  await run({ sessionID: nextSessionID('inject') }, { system: guarded });
+  assert.equal(guarded.length, 1, 'a system text already carrying the markers must not gain a second nudge');
+});
+
+test('hook callback skips child sessions', async () => {
+  const id = nextSessionID('child');
+  let fn;
+  const ctx = {
+    client: { session: { get: async () => ({ id, parentID: 'ses-parent' }) } },
+    session: { hook: (name, registered) => { fn = registered; } },
+  };
+  await plugin.setup(ctx);
+  const system = [];
+  await fn({ sessionID: id }, { system });
+  assert.equal(system.length, 0);
+});
+
+test('child-session decision is cached per session ID', async () => {
+  const id = nextSessionID('cache');
+  let gets = 0;
+  let fn;
+  const ctx = {
+    client: { session: { get: async () => { gets += 1; return { id }; } } },
+    session: { hook: (name, registered) => { fn = registered; } },
+  };
+  await plugin.setup(ctx);
+  await fn({ sessionID: id }, { system: [] });
+  await fn({ sessionID: id }, { system: [] });
+  assert.equal(gets, 1);
+});
+
+test('hook callback treats an unusable client as top-level and still injects', async () => {
+  const id = nextSessionID('noclient');
+  let fn;
+  await plugin.setup({ session: { hook: (name, registered) => { fn = registered; } } });
+  const system = [];
+  await fn({ sessionID: id }, { system });
+  assert.equal(system.length, 1, 'fail open: no client means no skip, the nudge still goes out');
+});
+
+test('hook callback ignores a missing system array', async () => {
+  const id = nextSessionID('nosystem');
+  const { ctx, run } = captureHook([]);
+  await plugin.setup(ctx);
+  await assert.doesNotReject(() => run({ sessionID: id }, {}));
 });
