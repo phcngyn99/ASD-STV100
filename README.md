@@ -6,9 +6,9 @@ This repository ships four communication skill packages plus the `asdstv100` Ope
 
 | Fact | Value |
 |---|---|
-| Plugin | `asdstv100` v0.2.11 (OpenCode, git-installed, pinned) |
+| Plugin | `asdstv100` v0.2.13 (OpenCode, git-installed, pinned) |
 | Skills | `asd-ste100`, `asd-stv100`, `tldr`, `vfc` — registered by the plugin |
-| Install | `plugins: ["asdstv100@git+https://github.com/phcngyn99/ASD-STV100.git#v0.2.11"]` |
+| Install | `plugins: ["asdstv100@git+https://github.com/phcngyn99/ASD-STV100.git#v0.2.13"]` |
 | Nudge | Every request carries a pointer; every substantive reply defaults to the tldr presentation |
 | Verification | 27 node tests, Python battery, CI, standalone harness |
 | Other hosts | Codex / Claude Code install copies from `skills/` (see below) |
@@ -65,7 +65,7 @@ OpenCode can go further than copies: add this repository as a plugin and every r
 
 ```jsonc
 // ~/.config/opencode/opencode.jsonc
-"plugins": ["asdstv100@git+https://github.com/phcngyn99/ASD-STV100.git#v0.2.11"]
+"plugins": ["asdstv100@git+https://github.com/phcngyn99/ASD-STV100.git#v0.2.13"]
 ```
 
 Always pin the spec to a tag or commit hash you have pushed, the same way the superpowers plugin is pinned; an unpinned spec re-resolves the repository HEAD on every reconciliation and can load an in-progress state.
@@ -82,7 +82,7 @@ The shared OpenCode service watches `.opencode/plugins/asdstv100.js` and hot-rel
 
 `--standalone` runs a private server; a broken experiment can only kill that throwaway process. Only copy a validated file back. The plugin never throws out of `setup()` — it stays inert, silently when the host context lacks a session domain or hook, with one error line when hook registration itself rejects.
 
-If you do install the plugin globally instead of project-locally, pin the spec to a tag or commit hash you have pushed (for example `asdstv100@git+https://github.com/phcngyn99/ASD-STV100.git#v0.2.11`); an unpinned spec re-resolves the repository HEAD on every reconciliation, which can load an in-progress state. After installing, validate the loaded copy once with the standalone harness above, pointed at the installed file; if anything misbehaves, remove the `plugins` entry and run `opencode service restart`.
+If you do install the plugin globally instead of project-locally, pin the spec to a tag or commit hash you have pushed (for example `asdstv100@git+https://github.com/phcngyn99/ASD-STV100.git#v0.2.13`); an unpinned spec re-resolves the repository HEAD on every reconciliation, which can load an in-progress state. After installing, validate the loaded copy once with the standalone harness above, pointed at the installed file; if anything misbehaves, remove the `plugins` entry and run `opencode service restart`.
 
 No external publication to a package registry has been performed.
 Copy installs are snapshots: rerun the appropriate install command after updating this source.
