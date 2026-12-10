@@ -1,5 +1,19 @@
 # Completion audit
 
+## TL;DR
+
+Every requirement of the original four-phase request has recorded evidence; the audit found no unresolved critical defect. Scope in one table:
+
+| Question | Answer |
+|---|---|
+| All deliverables present? | Yes — research, design, rules, evaluation, installation, usage, README |
+| Critical defects open? | None established by the completed checks |
+| Independent evaluation? | 0.1.1 full corpus (24 cases, blinded); later versions have focused or exploratory tests only |
+| Current packages | English 0.1.4, Vietnamese 0.1.4 (18-test suite, official validation, six install scenarios on 2026-12-09) |
+| Explicit limits | Small samples, model variance, human-reader, token, and compliance limits — recorded, not hidden |
+
+Caveat: limitations do not become claims of broader validation; the full audit table and release scope below carry the details.
+
 Audited 2026-12-03 against the original four-phase request. Evidence is local and version-scoped; limitations do not become claims of broader validation.
 
 | Requirement | Authoritative evidence | Finding |

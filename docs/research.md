@@ -1,5 +1,19 @@
 # Research and source register
 
+## TL;DR
+
+Thirteen sources ground the design; each carries an explicit access boundary, and the official ASD-STE100 standard is never redistributed. Source classes:
+
+| Class | Sources | What they ground |
+| --- | --- | --- |
+| Official standard | ASD-STE100 Issue 9 (+FAQ) | Stable vocabulary, procedural/descriptive writing |
+| Human–AI interaction | Amershi 2019, Bansal 2024, Zhang & Choi 2025 | Uncertainty, boundaries, clarification costs |
+| Vietnamese linguistics | Đinh 2008, Nguyễn Phú Phong 1996, Simpson & Ngo 2018, Nguyễn Đình-Hoà 1996, Nguyen & Kauchak 2022 | Word boundaries, pronouns, classifiers, tense, simplification |
+| Tooling and style | Microsoft style guides, Agent Skills spec, Vercel skills CLI | Conventions, packaging, installation |
+| Controlled languages | Kuhn 2014 | Distinct CNL purposes |
+
+Caveat: findings support design decisions; they do not establish the effectiveness of these particular skills. The Vietnamese Microsoft guide could not be opened and is not treated as verified evidence.
+
 Reviewed 2026-12-03. Source findings support design decisions; they do not establish the effectiveness of these particular skills.
 
 | Source | Evidence used | Version and access boundary |

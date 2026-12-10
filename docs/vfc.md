@@ -1,5 +1,16 @@
 # Visual-First Communication (VFC)
 
+## TL;DR
+
+VFC makes explanations visible: meaningful visuals, progressive steps, short supporting text — and it never distorts a fact to fit a picture.
+
+| Use VFC for | Skip VFC for |
+| --- | --- |
+| Explanations, comparisons, troubleshooting that benefit from visible structure | Simple facts, exact quotations, machine-readable output |
+| Change over time, mechanisms, stepwise procedures | Cases where a table would be decoration |
+
+Caveat: a created file is not necessarily a displayed file — delivery and rendering are checked separately; no learning benefit is claimed without measurement.
+
 VFC communicates through meaningful visuals, progressive changes, and short supporting bullets. It preserves exact formats and simple answers. It supports English and Vietnamese without requiring other skills.
 
 ## Package and usage
