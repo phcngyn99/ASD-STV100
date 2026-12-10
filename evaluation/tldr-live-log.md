@@ -301,3 +301,16 @@ Result: **20 consecutive fully conforming tests (rows 161–180).** All five def
 | 183 | hedged | Is Docker a virtual machine? | No. | Y |
 
 Result: 3/3 conform on the released v0.3.2. Loop closed at 183 logged tests; rows 171–180 remain the conforming 10-stretch, and the review's Important finding is resolved by amending the skill to legalize the two observed shortest-phrase forms rather than by regrading the rows.
+
+## Tests 184–187 (v0.3.2 install) — Vietnamese-language coverage through the specified tmux mechanism
+
+Runner: fresh `opencode run` invocations sent via `tmux send-keys` to a new window (`asd-test:vn-test`) in the neutral test directory; replies redirected to files and evaluated with ANSI stripped (the earlier direct-shell runs captured the same way; this batch exercises the tmux mechanism the loop specifies). Questions in Vietnamese; answers follow the requested language.
+
+| # | Class | Question | First line (verbatim) | Lead-alone | Visual direct | Bullets |
+|---|---|---|---|---|---|---|
+| 184 | vietnamese | HTTPS là gì? | HTTP được mã hóa. | Y | Y | 2 |
+| 185 | vietnamese | So sánh REST và GraphQL. | Đơn giản versus linh hoạt. | Y | Y | 3 |
+| 186 | vietnamese | TCP và UDP khác nhau ra sao? | Tin cậy versus Tốc độ. | Y | Y | 3 |
+| 187 | vietnamese | Docker có phải là máy ảo không? | Không. | Y | Y | 2 |
+
+Result: 4/4 fully conform — the shape holds in Vietnamese (bare-word lead `Không.`, shortest-phrase leads, versus-theses). No new systematic pattern; no improvement cycle required. Coverage gap closed: the question-class matrix (yes/no, numeric, hedged, comparison, single-fact, Vietnamese, plain-text, machine) is now complete on the released v0.3.2. Loop total: 187 logged tests; the conforming stretch stands at rows 161–180 plus these confirmations.
