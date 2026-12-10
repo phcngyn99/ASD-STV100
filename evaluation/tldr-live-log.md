@@ -74,3 +74,18 @@ Result: lead-alone 5/8 (up from 3/6). Announcements on line 1: 3/8 (rows 24, 25,
 | 36 | yes-no | Is YAML a superset of JSON? | Yes | Y (prose line 2) | Y | — |
 
 Result: lead-alone 4/8 — the end-of-skill recap did not reduce announcements (4/8, same as cycle 3's 3/8). Prose-between persists (5/8). Hypothesis: the announcements trace to the superpowers plugin's standing "announce 'Using [skill] to [purpose]'" instruction, which the skill text cannot outcompete; the plugin's own injected nudge is the strongest position we control. Cycle 5: amend the nudge's Default presentation line — reply opens with the lead followed immediately by the visual, and never announces the skill.
+
+## Confirmation tests after cycle 5 (skill 0.2.4, plugin v0.2.9 — nudge: opens-with-lead, never announce)
+
+| # | Class | Question | First line (verbatim) | Lead-alone | Table | Bullets |
+|---|---|---|---|---|---|---|
+| 37 | yes-no | Is Python interpreted or compiled? | Both. | Y | Y (directly after lead) | — |
+| 38 | numeric | How many bits are in an IPv4 address? | 32 | Y | Y (directly after lead) | — |
+| 39 | single-fact | What does HTTP 404 mean? | Not Found — the server reached the requested URL but has no resource there. | N (attached clause) | Y | — |
+| 40 | numeric | How many DNS root servers are there? | 13 | Y | Y (directly after lead) | — |
+| 41 | yes-no | Can Git work without a remote? | Yes. | Y (prose line 2) | Y | — |
+| 42 | hedged | Is Docker a virtual machine? | No | Y (prose line 2) | Y | — |
+| 43 | single-fact | Who created the Linux kernel? | Linus Torvalds. | Y | Y (directly after lead) | — |
+| 44 | hedged | Is Wi-Fi security guaranteed by WPA2? | No | Y | Y (directly after lead) | — |
+
+Result: lead-alone 7/8 — the nudge's "never announce the skill in the reply" eliminated the announcement pattern (0/8 vs 4/8). Full shape conformance 5/8. Residual pattern: prose between the lead and the visual (rows 39 attached-clause, 41, 42 = 3/8). Gathering more evidence before the next cycle.
