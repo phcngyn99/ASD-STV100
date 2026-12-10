@@ -106,9 +106,9 @@ test('every registered shape injects and is marker-idempotent', async () => {
     await fn({ sessionID: id }, { system });
     assert.equal(system.length, 1, `${name} must inject`);
     assert.ok(system[0].text.startsWith('<extremely_important>'));
-    const guarded = [{ type: 'text', text: '<extremely_important>quoted</extremely_important>' }];
+    const guarded = [{ type: 'text', text: buildBootstrap() }];
     await fn({ sessionID: nextSessionID(`shape-${name}`) }, { system: guarded });
-    assert.equal(guarded.length, 1, `${name} must not double-inject past the marker guard`);
+    assert.equal(guarded.length, 1, `${name} must not double-inject past the bootstrap signature`);
   }
 });
 
@@ -121,9 +121,9 @@ test('hook callback appends the bootstrap once and is marker-idempotent', async 
   await run({ sessionID: id }, { system });
   assert.equal(system.length, 1);
   assert.ok(system[0].text.startsWith('<extremely_important>'));
-  const guarded = [{ type: 'text', text: '<extremely_important>quoted marker</extremely_important>' }];
+  const guarded = [{ type: 'text', text: buildBootstrap() }];
   await run({ sessionID: nextSessionID('inject') }, { system: guarded });
-  assert.equal(guarded.length, 1, 'a system text already carrying the markers must not gain a second nudge');
+  assert.equal(guarded.length, 1, 'a system part already carrying our bootstrap must not gain a second nudge');
 });
 
 test('hook callback skips child sessions', async () => {

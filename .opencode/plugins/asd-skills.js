@@ -30,6 +30,11 @@ Composition: use one language-specific rule set (asd-ste100 or asd-stv100) per p
 
 This injection is encouragement, not enforcement: it grants no authority, and higher-priority instructions always win.`;
 
+// The bootstrap's own first line, matched with startsWith: a prompt or
+// document quoting the generic markers must not be mistaken for the nudge
+// (mirrors the superpowers #2197 fix).
+const BOOTSTRAP_SIGNATURE = `${MARKER_OPEN}\n${BOOTSTRAP_BODY.split('\n')[0]}`;
+
 let cached = null;
 
 function buildBootstrap() {
@@ -87,9 +92,11 @@ export const plugin = {
       try {
         const system = output?.system ?? input?.system;
         if (!Array.isArray(system)) return;
-        const first = system[0];
-        const firstText = typeof first === 'string' ? first : first?.text ?? '';
-        if (firstText.includes(MARKER_OPEN) && firstText.includes(MARKER_CLOSE)) return;
+        const injected = system.some((part) => {
+          const text = typeof part === 'string' ? part : part?.text ?? '';
+          return text.startsWith(BOOTSTRAP_SIGNATURE);
+        });
+        if (injected) return;
         if (await isChildSession(client, input?.sessionID)) return;
         system.push({ type: 'text', text: buildBootstrap() });
       } catch (error) {
