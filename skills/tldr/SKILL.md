@@ -2,7 +2,7 @@
 name: tldr
 description: Give a short read or TL;DR when the user asks for a quick takeaway or essentials-only answer. Preserve complete meaning and exact output requirements.
 metadata:
-  version: "0.2.4"
+  version: "0.2.5"
 ---
 
 # TL;DR: Essential information in ten seconds
@@ -31,7 +31,7 @@ Yes
 - A nonstandard port is set in sshd_config; restart sshd to apply.
 ```
 
-The first line is the single word `Yes` alone. It is not "Yes, it is." and not "Yes — SSH uses port 22."
+The first line is the single word `Yes` alone. It is not "Yes, it is." and not "Yes — SSH uses port 22." No sentence sits between the lead and the table, either — a sentence like "SSH uses TCP port 22 by default." belongs in a bullet, not between the lead and the visual.
 
 Make the answer understandable in roughly ten seconds. This is a presentation target, not a guarantee of reading speed or comprehension. Complete the underlying task with the usual care; shorten the presentation, not the investigation.
 
