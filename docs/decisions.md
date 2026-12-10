@@ -58,3 +58,9 @@ Every package in `skills/` must ship `SKILL.md`, its references, `LICENSE`, and 
 Adopted 2026-12-10; design at `docs/superpowers/design/2026-12-10-ci-release.md`.
 GitHub Actions verifies every push and pull request with the same battery the maintainer runs locally, and a tag-driven workflow builds per-package release artifacts after re-running the battery at the tagged commit.
 Rejected: publishing to a package registry (no current need), auto-releases on version bumps (releases stay deliberate), reusable composite actions (two workflows do not justify the indirection), and running scoring against the checked-in results directory (a dependency-less scoring run already degraded recorded evidence once; CI scores a temporary copy).
+
+## ASD skills plugin
+
+Adopted 2026-12-10; design at `docs/superpowers/design/2026-12-10-asd-plugin.md`.
+An OpenCode git plugin injects a compact per-request nudge naming the four packages and their composition rules; skill discovery remains with `.agents/skills/`, so codex and Claude Code copies are unaffected.
+Rejected: plugin-side skill registration (duplicates the `.agents/skills/` discovery this repo relies on for other hosts), embedding skill bodies in the nudge (couples package updates to plugin releases and bloats every request prefix), and a mandatory-invocation contract (the owner asked for encouragement, not enforcement).

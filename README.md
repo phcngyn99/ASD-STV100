@@ -45,6 +45,15 @@ npx --yes --registry=https://registry.npmjs.org skills@1.10.0 add "$source_dir" 
 
 Replace `source_dir` if you move the repository. The explicit registry avoids inheriting an unrelated private registry.
 Copy installs are snapshots: rerun the appropriate install command after updating this source.
+
+OpenCode can go further than copies: add this repository as a plugin and every request gets a short reminder that the skills exist and when each applies — the encouragement mechanism the skills alone do not provide:
+
+```jsonc
+// ~/.config/opencode/opencode.jsonc
+"plugins": ["asd-skills@git+https://github.com/phcngyn99/ASD-STV100.git"]
+```
+
+The plugin registers no skills itself; OpenCode keeps discovering them from `.agents/skills/`, so other hosts are unaffected and package updates need no plugin release.
 No external publication to a package registry has been performed.
 Copy installs are snapshots: rerun the appropriate install command after updating this source.
 
