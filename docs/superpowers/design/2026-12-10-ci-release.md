@@ -22,6 +22,7 @@ Date: 2026-12-10. Status: design validated in conversation; owner confirmed the 
 | Decision | Alternatives considered | Why chosen |
 |---|---|---|
 | Two flat workflow files | Reusable composite actions; Make targets + thin CI | Two callers, ~10 steps — no abstraction payoff (YAGNI); steps mirror the README verbatim |
+| CI push trigger broadened to all branches (amendment, same date) | Push filter limited to `main` and `develop` only | The first push of the workflows to a feature branch produced no run — a solo-maintainer repo needs verification on feature pushes too; pull-request filters unchanged |
 | Tag-driven releases | Auto-release on version bump; manual `workflow_dispatch` | Deliberate releases; owner confirmed |
 | Per-skill zips + combined zip | Single combined zip; notes only | Owner confirmed; consumers can take one package |
 | Privacy gate as a repo script (`scripts/check_privacy.py`) | Inline grep in YAML | Testable, matches the repo's scripts+tests style, allowlist is versioned |
