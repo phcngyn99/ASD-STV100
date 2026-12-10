@@ -105,7 +105,7 @@ Milestone: 50 tests logged. Cycle-5 window (rows 37–50): lead-alone 13/14, ful
 
 | # | Class | Question | First line (verbatim) | Lead-alone | Table | Bullets |
 |---|---|---|---|---|---|---|
-| 51–60 | mixed | (repeat offenders + new) | All ten first lines are bare leads (`Yes.`, `No.`, `No`, `Not found.`, `Both.`, `32`, `Yes.`, `Linus Torvalds`, `Reliability versus speed.`) | 10/10 Y | 10/10 directly after lead | not captured (truncated head -4) |
+| 51–60 | mixed | (repeat offenders + new) | Nine distinct bare-lead first lines across ten tests (`Yes.` twice): `Yes.`, `No.`, `No`, `Not found.`, `Both.`, `32`, `Linus Torvalds`, `Reliability versus speed.` | 10/10 Y | 10/10 directly after lead | not captured (truncated head -4) |
 | 61 | yes-no | Does DNS mainly use TCP? | No. | Y | Y (direct) | 2 |
 | 62 | yes-no | Is SSL the modern term for TLS? | No. | Y | Y | 2 (prose between) |
 | 63 | single-fact | What does CPU stand for? | Central Processing Unit | Y | Y (direct) | 1 |
