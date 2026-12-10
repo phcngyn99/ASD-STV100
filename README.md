@@ -63,9 +63,9 @@ The shared OpenCode service watches `.opencode/plugins/asd-skills.js` and hot-re
     cp .opencode/plugins/asd-skills.js /tmp/asd-plugin-check/.opencode/plugins/
     cd /tmp/asd-plugin-check && opencode run --standalone --print-logs "hi" 2>&1 | grep -iE "plugin|error|fail"
 
-`--standalone` runs a private server; a broken experiment can only kill that throwaway process. Only copy a validated file back. The plugin never throws out of `setup()` — if the host shape differs it stays inert and logs one line.
+`--standalone` runs a private server; a broken experiment can only kill that throwaway process. Only copy a validated file back. The plugin never throws out of `setup()` — it stays inert, silently when the host context lacks a session domain or hook, with one error line when hook registration itself rejects.
 
-If you do install the plugin globally instead of project-locally, pin the spec to a tag or commit hash (for example `asd-skills@git+https://github.com/phcngyn99/ASD-STV100.git#v0.1.0`); an unpinned spec re-resolves the repository HEAD on every reconciliation, which can load an in-progress state.
+If you do install the plugin globally instead of project-locally, pin the spec to a tag or commit hash you have pushed (for example `asd-skills@git+https://github.com/phcngyn99/ASD-STV100.git#<commit>`); an unpinned spec re-resolves the repository HEAD on every reconciliation, which can load an in-progress state.
 
 No external publication to a package registry has been performed.
 Copy installs are snapshots: rerun the appropriate install command after updating this source.
