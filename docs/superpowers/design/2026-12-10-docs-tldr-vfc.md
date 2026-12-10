@@ -34,7 +34,7 @@ Scope: `README.md`, `docs/design.md`, `docs/decisions.md`, `docs/acceptance.md`,
 - No fact is removed, weakened, or re-dated. A tldr block that cannot be written without dropping a condition is written to include it.
 - No `MUST`-style enforcement language introduced.
 - No content changes to skills, plugin, CI, or code — docs only.
-- The tldr blocks in the dated records state the record's decision and current status (including "superseded by X" where a later record reversed it — five plugin records chain into one timeline; the chain is made visible).
+- The tldr blocks in the dated records state the record's decision and current status (including "superseded by X" where a later record reversed it — six plugin records chain into one timeline; the chain is made visible).
 
 ## Verification
 

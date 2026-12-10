@@ -2,7 +2,7 @@
 
 ## TL;DR
 
-Five decisions on the log; two are superseded by the current plugin design. The live state in one table:
+Five rows compress the log; the ASD skills plugin decision is superseded — `asdstv100` reversed two of its recorded decisions (the name, and the no-registration stance). The live state in one table:
 
 | Decision | Status |
 |---|---|

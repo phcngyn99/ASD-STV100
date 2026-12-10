@@ -7,7 +7,7 @@ The repository is four self-contained skill packages plus the `asdstv100` OpenCo
 | Component | Role |
 |---|---|
 | `asd-ste100` / `asd-stv100` | English / Vietnamese interpretation and communication rules (one rule set per passage) |
-| `tldr` | Essentials-first presentation when the user asks for a short read; v0.2.1 makes it the default for substantive replies |
+| `tldr` | Essentials-first presentation when the user asks for a short read; the v0.2.1 nudge makes it the default for substantive replies |
 | `vfc` | Visual-first representation for explanations and comparisons |
 | `asdstv100` plugin | Registers the four skills in every OpenCode project; injects the per-request nudge; pinned install |
 | CI + releases | Same battery locally and in CI; tag-driven per-package artifacts |
