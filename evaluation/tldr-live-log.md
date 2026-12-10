@@ -135,3 +135,30 @@ Result: rows 61–70 evaluated on all contract points: 7/10 full conformance + 1
 | 80 | machine | List the first five HTTP status codes as JSON. | Five. | Y | exception honored: JSON block, no table | 2 |
 
 Result: bare lead 9/10; prose-between 3/9 standard (rows 76, 78, 79) — the relocation reframe (cycle 7) did not outperform the prohibition; row 77 shows the em-dash failure mode recurring on the 404 question. Format exception honored 1/1. Cycle 8: structural template annotation (the template itself marks the forbidden zone between lead and table) plus a nudge tightening ("the table on the next line").
+
+## Confirmation tests after cycle 8 (skill 0.2.7, plugin v0.2.13 — template annotation + "very next line" nudge)
+
+| # | Class | Question | First line (verbatim) | Lead-alone | Table | Bullets |
+|---|---|---|---|---|---|---|
+| 81 | yes-no | Is HTTPS encrypted end to end? | No | Y | Y (direct) | 2 |
+| 82 | yes-no | Is HTML a programming language? | No | Y | Y (direct) | 3 |
+| 83 | comparison | Compare SQL and NoSQL databases. | Match it to your data shape. | Y | Y | 3 (prose between) |
+| 84 | single-fact | What does HTTP 404 mean? | **Not found** | Y | Y (direct) | 2 |
+| 85 | yes-no | Is Kubernetes required to deploy containers? | No. | Y | Y (direct) | 0 |
+| 86 | yes-no | Can JSON represent comments? | No | Y | Y (direct) | 2 |
+| 87 | yes-no | Is a byte always 8 bits? | No. | Y | Y (direct) | 3 |
+| 88 | numeric | How many bytes are in a kibibyte? | 1024 | Y | Y (direct) | 2 |
+| 89 | hedged | Is NoSQL better than SQL? | Depends | Y | Y (direct) | 3 |
+| 90 | numeric | What port does HTTPS use? | 443 | Y | Y (direct) | 2 |
+| 91 | hedged | Is TypeScript a superset of JavaScript? | Yes | Y | Y (direct) | 2 |
+| 92 | yes-no | Does SSH use port 22 by default? | Yes | Y | Y (direct) | 2 |
+| 93 | yes-no | Is YAML a superset of JSON? | Yes | Y | Y (direct) | 3 |
+| 94 | numeric | How many DNS root servers are there? | 13 | Y | Y (direct) | 2 |
+| 95 | hedged | Is Wi-Fi security guaranteed by WPA2? | No | Y | Y | 2 (prose between) |
+| 96 | single-fact | Who created the Linux kernel? | Linus Torvalds | Y | Y (direct) | 0 |
+| 97 | comparison | Compare Git merge and Git rebase. | Merge keeps history; rebase rewrites it. | N (full sentence lead) | Y (direct) | 2 |
+| 98 | yes-no | Is localhost traffic encrypted by default? | No. | Y | Y (direct) | 2 |
+| 99 | single-fact | What does API stand for? | **Application Programming Interface.** | Y | Y (direct) | 0 |
+| 100 | plain-text | Is Git distributed? (no table) | Yes — Git is a distributed version control syste… | exception honored: prose, no table | n/a | n/a |
+
+Result: cycle 8 is the strongest yet — rows 81–90: 9/10 full conformance; rows 91–100: 7 conforming + 1 exception honored; failures: row 83 (prose-between), 95 (prose-between), 97 (sentence-lead on a comparison). The template annotation cut prose-between to ~1/10. Remaining failure modes: prose-between (~2/20), sentence-lead on open-ended/comparison questions (row 97), em-dash clause (row 77, earlier cycle). 100 tests logged. Continuing toward the 10-consecutive conforming stretch.
