@@ -162,3 +162,20 @@ Result: bare lead 9/10; prose-between 3/9 standard (rows 76, 78, 79) — the rel
 | 100 | plain-text | Is Git distributed? (no table) | Yes — Git is a distributed version control syste… | exception honored: prose, no table | n/a | n/a |
 
 Result: cycle 8 is the strongest yet — rows 81–90: 9/10 full conformance; rows 91–100: 7 conforming + 1 exception honored; failures: row 83 (prose-between), 95 (prose-between), 97 (sentence-lead on a comparison). The template annotation cut prose-between to ~1/10. Remaining failure modes: prose-between (~2/20), sentence-lead on open-ended/comparison questions (row 97), em-dash clause (row 77, earlier cycle). 100 tests logged. Continuing toward the 10-consecutive conforming stretch.
+
+## Tests 101–110 (cycle 8 install, mixed classes with 4 exception-class questions)
+
+| # | Class | Question | First line (verbatim) | Verdict |
+|---|---|---|---|---|
+| 101 | comparison | Compare REST and GraphQL. | Neither wins universally: REST fits stable, reso… | N (sentence lead) |
+| 102 | hedged | Is more RAM always faster for databases? | No. | Y |
+| 103 | plain-text | What is a DNS record? (two sentences, plain) | A DNS record is an entry in a domain's DNS zone… | exception honored |
+| 104 | hedged | Is microservices always better than a monolith? | No. | prose-between (N) |
+| 105 | machine | Give the HTTP methods for read, create, update, delete as JSON. | GET, POST, PUT, DELETE | exception honored (JSON follows) |
+| 106 | yes-no | Is WPA2 cracked easily? | No. | Y |
+| 107 | yes-no | Does Git rebase rewrite history? | Yes. | Y |
+| 108 | single-fact | What is the default Git branch name? | \`master\` | Y (bare name in backticks) |
+| 109 | plain-text | Is IPv6 already widely deployed? (prose) | ◈ Web Search via Tavily … (tool banner) | exception honored (tool output, not reply lead) |
+| 110 | machine | Output the ports 80, 443, 22 as a JSON object. | \`\`\`json | exception honored (direct to JSON) |
+
+Result: exceptions 4/4 honored. Standard tests 4/6; failures 101 (sentence lead, comparison), 104 (prose-between). Sentence-lead on comparison/open questions is now a distinct pattern (rows 97, 101). Cycle 9: add a comparison-lead example to the skill — a two- or three-word thesis, never a sentence.
