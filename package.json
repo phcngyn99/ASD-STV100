@@ -1,8 +1,8 @@
 {
-  "name": "asd-skills",
-  "version": "0.1.0",
+  "name": "asdstv100",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
-  "main": ".opencode/plugins/asd-skills.js",
+  "main": ".opencode/plugins/asdstv100.js",
   "description": "OpenCode plugin that encourages use of the ASD-STV100 communication skills"
 }

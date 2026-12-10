@@ -76,7 +76,7 @@ async function isChildSession(client, sessionID) {
     const session = result.data ?? result;
     isChild = typeof session?.parentID === 'string' && session.parentID.length > 0;
   } catch (error) {
-    console.error('[asd-skills] session lookup failed, treating as top-level:', error?.message ?? error);
+    console.error('[asdstv100] session lookup failed, treating as top-level:', error?.message ?? error);
     return false; // fail open, do not cache the failure
   }
   cacheChildSession(sessionID, isChild);
@@ -84,7 +84,7 @@ async function isChildSession(client, sessionID) {
 }
 
 export const plugin = {
-  id: 'asd-skills',
+  id: 'asdstv100',
   async setup(ctx) {
     if (!ctx || !ctx.session || typeof ctx.session.hook !== 'function') return;
     const client = ctx.client;
@@ -100,14 +100,14 @@ export const plugin = {
         if (await isChildSession(client, input?.sessionID)) return;
         system.push({ type: 'text', text: buildBootstrap() });
       } catch (error) {
-        console.error('[asd-skills] injection failed, skipping:', error?.message ?? error);
+        console.error('[asdstv100] injection failed, skipping:', error?.message ?? error);
       }
     };
     for (const hookName of ['context', 'compaction', 'generate']) {
       try {
         await ctx.session.hook(hookName, inject);
       } catch (error) {
-        console.error(`[asd-skills] hook registration failed (${hookName}), plugin inert for this shape:`, error?.message ?? error);
+        console.error(`[asdstv100] hook registration failed (${hookName}), plugin inert for this shape:`, error?.message ?? error);
       }
     }
   },

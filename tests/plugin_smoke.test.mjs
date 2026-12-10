@@ -2,7 +2,7 @@
 // Run: node --test tests/plugin_smoke.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import plugin, { buildBootstrap } from '../.opencode/plugins/asd-skills.js';
+import plugin, { buildBootstrap } from '../.opencode/plugins/asdstv100.js';
 
 const BOOT = buildBootstrap();
 
@@ -61,7 +61,7 @@ function captureHook(ctxSystem) {
 }
 
 test('plugin carries the V2 identity', () => {
-  assert.equal(plugin.id, 'asd-skills');
+  assert.equal(plugin.id, 'asdstv100');
   assert.equal(typeof plugin.setup, 'function');
 });
 
@@ -86,7 +86,7 @@ test('setup contains a rejecting hook registration and logs it', async () => {
   } finally {
     console.error = original;
   }
-  assert.ok(lines.some((line) => line.includes('asd-skills')), 'the failure must be logged');
+  assert.ok(lines.some((line) => line.includes('asdstv100')), 'the failure must be logged');
 });
 
 test('setup registers context, compaction and generate hooks on a healthy host', async () => {
