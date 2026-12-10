@@ -3,7 +3,7 @@
 - 2026-12-10: Started docs tldr+vfc treatment — design `docs/superpowers/design/2026-12-10-docs-tldr-vfc.md`, plan `docs/superpowers/plans/2026-12-10-docs-tldr-vfc.md`, branch `feature/docs-tldr-vfc` in worktree `.worktrees/docs-tldr-vfc` (from synced `develop`). Owner directive: all docs lead with tldr blocks and vfc structure; additive, zero facts removed.
   - [x] 1. README quick-facts lead
   - [x] 2. design.md + decisions.md leads
-  - [ ] 3. acceptance.md + research.md + vfc.md leads
+  - [x] 3. acceptance.md + research.md + vfc.md leads + plugin field guide
   - [ ] 4. Seven dated records + chain table
   - [ ] 5. Battery + pattern check
   - [ ] 6. Review, merge, archive
