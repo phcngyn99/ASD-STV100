@@ -281,7 +281,8 @@ test('a missing skill domain does not disable the nudge hooks', async () => {
 
 test('requests the tldr default presentation', () => {
   assert.match(BOOT, /prefer \$tldr on every substantive reply/i);
-  assert.match(BOOT, /first line a single-word answer \(yes, no, a number, a name\)/i);
+  assert.match(BOOT, /opens with a single-word answer \(yes, no, a number, a name\)/i);
   assert.match(BOOT, /alone on its own line/i);
+  assert.match(BOOT, /never announce the skill in the reply/i);
   assert.match(BOOT, /expand beyond it only when the user asks for detail/i);
 });
