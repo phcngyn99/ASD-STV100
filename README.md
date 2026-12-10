@@ -6,14 +6,14 @@ This repository ships four communication skill packages plus the `asdstv100` Ope
 
 | Fact | Value |
 |---|---|
-| Plugin | `asdstv100` v0.2.1 (OpenCode, git-installed, pinned) |
+| Plugin | `asdstv100` v0.2.2 (OpenCode, git-installed, pinned) |
 | Skills | `asd-ste100`, `asd-stv100`, `tldr`, `vfc` — registered by the plugin |
 | Install | `plugins: ["asdstv100@git+https://github.com/phcngyn99/ASD-STV100.git#v0.2.2"]` |
 | Nudge | Every request carries a pointer; every substantive reply defaults to the tldr presentation |
 | Verification | 27 node tests, Python battery, CI, standalone harness |
 | Other hosts | Codex / Claude Code install copies from `skills/` (see below) |
 
-Caveats: the plugin is encouragement, not enforcement; `tldr` fires when you ask for a short read or the essentials, and every substantive reply defaults to it (v0.2.1). Full detail below.
+Caveats: the plugin is encouragement, not enforcement; `tldr` fires when you ask for a short read or the essentials, and every substantive reply defaults to it (since v0.2.1, layout 0.1.7 in v0.2.2). Full detail below.
 
 Four independently installable Agent Skills help agents interpret requests and communicate precise, usable answers:
 
@@ -177,7 +177,7 @@ Two GitHub Actions workflows keep the published state honest:
 - **`ci.yml` (verify)** — runs on every push and pull request targeting `main` and `develop`. It executes the same battery as the reproduce checks: privacy scan first, the test suite, structural validation, scoring against a temporary copy of the results directory (the checked-in evidence is never rewritten), and the pinned `skills@1.10.0` installation scenarios.
 - **`release.yml` (release)** — runs when a `v*` tag is pushed. It re-runs the full battery at the tagged commit, refuses tags whose commit is not on `main`, builds one zip per package plus a combined `all-skills` zip, verifies every artifact by unzipping and comparing it byte-for-byte against the tagged tree, then publishes the release with a package-to-version table and install commands.
 
-To cut a release: confirm `main` is green, push a tag (`git tag v0.2.1 && git push origin v0.2.1`). Package versions come from each `SKILL.md` `metadata.version`; one tag is one coordinated release. A pre-release tag (for example `v0.2.1-rc.1`) exercises the same workflow for verification before the real cut.
+To cut a release: confirm `main` is green, push a tag (`git tag v0.2.2 && git push origin v0.2.2`). Package versions come from each `SKILL.md` `metadata.version`; one tag is one coordinated release. A pre-release tag (for example `v0.2.2-rc.1`) exercises the same workflow for verification before the real cut.
 
 ## Repository map
 
