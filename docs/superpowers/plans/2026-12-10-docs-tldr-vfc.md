@@ -39,7 +39,7 @@ Commit: `Lead the remaining living docs with tldr blocks`.
 
 ### Task 4: The seven dated records (docs/superpowers/design/*)
 
-Each gains a TL;DR block: one sentence (what was decided) + the shared chain table (Record · Decision · Status) — the plugin timeline: asd-plugin (superseded by asdstv100) → hardening (active) → shapes (active) → asdstv100 (active) → tldr-default (active, v0.2.1) → docs-tldr-vfc (this record). Plus, per record, one table capturing its decision log if the log is prose (e.g., D1–D4 rows). Bodies preserved.
+Each gains a TL;DR block: one sentence (what was decided) + the shared chain table (Record · Decision · Status) — the plugin timeline: asd-plugin (superseded by asdstv100) → hardening (active) → shapes (active) → guard (active) → asdstv100 (active) → tldr-default (active, v0.2.1) → docs-tldr-vfc (this record). Plus, per record, one table capturing its decision log if the log is prose (e.g., D1–D4 rows). Bodies preserved.
 
 Commit: `Lead the dated design records with tldr blocks and the chain table`.
 
