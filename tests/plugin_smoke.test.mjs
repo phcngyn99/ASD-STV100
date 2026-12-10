@@ -89,12 +89,27 @@ test('setup contains a rejecting hook registration and logs it', async () => {
   assert.ok(lines.some((line) => line.includes('asd-skills')), 'the failure must be logged');
 });
 
-test('setup registers exactly one context hook on a healthy host', async () => {
+test('setup registers context, compaction and generate hooks on a healthy host', async () => {
   const calls = [];
   await plugin.setup({ session: { hook: (name, fn) => calls.push([name, fn]) } });
-  assert.equal(calls.length, 1);
-  assert.equal(calls[0][0], 'context');
-  assert.equal(typeof calls[0][1], 'function');
+  assert.equal(calls.length, 3);
+  assert.deepEqual(calls.map(([name]) => name).sort(), ['compaction', 'context', 'generate']);
+  for (const [, fn] of calls) assert.equal(typeof fn, 'function');
+});
+
+test('every registered shape injects and is marker-idempotent', async () => {
+  const registered = [];
+  await plugin.setup({ session: { hook: (name, fn) => registered.push([name, fn]) } });
+  for (const [name, fn] of registered) {
+    const id = nextSessionID(`shape-${name}`);
+    const system = [];
+    await fn({ sessionID: id }, { system });
+    assert.equal(system.length, 1, `${name} must inject`);
+    assert.ok(system[0].text.startsWith('<extremely_important>'));
+    const guarded = [{ type: 'text', text: '<extremely_important>quoted</extremely_important>' }];
+    await fn({ sessionID: nextSessionID(`shape-${name}`) }, { system: guarded });
+    assert.equal(guarded.length, 1, `${name} must not double-inject past the marker guard`);
+  }
 });
 
 test('hook callback appends the bootstrap once and is marker-idempotent', async () => {
