@@ -4,5 +4,5 @@
   - [x] 1. Privacy gate script, TDD (`scripts/check_privacy.py`)
   - [x] 2. CI workflow (`.github/workflows/ci.yml`)
   - [x] 3. Release workflow (`.github/workflows/release.yml`)
-  - [ ] 4. Docs (README section, decisions entry)
+  - [x] 4. Docs (README section, decisions entry)
   - [ ] 5. Verify battery + CI green + rc-tag release exercise + merge

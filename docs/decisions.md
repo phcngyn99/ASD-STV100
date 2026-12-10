@@ -52,3 +52,9 @@ Initial holdouts become regression cases after inspection; future revisions need
 ## Package completeness
 
 Every package in `skills/` must ship `SKILL.md`, its references, `LICENSE`, and `NOTICE.md`; `agents/openai.yaml` is optional host metadata. Structural validation rejects packages that omit the rights files, and installation checks compare every package file, including them. New agents are added to the install scenarios only after their target directory and invocation are verified in a real host session.
+
+## CI and releases
+
+Adopted 2026-12-10; design at `docs/superpowers/design/2026-12-10-ci-release.md`.
+GitHub Actions verifies every push and pull request with the same battery the maintainer runs locally, and a tag-driven workflow builds per-package release artifacts after re-running the battery at the tagged commit.
+Rejected: publishing to a package registry (no current need), auto-releases on version bumps (releases stay deliberate), reusable composite actions (two workflows do not justify the indirection), and running scoring against the checked-in results directory (a dependency-less scoring run already degraded recorded evidence once; CI scores a temporary copy).
