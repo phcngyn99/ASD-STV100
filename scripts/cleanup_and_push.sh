@@ -10,8 +10,8 @@ usage() {
 Usage: bash scripts/cleanup_and_push.sh [--dry-run | --execute]
 
 Default: show the planned push and cleanup without changing anything.
---execute: push local develop to origin/develop, then remove the named
-           temporary develop worktree without force.
+--execute: remove the named temporary develop worktree without force,
+           then push local develop to origin/develop.
 EOF
 }
 
