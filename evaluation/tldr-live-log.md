@@ -59,3 +59,18 @@ Result: the nudge hypothesis was correct for the lead itself — bare leads now 
 | 28 | yes-no | Does SSH use port 22 by default? | Yes | Y | Y | — |
 
 Result: lead-alone 5/8 (up from 3/6). Announcements on line 1: 3/8 (rows 24, 25, 26) — suspected competitor: the superpowers plugin's standing "announce 'Using [skill] to [purpose]'" instruction. Prose between lead and table: 4/8 (rows 21, 25, 26, 27). Cycle 4: add a closing reply-layout recap at the end of the skill (recency position) restating: bare lead line, blank line, visual, blank line, bullets; nothing precedes the lead.
+
+## Confirmation tests after cycle 4 (skill 0.2.4, plugin v0.2.8)
+
+| # | Class | Question | First line (verbatim) | Lead-alone | Table | Bullets |
+|---|---|---|---|---|---|---|
+| 29 | yes-no | Is Python interpreted or compiled? | Using tldr for the short-read format, with asd-ste100 for English technical wording. | N (lead `Both.` line 2) | Y | — |
+| 30 | yes-no | Can Git work without a remote? | Yes | Y (prose line 2) | Y | — |
+| 31 | numeric | How many bits are in an IPv4 address? | Using tldr for a short-answer reply. | N (lead `32` line 2) | Y | — |
+| 32 | hedged | Is Docker a virtual machine? | No | Y (prose line 2) | Y | — |
+| 33 | single-fact | What does HTTP 404 mean? | Using tldr to give the essentials-only answer. | N (lead `**Not found.**` line 2) | Y | — |
+| 34 | hedged | Is TypeScript a superset of JavaScript? | Yes. | Y | Y | — |
+| 35 | numeric | How many DNS root servers are there? | Using tldr to answer in essentials-only form. | N (lead `13` line 2, prose line 3) | Y | — |
+| 36 | yes-no | Is YAML a superset of JSON? | Yes | Y (prose line 2) | Y | — |
+
+Result: lead-alone 4/8 — the end-of-skill recap did not reduce announcements (4/8, same as cycle 3's 3/8). Prose-between persists (5/8). Hypothesis: the announcements trace to the superpowers plugin's standing "announce 'Using [skill] to [purpose]'" instruction, which the skill text cannot outcompete; the plugin's own injected nudge is the strongest position we control. Cycle 5: amend the nudge's Default presentation line — reply opens with the lead followed immediately by the visual, and never announces the skill.
