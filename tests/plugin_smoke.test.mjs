@@ -168,3 +168,43 @@ test('hook callback ignores a missing system array', async () => {
   await plugin.setup(ctx);
   await assert.doesNotReject(() => run({ sessionID: id }, {}));
 });
+
+test('re-delivered system array gains no second nudge', async () => {
+  const id = nextSessionID('redelivery');
+  const { ctx, run } = captureHook([]);
+  await plugin.setup(ctx);
+  const system = [{ type: 'text', text: 'host system prompt' }];
+  await run({ sessionID: id }, { system });
+  await run({ sessionID: id }, { system });
+  assert.equal(system.length, 2, 'one original part plus exactly one nudge');
+  assert.equal(system.filter((p) => p.text.includes('<extremely_important>')).length, 1);
+});
+
+test('quoted markers in a system part do not block injection', async () => {
+  const id = nextSessionID('quoted');
+  const { ctx, run } = captureHook([]);
+  await plugin.setup(ctx);
+  const system = [{ type: 'text', text: 'docs say <extremely_important> be nice </extremely_important> always' }];
+  await run({ sessionID: id }, { system });
+  assert.equal(system.length, 2, 'a quoted marker pair is not our bootstrap');
+});
+
+test('the three hooks share one callback object', async () => {
+  const registered = [];
+  await plugin.setup({ session: { hook: (name, fn) => registered.push([name, fn]) } });
+  const fns = new Set(registered.map(([, fn]) => fn));
+  assert.equal(fns.size, 1, 'context, compaction and generate resolve to the same function');
+});
+
+test('one rejecting registration does not stop the other shapes', async () => {
+  const registered = [];
+  await plugin.setup({
+    session: {
+      hook: (name, fn) => {
+        if (name === 'context') throw new Error('host exploded');
+        registered.push(name);
+      },
+    },
+  });
+  assert.deepEqual(registered.sort(), ['compaction', 'generate']);
+});
