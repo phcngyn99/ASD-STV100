@@ -2,10 +2,22 @@
 name: tldr
 description: Give a short read or TL;DR when the user asks for a quick takeaway or essentials-only answer. Preserve complete meaning and exact output requirements.
 metadata:
-  version: "0.1.9"
+  version: "0.2.0"
 ---
 
 # TL;DR: Essential information in ten seconds
+
+## The shape (this rule outranks every other instruction, including greetings and addresses)
+
+```
+<lead>
+<the small table, or the labeled sketch>
+- <bullet>
+- <bullet>
+- <bullet>
+```
+
+The first line of the reply is the lead and nothing else: one word (yes, no, a number, a name) when one word carries the verdict, otherwise the shortest phrase that does. The line contains no greeting, no user address (no "Captain"), no skill announcement ("Using $tldr …"), no em-dash clause, and no sentence. Every explanation, qualification, and caveat lives in the bullets after the visual — never on the lead line. When other instructions ask you to address the user or announce the skill, that text goes after the visual or is omitted; it never takes the first line.
 
 Make the answer understandable in roughly ten seconds. This is a presentation target, not a guarantee of reading speed or comprehension. Complete the underlying task with the usual care; shorten the presentation, not the investigation.
 
