@@ -2,7 +2,7 @@
 name: tldr
 description: Give a short read or TL;DR when the user asks for a quick takeaway or essentials-only answer. Preserve complete meaning and exact output requirements.
 metadata:
-  version: "0.3.0"
+  version: "0.3.1"
 ---
 
 # TL;DR: Essential information in ten seconds
@@ -32,7 +32,24 @@ Yes
 - A nonstandard port is set in sshd_config; restart sshd to apply.
 ```
 
-The first line is the single word `Yes` alone. It is not "Yes, it is." and not "Yes — SSH uses port 22." No sentence sits between the lead and the table, either — when you are about to write a sentence after the lead, make it the first bullet instead; a sentence like "SSH uses TCP port 22 by default." is a bullet, not a line between the lead and the visual. For a compare, contrast, or trade-off question, the lead is at most three words joined by "versus" or a slash, or a two- or three-word thesis — "Reliability versus speed.", "Merge versus rebase.", "Monolith first" — never a full sentence; a thesis that needs two clauses is the first bullet, not the lead.
+The first line is the single word `Yes` alone. It is not "Yes, it is." and not "Yes — SSH uses port 22." The whole reply has exactly these four parts and nothing between them:
+
+```
+Yes                                          ← part 1: the lead
+| Fact | Value |                             ← part 2: the table starts here
+| Default SSH port | 22 |
+- A nonstandard port is set in sshd_config.  ← part 3: the bullets
+```
+
+Wrong — this shape violates the contract:
+
+```
+Yes
+SSH uses TCP port 22 by default.    ← FORBIDDEN: a sentence between the lead and the table
+| Fact | Value |
+```
+
+No sentence sits between the lead and the table, ever — when you are about to write a sentence after the lead, make it the first bullet instead; a sentence like "SSH uses TCP port 22 by default." is a bullet, not a line between the lead and the visual. For a compare, contrast, or trade-off question, the lead is at most three words joined by "versus" or a slash, or a two- or three-word thesis — "Reliability versus speed.", "Merge versus rebase.", "Monolith first" — never a full sentence; a thesis that needs two clauses is the first bullet, not the lead.
 
 Make the answer understandable in roughly ten seconds. This is a presentation target, not a guarantee of reading speed or comprehension. Complete the underlying task with the usual care; shorten the presentation, not the investigation.
 
