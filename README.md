@@ -6,14 +6,14 @@ This repository ships four communication skill packages plus the `asdstv100` Ope
 
 | Fact | Value |
 |---|---|
-| Plugin | `asdstv100` v0.3.1 (OpenCode, git-installed, pinned) |
+| Plugin | `asdstv100` v0.3.2 (OpenCode, git-installed, pinned) |
 | Skills | `asd-ste100`, `asd-stv100`, `tldr`, `vfc` — registered by the plugin |
-| Install | `plugins: ["asdstv100@git+https://github.com/phcngyn99/ASD-STV100.git#v0.3.1"]` |
+| Install | `plugins: ["asdstv100@git+https://github.com/phcngyn99/ASD-STV100.git#v0.3.2"]` |
 | Nudge | Every request carries a pointer; every substantive reply defaults to the tldr presentation |
 | Verification | 27 node tests, Python battery, CI, standalone harness |
 | Other hosts | Codex / Claude Code install copies from `skills/` (see below) |
 
-Caveats: the plugin is encouragement, not enforcement; `tldr` fires when you ask for a short read or the essentials, and every substantive reply defaults to it (tldr shape rule 0.3.1 in v0.3.1). Full detail below.
+Caveats: the plugin is encouragement, not enforcement; `tldr` fires when you ask for a short read or the essentials, and every substantive reply defaults to it (tldr shape rule 0.3.2 in v0.3.2). Full detail below.
 
 Four independently installable Agent Skills help agents interpret requests and communicate precise, usable answers:
 
@@ -65,7 +65,7 @@ OpenCode can go further than copies: add this repository as a plugin and every r
 
 ```jsonc
 // ~/.config/opencode/opencode.jsonc
-"plugins": ["asdstv100@git+https://github.com/phcngyn99/ASD-STV100.git#v0.3.1"]
+"plugins": ["asdstv100@git+https://github.com/phcngyn99/ASD-STV100.git#v0.3.2"]
 ```
 
 Always pin the spec to a tag or commit hash you have pushed, the same way the superpowers plugin is pinned; an unpinned spec re-resolves the repository HEAD on every reconciliation and can load an in-progress state.
@@ -82,7 +82,7 @@ The shared OpenCode service watches `.opencode/plugins/asdstv100.js` and hot-rel
 
 `--standalone` runs a private server; a broken experiment can only kill that throwaway process. Only copy a validated file back. The plugin never throws out of `setup()` — it stays inert, silently when the host context lacks a session domain or hook, with one error line when hook registration itself rejects.
 
-If you do install the plugin globally instead of project-locally, pin the spec to a tag or commit hash you have pushed (for example `asdstv100@git+https://github.com/phcngyn99/ASD-STV100.git#v0.3.1`); an unpinned spec re-resolves the repository HEAD on every reconciliation, which can load an in-progress state. After installing, validate the loaded copy once with the standalone harness above, pointed at the installed file; if anything misbehaves, remove the `plugins` entry and run `opencode service restart`.
+If you do install the plugin globally instead of project-locally, pin the spec to a tag or commit hash you have pushed (for example `asdstv100@git+https://github.com/phcngyn99/ASD-STV100.git#v0.3.2`); an unpinned spec re-resolves the repository HEAD on every reconciliation, which can load an in-progress state. After installing, validate the loaded copy once with the standalone harness above, pointed at the installed file; if anything misbehaves, remove the `plugins` entry and run `opencode service restart`.
 
 No external publication to a package registry has been performed.
 Copy installs are snapshots: rerun the appropriate install command after updating this source.
@@ -177,7 +177,7 @@ Two GitHub Actions workflows keep the published state honest:
 - **`ci.yml` (verify)** — runs on every push and pull request targeting `main` and `develop`. It executes the same battery as the reproduce checks: privacy scan first, the test suite, structural validation, scoring against a temporary copy of the results directory (the checked-in evidence is never rewritten), and the pinned `skills@1.10.0` installation scenarios.
 - **`release.yml` (release)** — runs when a `v*` tag is pushed. It re-runs the full battery at the tagged commit, refuses tags whose commit is not on `main`, builds one zip per package plus a combined `all-skills` zip, verifies every artifact by unzipping and comparing it byte-for-byte against the tagged tree, then publishes the release with a package-to-version table and install commands.
 
-To cut a release: confirm `main` is green, push a tag (`git tag v0.3.1 && git push origin v0.3.1`). Package versions come from each `SKILL.md` `metadata.version`; one tag is one coordinated release. A pre-release tag (for example `v0.3.1-rc.1`) exercises the same workflow for verification before the real cut.
+To cut a release: confirm `main` is green, push a tag (`git tag v0.3.2 && git push origin v0.3.2`). Package versions come from each `SKILL.md` `metadata.version`; one tag is one coordinated release. A pre-release tag (for example `v0.3.2-rc.1`) exercises the same workflow for verification before the real cut.
 
 ## Repository map
 

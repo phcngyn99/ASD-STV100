@@ -2,7 +2,7 @@
 name: tldr
 description: Give a short read or TL;DR when the user asks for a quick takeaway or essentials-only answer. Preserve complete meaning and exact output requirements.
 metadata:
-  version: "0.3.1"
+  version: "0.3.2"
 ---
 
 # TL;DR: Essential information in ten seconds
@@ -32,7 +32,7 @@ Yes
 - A nonstandard port is set in sshd_config; restart sshd to apply.
 ```
 
-The first line is the single word `Yes` alone. It is not "Yes, it is." and not "Yes — SSH uses port 22." The whole reply has exactly these four parts and nothing between them:
+The first line is the single word `Yes` alone. It is not "Yes, it is." and not "Yes — SSH uses port 22." The whole reply has exactly these three parts and nothing between them:
 
 ```
 Yes                                          ← part 1: the lead
@@ -49,7 +49,7 @@ SSH uses TCP port 22 by default.    ← FORBIDDEN: a sentence between the lead a
 | Fact | Value |
 ```
 
-No sentence sits between the lead and the table, ever — when you are about to write a sentence after the lead, make it the first bullet instead; a sentence like "SSH uses TCP port 22 by default." is a bullet, not a line between the lead and the visual. For a compare, contrast, or trade-off question, the lead is at most three words joined by "versus" or a slash, or a two- or three-word thesis — "Reliability versus speed.", "Merge versus rebase.", "Monolith first" — never a full sentence; a thesis that needs two clauses is the first bullet, not the lead.
+No sentence sits between the lead and the table, ever — when you are about to write a sentence after the lead, make it the first bullet instead; a sentence like "SSH uses TCP port 22 by default." is a bullet, not a line between the lead and the visual. For a compare, contrast, or trade-off question, the lead is at most three words per side joined by "versus" or a slash, or a two- or three-word thesis — "Reliability versus speed.", "Merge versus rebase.", "Monolith first" — never a full sentence; a thesis that needs two clauses is the first bullet, not the lead.
 
 Make the answer understandable in roughly ten seconds. This is a presentation target, not a guarantee of reading speed or comprehension. Complete the underlying task with the usual care; shorten the presentation, not the investigation.
 
@@ -88,5 +88,5 @@ Before sending, check: Is the main point immediately clear? Would omitted inform
 ## Reply layout (the order of the reply, restated; the plain-text and machine-format exceptions still apply)
 
 1. The bare lead — one word, or the shortest phrase that carries the verdict — alone on its own line. Nothing precedes it: no greeting, no address, no announcement, no sentence.
-2. A blank line, then the table or sketch.
+2. An optional blank line, then the table or sketch.
 3. A blank line, then up to three bullets. Nothing sits between the lead and the visual, and no prose paragraph interrupts this order.
