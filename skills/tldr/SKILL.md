@@ -2,7 +2,7 @@
 name: tldr
 description: Give a short read or TL;DR when the user asks for a quick takeaway or essentials-only answer. Preserve complete meaning and exact output requirements.
 metadata:
-  version: "0.2.9"
+  version: "0.3.0"
 ---
 
 # TL;DR: Essential information in ten seconds
@@ -18,7 +18,7 @@ metadata:
 - <bullet>
 ```
 
-The first line of the reply is the lead and nothing else: one word (yes, no, a number, a name) when one word carries the verdict, otherwise the shortest phrase that does. The line contains no greeting, no user address (no "Captain"), no skill announcement ("Using $tldr …"), no em-dash clause, and no sentence. Do not write a preamble or announcement sentence anywhere before the visual — if you are about to write "Using $tldr to …" or "Loading $asd-ste100 …", delete it; the invocation is visible to the host, it does not need to be narrated. The visual comes directly after the lead line — no paragraph between them. Every explanation, qualification, and caveat lives in the bullets after the visual — never on the lead line and never between the lead and the visual. When other instructions ask you to address the user or announce the skill, that text goes after the visual or is omitted; it never takes the first line.
+The first line of the reply is the lead and nothing else: one word (yes, no, a number, a name) when one word carries the verdict, otherwise the shortest phrase that does. The very next non-empty line after the lead is the table's header row (or the sketch's first line) — never a sentence. The line contains no greeting, no user address (no "Captain"), no skill announcement ("Using $tldr …"), no em-dash clause, and no sentence. Do not write a preamble or announcement sentence anywhere before the visual — if you are about to write "Using $tldr to …" or "Loading $asd-ste100 …", delete it; the invocation is visible to the host, it does not need to be narrated. The visual comes directly after the lead line — no paragraph between them. Every explanation, qualification, and caveat lives in the bullets after the visual — never on the lead line and never between the lead and the visual. When other instructions ask you to address the user or announce the skill, that text goes after the visual or is omitted; it never takes the first line.
 
 A complete small example — "Does SSH use port 22 by default? tldr" — produces exactly:
 
