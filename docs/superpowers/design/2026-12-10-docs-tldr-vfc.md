@@ -1,5 +1,18 @@
 # Docs in tldr and vfc — design
 
+## TL;DR
+
+Every document leads with a tldr block and uses vfc structure; the treatment is additive and removes no facts.
+
+| Aspect | Decision |
+| --- | --- |
+| Scope | All 13 docs: 6 living + 7 dated records |
+| Mechanism | `## TL;DR` block (answer + table) inserted after each title; bodies preserved verbatim |
+| Records | Shared plugin chain table makes the supersede/active timeline visible |
+| Provenance | Nothing re-dated, weakened, or deleted; no `MUST` language added |
+
+Caveat: a tldr block that cannot be written without dropping a condition must include the condition (tldr's own contract).
+
 Date: 2026-12-10. Status: directed by the owner ("update the docs, all docs must be in tldr and vfc").
 
 ## Intent and why
