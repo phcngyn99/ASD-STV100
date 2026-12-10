@@ -6,14 +6,14 @@ This repository ships four communication skill packages plus the `asdstv100` Ope
 
 | Fact | Value |
 |---|---|
-| Plugin | `asdstv100` v0.2.3 (OpenCode, git-installed, pinned) |
+| Plugin | `asdstv100` v0.2.5 (OpenCode, git-installed, pinned) |
 | Skills | `asd-ste100`, `asd-stv100`, `tldr`, `vfc` — registered by the plugin |
 | Install | `plugins: ["asdstv100@git+https://github.com/phcngyn99/ASD-STV100.git#v0.2.5"]` |
 | Nudge | Every request carries a pointer; every substantive reply defaults to the tldr presentation |
 | Verification | 27 node tests, Python battery, CI, standalone harness |
 | Other hosts | Codex / Claude Code install copies from `skills/` (see below) |
 
-Caveats: the plugin is encouragement, not enforcement; `tldr` fires when you ask for a short read or the essentials, and every substantive reply defaults to it (tldr layout 0.1.8 in v0.2.3). Full detail below.
+Caveats: the plugin is encouragement, not enforcement; `tldr` fires when you ask for a short read or the essentials, and every substantive reply defaults to it (tldr shape rule 0.2.0 in v0.2.5). Full detail below.
 
 Four independently installable Agent Skills help agents interpret requests and communicate precise, usable answers:
 
