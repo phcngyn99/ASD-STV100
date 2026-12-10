@@ -118,3 +118,20 @@ Milestone: 50 tests logged. Cycle-5 window (rows 37–50): lead-alone 13/14, ful
 | 70 | plain-text | What does HTTP 500 mean? (no tables) | HTTP 500 means Internal Server Error: … | exception honored: prose, no table | n/a | n/a |
 
 Result: rows 61–70 evaluated on all contract points: 7/10 full conformance + 1/1 format exception honored. Prose-between relapse 2/9 standard tests — reduced from 3/14 but not eliminated. Final-10-consecutive stretch not yet met. Cycle 7: reframe the prose-between rule as relocation — "when you are about to write a sentence after the lead, make it the first bullet instead" — replacing prohibition with an alternative action (skill 0.2.6, carrier v0.2.11).
+
+## Confirmation tests after cycle 7 (skill 0.2.6, plugin v0.2.12)
+
+| # | Class | Question | First line (verbatim) | Lead-alone | Table | Bullets |
+|---|---|---|---|---|---|---|
+| 71 | yes-no | Can Git work without a remote? | Yes. | Y | Y (direct) | 3 |
+| 72 | hedged | Is Docker a virtual machine? | No. | Y | Y (direct) | 2 |
+| 73 | yes-no | Does DNS mainly use TCP? | No | Y | Y (direct) | 2 |
+| 74 | yes-no | Is SSL the modern term for TLS? | No | Y | Y (direct) | 2 |
+| 75 | yes-no | Can JSON represent comments? | No | Y | Y (direct) | 3 |
+| 76 | yes-no | Is HTTPS encrypted end to end? | Not always. | Y | Y | 3 (prose between) |
+| 77 | single-fact | What does HTTP 404 mean? | Not found — the request reached the server, but … | N (em-dash clause) | Y (direct) | 2 |
+| 78 | yes-no | Is HTML a programming language? | No | Y | Y | 1 (prose between) |
+| 79 | comparison | Compare SQL and NoSQL databases. | Depends on the workload. | Y | Y | 3 (prose between) |
+| 80 | machine | List the first five HTTP status codes as JSON. | Five. | Y | exception honored: JSON block, no table | 2 |
+
+Result: bare lead 9/10; prose-between 3/9 standard (rows 76, 78, 79) — the relocation reframe (cycle 7) did not outperform the prohibition; row 77 shows the em-dash failure mode recurring on the 404 question. Format exception honored 1/1. Cycle 8: structural template annotation (the template itself marks the forbidden zone between lead and table) plus a nudge tightening ("the table on the next line").
