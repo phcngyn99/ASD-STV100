@@ -230,3 +230,20 @@ Result: Captain 0/10 (nudge fix worked). Comparisons are now the dominant failur
 | 140 | single-fact | What does CPU stand for? | Central Processing Unit | Y |
 
 Result: the comparison-lead shape works — 4/5 comparisons lead with a "versus" thesis (131, 133, 134, 137). But skill-usage narration resurged in 3/10 (132, 135, 139) — now narrating the language skill ("Using asd-ste100 …"), which the nudge's "never announce the skill" does not literally name. Cycle 12: broaden the nudge ban to all skill-usage narration.
+
+## Tests 141–150 (cycle 12 install, skill 0.2.9 / plugin v0.2.17)
+
+| # | Class | Question | First line (verbatim) | Verdict |
+|---|---|---|---|---|
+| 141 | comparison | Compare TCP and UDP. | Reliability versus speed. | Y |
+| 142 | yes-no | Does DNS mainly use TCP? | No. | Y |
+| 143 | comparison | Compare SQL and NoSQL databases. | Depends on workload. | prose-between (N) |
+| 144 | hedged | Is Docker a virtual machine? | No | Y |
+| 145 | comparison | Compare Git merge and Git rebase. | Preserve versus linearize. | prose-between (N) |
+| 146 | yes-no | Is a byte always 8 bits? | No. | Y |
+| 147 | single-fact | What does HTTP 404 mean? | Not Found | Y |
+| 148 | comparison | Compare SSD and HDD storage. | SSD for most. | prose-between (N) |
+| 149 | yes-no | Can JSON represent comments? | No. | Y |
+| 150 | hedged | Is TypeScript a superset of JavaScript? | Mostly. | Y |
+
+Result: narration 0/10 (broadened ban worked); bare leads 10/10; comparison leads all proper theses. Prose-between is the sole remaining failure mode (3/10, all comparison-heavy rows). Cycle 13: make the position absolute in both carriers — the very next non-empty line after the lead is the table's header row.
