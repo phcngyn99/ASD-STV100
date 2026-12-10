@@ -100,3 +100,21 @@ Result: lead-alone 7/8 — the nudge's "never announce the skill in the reply" e
 (These six rows run on the same cycle-5 install, skill 0.2.4 / plugin v0.2.9.)
 
 Milestone: 50 tests logged. Cycle-5 window (rows 37–50): lead-alone 13/14, full conformance 10/14 (corrected from an initial 11/14 miscount), announcements 0/14 (fixed), prose-between 3/14 (rows 41, 42, 46) — meets the 3-shared-failure threshold. Cycle 6: extend the worked example's negative example to cover the prose-between ("no sentence sits between the lead and the table — that sentence belongs in a bullet").
+
+## Confirmation tests after cycle 6 (skill 0.2.5, plugin v0.2.10)
+
+| # | Class | Question | First line (verbatim) | Lead-alone | Table | Bullets |
+|---|---|---|---|---|---|---|
+| 51–60 | mixed | (repeat offenders + new) | All ten first lines are bare leads (`Yes.`, `No.`, `No`, `Not found.`, `Both.`, `32`, `Yes.`, `Linus Torvalds`, `Reliability versus speed.`) | 10/10 Y | 10/10 directly after lead | not captured (truncated head -4) |
+| 61 | yes-no | Does DNS mainly use TCP? | No. | Y | Y (direct) | 2 |
+| 62 | yes-no | Is SSL the modern term for TLS? | No. | Y | Y | 2 (prose between) |
+| 63 | single-fact | What does CPU stand for? | Central Processing Unit | Y | Y (direct) | 1 |
+| 64 | single-fact | What year was the first iPhone released? | 2007 | Y | Y (direct) | 0 |
+| 65 | yes-no | Is HTTPS encrypted end to end? | No. | Y | Y (direct) | 3 |
+| 66 | yes-no | Can JSON represent comments? | No | Y | Y | 2 (prose between) |
+| 67 | numeric | How many layers does the OSI model have? | 7 | Y | Y (direct) | 1 |
+| 68 | single-fact | What protocol carries web pages over TLS? | HTTPS | Y | Y (direct) | 2 |
+| 69 | yes-no | Is Kubernetes required to deploy containers? | No. | Y | Y (direct) | 2 |
+| 70 | plain-text | What does HTTP 500 mean? (no tables) | HTTP 500 means Internal Server Error: … | exception honored: prose, no table | n/a | n/a |
+
+Result: rows 61–70 evaluated on all contract points: 7/10 full conformance + 1/1 format exception honored. Prose-between relapse 2/9 standard tests — reduced from 3/14 but not eliminated. Final-10-consecutive stretch not yet met. Cycle 7: reframe the prose-between rule as relocation — "when you are about to write a sentence after the lead, make it the first bullet instead" — replacing prohibition with an alternative action (skill 0.2.6, carrier v0.2.11).
