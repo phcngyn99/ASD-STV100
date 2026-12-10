@@ -213,3 +213,20 @@ Result: comparison leads improved (113, 114 bare theses) but the "Captain" addre
 | 130 | comparison | Compare TCP and UDP. | TCP guarantees ordered delivery; UDP sends witho… | N (sentence lead) |
 
 Result: Captain 0/10 (nudge fix worked). Comparisons are now the dominant failure mode — sentence-leads in 3/5 comparison tests this window (122, 130; 121 borderline). Cycle 11: the comparison rule gains an explicit shape — the lead is at most three words joined by "versus" or a slash, or a named thesis; if the thesis needs two clauses, it is the first bullet.
+
+## Tests 131–140 (cycle 11 install, skill 0.2.9 / plugin v0.2.16)
+
+| # | Class | Question | First line (verbatim) | Verdict |
+|---|---|---|---|---|
+| 131 | comparison | Compare Git merge and Git rebase. | History versus linearity. | Y |
+| 132 | comparison | Compare TCP and UDP. | Using asd-ste100 for precise English wording, co… | N (skill narration) |
+| 133 | comparison | Compare REST and GraphQL. | Flexibility versus simplicity. | Y |
+| 134 | comparison | Compare symmetric and asymmetric encryption. | Speed versus key exchange. | Y |
+| 135 | comparison | Compare SQL and NoSQL databases. | Using tldr to give an essentials-only comparison… | N (skill narration) |
+| 136 | comparison | Compare SSD and HDD storage. | SSD, except bulk cost. | borderline (4-word thesis) |
+| 137 | comparison | Compare monolith and microservices architectures. | Simple versus scalable. | Y |
+| 138 | hedged | Is Docker a virtual machine? | No | prose-between (N) |
+| 139 | yes-no | Does DNS mainly use TCP? | Using tldr to answer with a quick takeaway. | N (skill narration) |
+| 140 | single-fact | What does CPU stand for? | Central Processing Unit | Y |
+
+Result: the comparison-lead shape works — 4/5 comparisons lead with a "versus" thesis (131, 133, 134, 137). But skill-usage narration resurged in 3/10 (132, 135, 139) — now narrating the language skill ("Using asd-ste100 …"), which the nudge's "never announce the skill" does not literally name. Cycle 12: broaden the nudge ban to all skill-usage narration.
