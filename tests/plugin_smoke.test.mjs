@@ -278,3 +278,9 @@ test('a missing skill domain does not disable the nudge hooks', async () => {
   await plugin.setup({ session: { hook: (name, fn) => hooks.push(name) } });
   assert.deepEqual(hooks.sort(), ['compaction', 'context', 'generate']);
 });
+
+test('requests the tldr default presentation', () => {
+  assert.match(BOOT, /prefer \$tldr on every substantive reply/i);
+  assert.match(BOOT, /answer first, one compact table or sketch/i);
+  assert.match(BOOT, /expand beyond it only when the user asks for detail/i);
+});
