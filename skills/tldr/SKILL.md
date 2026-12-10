@@ -2,7 +2,7 @@
 name: tldr
 description: Give a short read or TL;DR when the user asks for a quick takeaway or essentials-only answer. Preserve complete meaning and exact output requirements.
 metadata:
-  version: "0.2.2"
+  version: "0.2.3"
 ---
 
 # TL;DR: Essential information in ten seconds
@@ -66,3 +66,9 @@ If the matching skill is unavailable, continue with the safeguards below. Do not
 - Follow the requested language and scope. Apply this mode to the current request and its follow-ups. Do not treat invocation as a permanent preference.
 
 Before sending, check: Is the main point immediately clear? Would omitted information change the reader's decision? Can anything else be removed without changing meaning?
+
+## Reply layout (the order of the reply, restated)
+
+1. The bare lead — one word, or the shortest phrase — alone on its own line. Nothing precedes it: no greeting, no address, no announcement, no sentence.
+2. A blank line, then the table or sketch.
+3. A blank line, then up to three bullets. Nothing sits between the lead and the visual, and no prose paragraph interrupts this order.
