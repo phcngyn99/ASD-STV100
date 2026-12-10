@@ -1,21 +1,21 @@
 ---
-name: in10s
+name: tldr
 description: Give a short read or TL;DR when the user asks for a quick takeaway or essentials-only answer. Preserve complete meaning and exact output requirements.
 metadata:
-  version: "0.1.4"
+  version: "0.1.5"
 ---
 
-# In10s: Essential information in ten seconds
+# TL;DR: Essential information in ten seconds
 
 Make the answer understandable in roughly ten seconds. This is a presentation target, not a guarantee of reading speed or comprehension. Complete the underlying task with the usual care; shorten the presentation, not the investigation.
 
 ## Name and invocation
 
-`in10s` is the skill identifier. Invoke it explicitly with `$in10s`. Codex may also select it implicitly when a request matches its description; this does not apply the ten-second format to every response.
+`tldr` is the skill identifier. Invoke it explicitly with `$tldr`. Codex may also select it implicitly when a request matches its description; this does not apply the ten-second format to every response.
 
 ## Select and scope
 
-Trigger in10s when the user asks for a short read, TL;DR, quick takeaway, or essentials only. This can apply to explanations, comparisons, updates, and other substantive answers. Do not trigger it for a simple answer unless the user asks for brevity.
+Trigger tldr when the user asks for a short read, TL;DR, quick takeaway, or essentials only. This can apply to explanations, comparisons, updates, and other substantive answers. Do not trigger it for a simple answer unless the user asks for brevity.
 
 Follow the requested language, style, and output format. Shorten the presentation, not the work needed to answer accurately. The ten-second target is approximate; it does not guarantee reading speed or comprehension.
 
@@ -23,7 +23,7 @@ Follow the requested language, style, and output format. Shorten the presentatio
 
 When available, use `asd-ste100` for English or `asd-stv100` for Vietnamese. Apply the language skill when it is already loaded or can be selected through the host's skill catalog. For mixed output, apply the corresponding rules to each passage. Do not assume a fixed installation path or claim that an unavailable skill was loaded.
 
-If the matching skill is unavailable, continue with the safeguards below. Do not claim that it was loaded. ASD controls meaning and natural language; in10s controls selection and length. Neither skill certifies official ASD compliance.
+If the matching skill is unavailable, continue with the safeguards below. Do not claim that it was loaded. ASD controls meaning and natural language; tldr controls selection and length. Neither skill certifies official ASD compliance.
 
 ## Select and present
 

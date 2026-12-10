@@ -8,7 +8,7 @@ import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-NAMES = ('asd-ste100', 'asd-stv100', 'in10s', 'vfc')
+NAMES = ('asd-ste100', 'asd-stv100', 'tldr', 'vfc')
 VERSION = '1.10.0'
 
 

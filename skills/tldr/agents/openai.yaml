@@ -1,0 +1,6 @@
+interface:
+  display_name: "TL;DR: Essential information in ten seconds"
+  short_description: "Core concepts in about ten seconds of reading"
+  default_prompt: "Use $tldr to explain the core concept and essential facts in about ten seconds of reading."
+policy:
+  allow_implicit_invocation: true
