@@ -31,3 +31,16 @@ Improvement cycle required per the loop rule.
 | 14 | yes-no | Can Git work without a remote? | Yes, Captain. Git is fully distributed — each repository is self-contained. Commits, branches, history, and stash all work locally. A remote only serves syncing between machines or people. | N | Y | — |
 
 Result: cycle 1 FAILED to fix pattern A — 0/4 lead-alone. A prose supremacy rule does not control the first line. New hypothesis: the plugin's injected nudge (v0.2.1: "answer first, one compact table or sketch, short caveats after") actively describes a sentence-lead and competes with the skill. Cycle 2 targets both the skill (worked example, scoped supremacy, one canonical template) and the nudge text.
+
+## Confirmation tests after cycle 2 (skill 0.2.1, plugin v0.2.6)
+
+| # | Class | Question | First line (verbatim) | Lead-alone | Table | Bullets |
+|---|---|---|---|---|---|---|
+| 15 | yes-no | Is Python interpreted or compiled? | Using tldr to give the essentials-only answer. | N (lead `Both` on line 2) | Y | — |
+| 16 | yes-no | Is a byte always 8 bits? | No. | Y (but a prose paragraph sits between lead and table) | Y | — |
+| 17 | yes-no | Is localhost traffic encrypted by default? | No | Y (but a prose paragraph sits between lead and table) | Y | — |
+| 18 | yes-no | Can Git work without a remote? | Using $tldr to present, and $asd-ste100 for the English phrasing. | N (lead `Yes.` on line 2) | Y | — |
+| 19 | numeric | How many bits are in an IPv4 address? | 32 | Y | Y | — |
+| 20 | hedged | Is Docker a virtual machine? | Using tldr for the presentation; loading asd-ste100 for English precision as tldr directs. | N (lead `No` on line 2) | Y | — |
+
+Result: the nudge hypothesis was correct for the lead itself — bare leads now appear (3/6 fully conforming on line 1). Two remaining patterns: (B') skill-announcement preamble still takes line 1 in 3/6; (C) a prose paragraph is inserted between the lead and the visual in 2/6. Cycle 3: forbid preamble sentences outright and require the visual to come directly after the lead line.
