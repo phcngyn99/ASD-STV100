@@ -15,6 +15,11 @@ Default: show the planned push and cleanup without changing anything.
 EOF
 }
 
+if [[ "$#" -gt 1 ]]; then
+  usage >&2
+  exit 2
+fi
+
 mode="dry-run"
 case "${1:-}" in
   ""|--dry-run)
@@ -31,11 +36,6 @@ case "${1:-}" in
     exit 2
     ;;
 esac
-
-if [[ "$#" -gt 1 ]]; then
-  usage >&2
-  exit 2
-fi
 
 script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
 repo_root="$(git -C "$script_dir/.." rev-parse --show-toplevel)"
@@ -80,25 +80,28 @@ fi
 
 if [[ "$mode" == "dry-run" ]]; then
   printf 'Dry run. No push or cleanup performed.\n'
-  printf 'Would push %s:%s to %s.\n' "$BRANCH" "$BRANCH" "$REMOTE"
   if [[ "$cleanup_registered" -eq 1 ]]; then
-    printf 'Would remove registered worktree %s without force.\n' "$CLEANUP_WORKTREE"
+    printf 'Would try to remove registered worktree %s without force; Git will refuse if it contains changes.\n' "$CLEANUP_WORKTREE"
   else
     printf 'No registered worktree at %s; no worktree would be removed.\n' "$CLEANUP_WORKTREE"
   fi
+  printf 'Would push %s:%s to %s.\n' "$BRANCH" "$BRANCH" "$REMOTE"
   printf 'Run with --execute to perform these actions.\n'
   exit 0
 fi
 
-printf 'Pushing %s to %s.\n' "$BRANCH" "$REMOTE"
-git -C "$repo_root" push "$REMOTE" "refs/heads/$BRANCH:refs/heads/$BRANCH"
-
 if [[ "$cleanup_registered" -eq 1 ]]; then
   printf 'Removing %s without force.\n' "$CLEANUP_WORKTREE"
   if ! git -C "$repo_root" worktree remove "$CLEANUP_WORKTREE"; then
-    printf 'Push succeeded, but worktree cleanup failed. The worktree was not force-removed.\n' >&2
+    printf 'Cleanup failed. No push was attempted; the worktree was not force-removed.\n' >&2
     exit 1
   fi
+fi
+
+printf 'Pushing %s to %s.\n' "$BRANCH" "$REMOTE"
+if ! git -C "$repo_root" push "$REMOTE" "refs/heads/$BRANCH:refs/heads/$BRANCH"; then
+  printf 'Cleanup completed, but push failed. Local %s remains unchanged.\n' "$BRANCH" >&2
+  exit 1
 fi
 
 printf 'Push and cleanup complete.\n'
