@@ -36,6 +36,9 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Plugin smoke tests
+        run: node --check .opencode/plugins/asd-skills.js && node --test tests/plugin_smoke.test.mjs
+
       - name: Privacy scan
         run: python scripts/check_privacy.py
 
