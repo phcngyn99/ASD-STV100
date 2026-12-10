@@ -10,3 +10,7 @@
   - [x] 1. Shape tests, TDD (`tests/plugin_smoke.test.mjs`)
   - [x] 2. Register on all three shapes in `.opencode/plugins/asd-skills.js`
   - [x] 3. Full battery + standalone live check + merge
+- 2026-12-10: Started ASD plugin guard fix — design `docs/superpowers/design/2026-12-10-asd-plugin-guard.md`, plan `docs/superpowers/plans/2026-12-10-asd-plugin-guard.md`, branch `feature/asd-plugin-guard` in worktree `.worktrees/asd-plugin-guard` (from synced `develop`). From the superpowers parity audit: the re-injection guard checked `system[0]` while the nudge is appended at the end; fix with a signature scan plus contract pins.
+  - [x] 1. Guard + contract tests, TDD (`tests/plugin_smoke.test.mjs`)
+  - [x] 2. Signature-based guard in `.opencode/plugins/asd-skills.js`
+  - [x] 3. Battery + live rig + merge
