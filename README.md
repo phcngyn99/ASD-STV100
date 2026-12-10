@@ -50,8 +50,10 @@ OpenCode can go further than copies: add this repository as a plugin and every r
 
 ```jsonc
 // ~/.config/opencode/opencode.jsonc
-"plugins": ["asd-skills@git+https://github.com/phcngyn99/ASD-STV100.git"]
+"plugins": ["asd-skills@git+https://github.com/phcngyn99/ASD-STV100.git#v0.1.0"]
 ```
+
+Always pin the spec to a tag or commit hash you have pushed, the same way the superpowers plugin is pinned; an unpinned spec re-resolves the repository HEAD on every reconciliation and can load an in-progress state.
 
 The plugin registers no skills itself; OpenCode keeps discovering them from `.agents/skills/`, so other hosts are unaffected and package updates need no plugin release.
 
@@ -65,7 +67,7 @@ The shared OpenCode service watches `.opencode/plugins/asd-skills.js` and hot-re
 
 `--standalone` runs a private server; a broken experiment can only kill that throwaway process. Only copy a validated file back. The plugin never throws out of `setup()` — it stays inert, silently when the host context lacks a session domain or hook, with one error line when hook registration itself rejects.
 
-If you do install the plugin globally instead of project-locally, pin the spec to a tag or commit hash you have pushed (for example `asd-skills@git+https://github.com/phcngyn99/ASD-STV100.git#<commit>`); an unpinned spec re-resolves the repository HEAD on every reconciliation, which can load an in-progress state.
+If you do install the plugin globally instead of project-locally, pin the spec to a tag or commit hash you have pushed (for example `asd-skills@git+https://github.com/phcngyn99/ASD-STV100.git#v0.1.0`); an unpinned spec re-resolves the repository HEAD on every reconciliation, which can load an in-progress state. After installing, validate the loaded copy once with the standalone harness above, pointed at the installed file; if anything misbehaves, remove the `plugins` entry and run `opencode service restart`.
 
 No external publication to a package registry has been performed.
 Copy installs are snapshots: rerun the appropriate install command after updating this source.
