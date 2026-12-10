@@ -196,3 +196,20 @@ Result: exceptions 4/4 honored. Standard tests 4/6; failures 101 (sentence lead,
 | 120 | yes-no | Is SSL the modern term for TLS? | No. | Y |
 
 Result: comparison leads improved (113, 114 bare theses) but the "Captain" address resurged in 3/10 (rows 112, 115, 119) — the global AGENTS.md address rule outcompetes the skill's prohibition; the skill already names it, so the fix goes to the nudge (strongest position), which is silent on addresses. Cycle 10: the nudge's first-line clause gains "no greeting and no user address on the first line".
+
+## Tests 121–130 (cycle 10 install, skill 0.2.8 / plugin v0.2.15)
+
+| # | Class | Question | First line (verbatim) | Verdict |
+|---|---|---|---|---|
+| 121 | comparison | Compare REST and GraphQL. | Neither wins — fit decides. | borderline (short thesis with em-dash) |
+| 122 | comparison | Compare symmetric and asymmetric encryption. | Symmetric encryption uses one shared key; asymme… | N (sentence lead) |
+| 123 | hedged | Is more RAM always faster for databases? | No. | Y |
+| 124 | hedged | Is Docker a virtual machine? | No. | Y |
+| 125 | yes-no | Does DNS mainly use TCP? | No | Y |
+| 126 | numeric | How many bytes are in a kibibyte? | 1024 | Y |
+| 127 | yes-no | Can Git work without a remote? | Yes | Y |
+| 128 | yes-no | Is HTTPS encrypted end to end? | No | Y (bare lead + labeled ASCII sketch) |
+| 129 | single-fact | What does HTTP 404 mean? | Resource not found. | Y |
+| 130 | comparison | Compare TCP and UDP. | TCP guarantees ordered delivery; UDP sends witho… | N (sentence lead) |
+
+Result: Captain 0/10 (nudge fix worked). Comparisons are now the dominant failure mode — sentence-leads in 3/5 comparison tests this window (122, 130; 121 borderline). Cycle 11: the comparison rule gains an explicit shape — the lead is at most three words joined by "versus" or a slash, or a named thesis; if the thesis needs two clauses, it is the first bullet.
