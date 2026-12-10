@@ -5,7 +5,7 @@
   - [x] 2. Entry guard, contained registration, client-surface validation in `.opencode/plugins/asd-skills.js`
   - [x] 3. Run the mjs suite in CI (`.github/workflows/ci.yml`)
   - [x] 4. README: standalone-harness safe iteration note
-  - [ ] 5. Full battery + standalone live check + merge
+  - [x] 5. Full battery + standalone live check + merge
 
 - 2026-12-10: Started CI + GitHub releases workflow — design at `docs/superpowers/design/2026-12-10-ci-release.md`, plan at `docs/superpowers/plans/2026-12-10-ci-release.md`, branch `feature/ci-release` in worktree `.worktrees/ci-release` (from synced `develop`).
   - [x] 1. Privacy gate script, TDD (`scripts/check_privacy.py`)
