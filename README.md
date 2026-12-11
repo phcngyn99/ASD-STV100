@@ -28,6 +28,29 @@ They do not require users to write controlled language.
 
 ## Install one or more
 
+### Choose your install
+
+| Install | Use |
+|---|---|
+| OpenCode plugin | the nudge in every request and the four skills in every project — pinned to a tag |
+| Project copy | the four skills in one project, from that project's `.agents/skills/` |
+| Global copy (`-g`) | the four skills in every project, from `~/.agents/skills/` |
+| Single skill or another host | copy one folder from `skills/` into the host's skill directory |
+
+Run one command for the row you picked:
+
+```sh
+source_dir=<project-root>
+
+# OpenCode plugin — add to ~/.config/opencode/opencode.jsonc, pinned to a tag:
+#   "plugins": ["asdstv100@git+https://github.com/phcngyn99/ASD-STV100.git#v0.3.2"]
+
+# Project copy — all four skills for OpenCode:
+npx --yes --registry=https://registry.npmjs.org skills@1.10.0 add "$source_dir" --skill '*' --agent opencode --copy --yes
+```
+
+That is the whole install for the two most common rows. The pinned tag in the plugin spec and the explicit registry in the copy command are deliberate; the why and the remaining rows are below.
+
 Requires Node.js >=22.20.0 for the pinned installer. The installed skills themselves require no runtime dependencies or network access.
 Two install scopes are available:
 
