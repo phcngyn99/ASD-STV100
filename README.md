@@ -39,7 +39,7 @@ This repository ships four communication skill packages plus the `asdstv100` Ope
 |---|---|
 | Plugin | `asdstv100` v0.3.2 (OpenCode, git-installed, pinned) |
 | Skills | `asd-ste100`, `asd-stv100`, `tldr`, `vfc` — registered by the plugin |
-| Install | `plugins: ["asdstv100@git+https://github.com/phcngyn99/ASD-STV100.git#v0.3.2"]` |
+| Install | `opencode plugin add "asdstv100@git+https://github.com/phcngyn99/ASD-STV100.git#v0.3.2"` |
 | Nudge | Every request carries a pointer; every substantive reply defaults to the tldr presentation |
 | Verification | 27 node tests, Python battery, CI, standalone harness |
 | Other hosts | Codex / Claude Code install copies from `skills/` |
@@ -58,14 +58,14 @@ Caveats: the plugin is encouragement, not enforcement. The skills preserve condi
 ```sh
 source_dir=<project-root>
 
-# OpenCode plugin — add to ~/.config/opencode/opencode.jsonc, pinned to a tag:
-#   "plugins": ["asdstv100@git+https://github.com/phcngyn99/ASD-STV100.git#v0.3.2"]
+# OpenCode plugin — one command, pinned to a tag:
+opencode plugin add "asdstv100@git+https://github.com/phcngyn99/ASD-STV100.git#v0.3.2"
 
 # Project copy — all four skills for OpenCode:
 npx --yes --registry=https://registry.npmjs.org skills@1.10.0 add "$source_dir" --skill '*' --agent opencode --copy --yes
 ```
 
-Always pin the plugin spec to a pushed tag; an unpinned spec re-resolves the repository HEAD on every reconciliation. Copy installs are snapshots: rerun the command after updating this source. The pinned installer needs Node.js >=22.20.0.
+The add command writes the pinned spec into the global config for you; pinning to a pushed tag is deliberate — an unpinned spec re-resolves the repository HEAD on every reconciliation. Copy installs are snapshots: rerun the command after updating this source. The pinned installer needs Node.js >=22.20.0.
 Every other variant (single skill, Codex, Claude Code, global `-g`) and the safe-iteration loop for editing the plugin: [the plugin guide](docs/plugin-guide.md).
 
 ## Use
