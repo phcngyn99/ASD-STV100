@@ -21,6 +21,14 @@
 <h1 align="center">Meet Asdee</h1>
 <p align="center"><strong>Controlled technical communication for human–AI work.</strong><br>
 Four skills, one plugin — every answer leads with its point.</p>
+<p align="center">
+  <a href="#tl%3Bdr">The 30-second read</a> ·
+  <a href="#choose-your-install">Install</a> ·
+  <a href="#use">Use</a> ·
+  <a href="#validation-and-results">Results</a> ·
+  <a href="#repository-map">Map</a> ·
+  <a href="#rights-and-limits">License</a>
+</p>
 
 </div>
 
@@ -46,10 +54,6 @@ Four independently installable Agent Skills help agents interpret requests and c
 - **tldr**: essentials-first presentation — a short read or TL;DR when the user asks for a quick takeaway, without dropping conditions or required output.
 - **vfc**: visual-first communication — makes key relationships visible and reveals changes step by step when a substantive explanation benefits from visual structure.
 
-Meaning comes first: semantic accuracy, shared understanding, unambiguity, terminology consistency, readability, conciseness, then token efficiency.
-The skills preserve conditions, negation, quantities, exact technical payloads, and uncertainty. They clarify material ambiguities and answer clear requests directly.
-They do not require users to write controlled language.
-
 ## Install one or more
 
 ### Choose your install
@@ -72,6 +76,14 @@ source_dir=<project-root>
 # Project copy — all four skills for OpenCode:
 npx --yes --registry=https://registry.npmjs.org skills@1.10.0 add "$source_dir" --skill '*' --agent opencode --copy --yes
 ```
+
+---
+
+**The 30-second read ends here.** Below is the optional depth: why the pin and the explicit registry matter, the other install rows, safe plugin iteration, how the skills compose, use examples, validation evidence, reproduce steps, CI, and the repository map.
+
+Meaning comes first: semantic accuracy, shared understanding, unambiguity, terminology consistency, readability, conciseness, then token efficiency.
+The skills preserve conditions, negation, quantities, exact technical payloads, and uncertainty. They clarify material ambiguities and answer clear requests directly.
+They do not require users to write controlled language.
 
 That is the whole install for the two most common rows. The pinned tag in the plugin spec and the explicit registry in the copy command are deliberate; the why and the remaining rows are below.
 
