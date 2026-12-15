@@ -16,7 +16,7 @@
 
 <h1 align="center">Meet Asdee</h1>
 <p align="center"><strong>Controlled technical communication for human–AI work.</strong><br>
-Four skills, one plugin — every answer leads with its point.</p>
+Four skills for OpenCode and Codex desktop — every answer leads with its point.</p>
 <p align="center">
   <a href="#tl%3Bdr">The 30-second read</a> ·
   <a href="#install">Install</a> ·
@@ -30,24 +30,27 @@ Four skills, one plugin — every answer leads with its point.</p>
 
 ## TL;DR
 
-This repository ships four communication skill packages plus the `asdstv100` OpenCode plugin that installs them everywhere and nudges every reply. Answer first:
+This repository ships four communication skill packages, the `asdstv100` OpenCode plugin, and a local Codex desktop plugin. Answer first:
 
 | Fact | Value |
 |---|---|
-| Plugin | `asdstv100` v0.3.2 (OpenCode, git-installed, pinned) |
-| Skills | `asd-ste100`, `asd-stv100`, `tldr`, `vfc` — registered by the plugin |
-| Install | `opencode plugin add "asdstv100@git+https://github.com/phcngyn99/ASD-STV100.git#v0.3.2"` |
-| Nudge | Every request carries a pointer; every substantive reply defaults to the tldr presentation |
-| Verification | 27 node tests, Python battery, CI, standalone harness |
-| Other hosts | Codex / Claude Code install copies from `skills/` |
+| OpenCode plugin | `asdstv100` v0.3.2 (git-installed, pinned) |
+| Codex desktop plugin | `asdstv100-codex` v0.1.0 (repo-local marketplace, hook review required) |
+| Skills | `asd-ste100`, `asd-stv100`, `tldr`, `vfc` — available through both plugins |
+| OpenCode install | `opencode plugin add "asdstv100@git+https://github.com/phcngyn99/ASD-STV100.git#v0.3.2"` |
+| Codex install | See [Codex desktop plugin](docs/codex-plugin.md) |
+| Prompt guidance | OpenCode and Codex add the same skill reminder to each request; substantive replies default to tldr presentation |
+| Verification | 37 Node tests, Python battery, CI, standalone harness |
+| Other installs | Codex CLI / Claude Code skill copies from `skills/` |
 
-Caveats: the plugin is encouragement, not enforcement. The skills preserve conditions, negation, quantities, and required output formats; they clarify ambiguities instead of guessing; they never require users to write controlled language. Full detail: [the plugin guide](docs/plugin-guide.md).
+Caveats: both plugins encourage skill use, not enforce it. Codex hooks require manual review and trust. The skills preserve conditions, negation, quantities, and required output formats; they clarify ambiguities instead of guessing; they never require users to write controlled language. Full detail: [the plugin guide](docs/plugin-guide.md).
 
 ## Install
 
 | Install | Use |
 |---|---|
 | OpenCode plugin | the nudge in every request and the four skills in every project — pinned to a tag |
+| Codex desktop plugin | the four skills and prompt reminder from this repository's local marketplace — [setup](docs/codex-plugin.md) |
 | Project copy | the four skills in one project, from that project's `.agents/skills/` |
 | Global copy (`-g`) | the four skills in every project, from `~/.agents/skills/` |
 | Single skill or another host | copy one folder from `skills/` into the host's skill directory |
@@ -63,7 +66,7 @@ npx --yes --registry=https://registry.npmjs.org skills@1.10.0 add "$source_dir" 
 ```
 
 The add command writes the pinned spec into the global config for you; pinning to a pushed tag is deliberate — an unpinned spec re-resolves the repository HEAD on every reconciliation. Copy installs are snapshots: rerun the command after updating this source. The pinned installer needs Node.js >=22.20.0.
-Every other variant (single skill, Codex, Claude Code, global `-g`) and the safe-iteration loop for editing the plugin: [the plugin guide](docs/plugin-guide.md).
+Every other variant (single skill, Codex CLI, Claude Code, global `-g`) and the safe-iteration loop for editing the OpenCode plugin: [the plugin guide](docs/plugin-guide.md). For Codex desktop setup, see [the local plugin guide](docs/codex-plugin.md).
 
 ## Use
 
@@ -102,6 +105,7 @@ CI (`ci.yml`) runs this battery on every push. `release.yml` re-runs it at a pus
 | Path | Purpose |
 | --- | --- |
 | `skills/…` | The four self-contained packages |
+| [Codex desktop plugin](docs/codex-plugin.md) | Local marketplace setup, hook review, and testing |
 | [Design](docs/design.md) · [Research](docs/research.md) · [Decisions](docs/decisions.md) | Framework, sources, trade-offs |
 | [Plugin guide](docs/plugin-guide.md) | The plugin, its defenses, install patterns, safe iteration |
 | [Evaluation protocol](evaluation/rubric.md) | Collection, blinding, scoring, read-back |
