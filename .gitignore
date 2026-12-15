@@ -4,7 +4,7 @@ __pycache__/
 node_modules/
 .DS_Store
 .agents/
-!.agents/
+!/.agents/
 .agents/*
 !.agents/plugins/
 .agents/plugins/*

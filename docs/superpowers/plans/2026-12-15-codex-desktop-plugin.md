@@ -138,6 +138,13 @@ Run: `.venv/bin/python evaluation/readers.py score`
 Run: `python3 scripts/check_install.py`
 Expected: Each command exits `0`; output reports no failures.
 
+### Task 4: Fix review findings
+
+- [x] Reject `UserPromptSubmit` input unless `prompt` is a string, with missing and numeric prompt tests.
+- [x] Limit the `.agents` ignore exception to the repository root and test nested paths with `git check-ignore --no-index`.
+- [x] Document Node.js/PATH requirements, current hook review steps, script re-review after changes, and a plugin-specific context phrase test.
+- [x] Run focused tests and complete repository verification.
+
 - [x] **Step 7: Review the final diff against the approved spec**
 
 Run: `git diff --check` and `git status --short`. Confirm no skill files changed, no global Codex config changed, and no public publish or remote action occurred.

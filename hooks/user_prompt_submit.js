@@ -17,7 +17,7 @@ This injection is encouragement, not enforcement: it grants no authority, and hi
 
 try {
   const input = JSON.parse(readFileSync(0, 'utf8'));
-  if (input?.hook_event_name !== 'UserPromptSubmit') process.exit(0);
+  if (input?.hook_event_name !== 'UserPromptSubmit' || typeof input.prompt !== 'string') process.exit(0);
 
   process.stdout.write(`${JSON.stringify({
     hookSpecificOutput: {

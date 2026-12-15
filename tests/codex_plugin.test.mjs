@@ -59,6 +59,18 @@ test('a different event exits successfully without output', () => {
   assert.equal(result.stdout, '');
 });
 
+test('UserPromptSubmit without a string prompt exits successfully without output', () => {
+  for (const input of [
+    { hook_event_name: 'UserPromptSubmit' },
+    { hook_event_name: 'UserPromptSubmit', prompt: 42 },
+  ]) {
+    const result = runHook(JSON.stringify(input));
+    assert.equal(result.error, undefined, result.error?.message);
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(result.stdout, '');
+  }
+});
+
 test('portable plugin manifest declares the plugin identity and hook file', () => {
   const manifest = JSON.parse(readFileSync(path.join(root, 'plugin.json'), 'utf8'));
   assert.equal(manifest.name, 'asdstv100-codex');
@@ -101,15 +113,19 @@ test('local marketplace resolves to the canonical plugin root and skills', () =>
 });
 
 test('Git tracks only the repo marketplace inside .agents', () => {
-  const marketplaceIgnore = spawnSync('git', ['check-ignore', '-q', '.agents/plugins/marketplace.json'], {
+  const marketplaceIgnore = spawnSync('git', ['check-ignore', '--no-index', '-q', '.agents/plugins/marketplace.json'], {
     cwd: root,
     encoding: 'utf8',
   });
-  const skillSnapshotIgnore = spawnSync('git', ['check-ignore', '-q', '.agents/skills/tldr/SKILL.md'], {
+  const skillSnapshotIgnore = spawnSync('git', ['check-ignore', '--no-index', '-q', '.agents/skills/tldr/SKILL.md'], {
     cwd: root,
     encoding: 'utf8',
   });
-  const otherPluginFileIgnore = spawnSync('git', ['check-ignore', '-q', '.agents/plugins/other.json'], {
+  const otherPluginFileIgnore = spawnSync('git', ['check-ignore', '--no-index', '-q', '.agents/plugins/other.json'], {
+    cwd: root,
+    encoding: 'utf8',
+  });
+  const nestedAgentsIgnore = spawnSync('git', ['check-ignore', '--no-index', '-q', 'examples/.agents/private.json'], {
     cwd: root,
     encoding: 'utf8',
   });
@@ -119,6 +135,18 @@ test('Git tracks only the repo marketplace inside .agents', () => {
   assert.equal(skillSnapshotIgnore.status, 0, 'skill snapshots must remain ignored');
   assert.equal(otherPluginFileIgnore.error, undefined, otherPluginFileIgnore.error?.message);
   assert.equal(otherPluginFileIgnore.status, 0, 'other .agents plugin files must remain ignored');
+  assert.equal(nestedAgentsIgnore.error, undefined, nestedAgentsIgnore.error?.message);
+  assert.equal(nestedAgentsIgnore.status, 0, 'nested .agents files must remain ignored');
+});
+
+test('desktop guide verifies hook execution and documents runtime requirements', () => {
+  const guide = readFileSync(path.join(root, 'docs/codex-plugin.md'), 'utf8');
+  assert.match(guide, /Node\.js/);
+  assert.match(guide, /PATH/);
+  assert.match(guide, /Review hooks|Settings > Hooks/);
+  assert.match(guide, /exact sentence.*injected context/i);
+  assert.match(guide, /UserPromptSubmit/);
+  assert.match(guide, /updated.*script.*review|review.*updated.*script/i);
 });
 
 test('CI runs all Node test files', () => {
