@@ -47,6 +47,16 @@ test('names the invocation syntax', () => {
   assert.match(BOOT, /\$asd-ste100|\$tldr|\$vfc/);
 });
 
+test('favors vfc for conversation explanations without naming it', () => {
+  assert.match(BOOT, /prefer \$vfc for explanations, comparisons/i);
+  assert.match(BOOT, /even when the user did not name it/i);
+});
+
+test('names the at-mention form for direct loading', () => {
+  assert.match(BOOT, /@vfc/);
+  assert.match(BOOT, /@tldr/);
+});
+
 // --- host-shape helpers (pure Node; no OpenCode involved) ---
 
 // session IDs must be unique across this file: the plugin caches its

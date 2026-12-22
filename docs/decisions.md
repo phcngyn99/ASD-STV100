@@ -11,6 +11,7 @@ Five rows compress the log; the ASD skills plugin decision is superseded — `as
 | `asd-skills` plugin (nudge only, no registration) | Superseded by `asdstv100` |
 | `asdstv100` plugin v0.2.0 (rename + registers all four skills) | Active |
 | tldr-default nudge line (v0.2.1) | Active |
+| vfc-preferred nudge line (v0.3.3) | Active |
 
 Caveat: the full entries below carry the reasoning, the rejected alternatives, and the amendment trail — nothing in the table replaces them.
 
@@ -86,3 +87,5 @@ The plugin is renamed `asdstv100` (v0.2.0) and now registers the four skills wit
 Rejected: changing the nudge to request tldr-first replies (the `tldr` skill's own contract says it does not fire uninvited; the owner chose to keep the check-first behavior), and a hard version check against `.agents/skills/` before registration (the host's overwrite makes it unnecessary).
 
 Amended 2026-12-10, v0.2.1: the owner directed a tldr-default nudge line — every substantive reply prefers the tldr presentation (answer first, one compact table or sketch, short caveats after), delivered through the nudge as the owner's standing instruction; the `tldr` skill file and its contract are unchanged, and simple factual answers keep their direct form where a table adds nothing.
+
+Amended 2026-12-22, v0.3.3: the owner directed a vfc-preferred nudge line — the reminder now asks for `$vfc` visuals on explanations, comparisons, and troubleshooting in conversation even when unnamed, with plain answers reserved for simple facts, short checklists, and exact output formats. The reminder also names direct skill loading by mention (`@vfc`, `@tldr`, `@asd-ste100`, `@asd-stv100`) for hosts that support it. Both the OpenCode bootstrap and the Codex hook carry the identical body (enforced by the fixture test); the tldr-default line and the encouragement-not-enforcement boundary are unchanged.

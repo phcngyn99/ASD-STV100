@@ -34,12 +34,12 @@ This repository ships four communication skill packages, the `asdstv100` OpenCod
 
 | Fact | Value |
 |---|---|
-| OpenCode plugin | `asdstv100` v0.3.2 (git-installed, pinned) |
+| OpenCode plugin | `asdstv100` v0.3.3 (git-installed, pinned) |
 | Codex desktop plugin | `asdstv100-codex` v0.1.0 (repo-local marketplace, hook review required) |
 | Skills | `asd-ste100`, `asd-stv100`, `tldr`, `vfc` — available through both plugins |
-| OpenCode install | `opencode plugin add "asdstv100@git+https://github.com/phcngyn99/ASD-STV100.git#v0.3.2"` |
+| OpenCode install | `opencode plugin add "asdstv100@git+https://github.com/phcngyn99/ASD-STV100.git#v0.3.3"` |
 | Codex install | See [Codex desktop plugin](docs/codex-plugin.md) |
-| Prompt guidance | OpenCode and Codex add the same skill reminder to each request; substantive replies default to tldr presentation |
+| Prompt guidance | OpenCode and Codex add the same skill reminder to each request; substantive replies default to tldr presentation, and vfc visuals are preferred for explanations and comparisons |
 | Verification | 37 Node tests, Python battery, CI, standalone harness |
 | Other installs | Codex CLI / Claude Code skill copies from `skills/` |
 
@@ -59,7 +59,7 @@ Caveats: both plugins encourage skill use, not enforce it. Codex hooks require m
 source_dir=<project-root>
 
 # OpenCode plugin — one command, pinned to a tag:
-opencode plugin add "asdstv100@git+https://github.com/phcngyn99/ASD-STV100.git#v0.3.2"
+opencode plugin add "asdstv100@git+https://github.com/phcngyn99/ASD-STV100.git#v0.3.3"
 
 # Project copy — all four skills for OpenCode:
 npx --yes --registry=https://registry.npmjs.org skills@1.10.0 add "$source_dir" --skill '*' --agent opencode --copy --yes
